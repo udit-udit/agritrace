@@ -4,11 +4,13 @@ Run from the backend folder: uvicorn app.main:app --reload
 Interactive documentation is then at http://127.0.0.1:8000/docs
 """
 
+import json
 from functools import lru_cache
 
 from fastapi import FastAPI, HTTPException
 
 from .baseline import nearest_first
+from .benchmark import RESULTS
 from .checker import find_problems
 from .models import Place, Plan, Scenario
 from .planner import optimise
@@ -109,3 +111,12 @@ def comparison(day_id: str) -> dict:
     if day_id not in SCENARIOS:
         raise HTTPException(404, f"No day called {day_id}. Try: {', '.join(SCENARIOS)}")
     return comparison_json(day_id)
+
+
+@app.get("/api/benchmark")
+def benchmark() -> dict:
+    """Saved summary of both schedules on many random simulated days."""
+    file = RESULTS / "benchmark.json"
+    if not file.exists():
+        raise HTTPException(404, "No benchmark saved yet. Run: python -m app.benchmark")
+    return json.loads(file.read_text())

@@ -29,3 +29,9 @@ def test_unknown_day_gives_a_clear_404():
     reply = client.get("/api/days/mars/comparison")
     assert reply.status_code == 404
     assert "No day called mars" in reply.json()["detail"]
+
+
+def test_saved_benchmark_is_served():
+    body = client.get("/api/benchmark").json()
+    assert body["simulated"] is True
+    assert body["days_less_missed"] + body["days_equal_missed"] + body["days_more_missed"] == body["days"]

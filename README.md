@@ -40,6 +40,28 @@ In development. Working so far:
 The optimised schedules drive further because they collect more straw. Road
 distance is estimated as straight-line distance times 1.3 on the Sangrur day.
 
+### 500 random days
+
+One good example proves little, so both schedules also ran on 500 random simulated
+days (7,109 lots). Every seed from 1 to 500 is included.
+
+| Measure | Manual | Optimised |
+|---|---|---|
+| Straw left uncollected | 35.7% | 26.9% |
+| Mean uncollected per day | 20.1 t | 15.2 t |
+| Mean travel per day | 588.7 km | 650.6 km |
+| Travel per collected tonne | 16.24 km | 15.80 km |
+
+- The optimiser left less straw on 473 days, the same on 27 and more on none.
+- Mean improvement: 4.9 t per day (95% bootstrap interval 4.6 to 5.3 t).
+- 470 of 500 plans were proven best. The other 30 are the best found in the time limit.
+- These figures describe our invented random days, not real farms. The manual side is
+  a nearest-first rule, not a record of real dispatchers.
+
+Repeat it with `python -m app.benchmark` from `backend` (about 80 seconds). Raw rows are in
+[benchmark.csv](backend/results/benchmark.csv). Plans that reach the time limit can
+differ slightly between computers.
+
 ## Setup
 
 Requires Python 3.11 or newer.
