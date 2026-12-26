@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+
+# Local data and secrets
+.env
+.env.*
+*.db
+data/raw/
+checkpoints/
+
+.DS_Store
