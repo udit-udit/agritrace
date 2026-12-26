@@ -3,6 +3,7 @@
 import argparse
 
 from .baseline import nearest_first
+from .buyers import buyer_results
 from .checker import find_problems
 from .models import Plan, Scenario
 from .planner import optimise
@@ -53,6 +54,14 @@ def compare(day: Scenario, manual: Plan, planned: Plan) -> str:
         old, new = (f"{v:.{places}f}" if v is not None else "n/a" for v in (before, after))
         change = "n/a" if None in (before, after) else f"{after - before:+.{places}f}"
         lines.append(f"{label:<17}{old:>10}{new:>11}{change:>10}")
+    lines += ["", f"{'Buyer':<9}{'Needs':>7}{'Takes up to':>13}{'Manual':>9}{'Optimised':>11}   (tonnes)"]
+    for buyer, before, after in zip(day.buyers, buyer_results(day, manual), buyer_results(day, planned)):
+        lines.append(
+            f"{buyer.id:<9}{buyer.minimum_kg / 1000:>7.1f}{buyer.capacity_kg / 1000:>13.1f}"
+            f"{before.delivered_kg / 1000:>9.1f}{after.delivered_kg / 1000:>11.1f}"
+        )
+        if after.short_kg:
+            lines.append(f"  Warning: {buyer.id} will be {after.short_kg / 1000:.1f} t below its minimum order")
     quality = "proven best for this model" if planned.proven_best else "best found in the time limit"
     lines += ["", f"Both schedules passed the checker. Optimised schedule: {quality}."]
     return "\n".join(lines)

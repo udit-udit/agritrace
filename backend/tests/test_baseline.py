@@ -35,7 +35,7 @@ def test_sangrur_plan_respects_every_limit():
 def test_full_buyer_receives_nothing():
     day = sangrur_day()
     bio, board = day.buyers
-    plan = nearest_first(replace(day, buyers=(replace(bio, capacity_kg=0), board)))
+    plan = nearest_first(replace(day, buyers=(replace(bio, capacity_kg=0, minimum_kg=0), board)))
     assert plan.trips
     assert {t.buyer_id for t in plan.trips} == {"BOARD"}
 

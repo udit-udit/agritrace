@@ -4,6 +4,7 @@ The ranges below are invented, not measured from real farms. They were fixed
 before any results were seen, and every seed is kept, good or bad.
 """
 
+from dataclasses import replace
 from random import Random
 
 from .geo import trip_table
@@ -42,6 +43,11 @@ def random_day(seed: int) -> Scenario:
     buyers = tuple(
         Buyer(f"B{n}", f"Buyer {n}", round(accepted_kg * share / sum(shares) / 100) * 100, somewhere())
         for n, share in enumerate(shares, start=1)
+    )
+    # Each buyer needs 30% to 70% of its capacity for the day to be worthwhile.
+    buyers = tuple(
+        replace(buyer, minimum_kg=round(buyer.capacity_kg * rng.uniform(0.3, 0.7) / 100) * 100)
+        for buyer in buyers
     )
     return Scenario(
         name=f"Random day {seed}",

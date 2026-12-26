@@ -40,8 +40,8 @@ def sangrur_day() -> Scenario:
         Lot("S12", "Sangrur", 2500, 1, 2, Place(30.236, 75.855)),
     )
     buyers = (
-        Buyer("BIO", "Biogas plant (simulated)", 28_000, Place(30.290, 75.900)),
-        Buyer("BOARD", "Board mill (simulated)", 20_000, Place(30.150, 75.880)),
+        Buyer("BIO", "Biogas plant (simulated)", 28_000, Place(30.290, 75.900), minimum_kg=20_000),
+        Buyer("BOARD", "Board mill (simulated)", 20_000, Place(30.150, 75.880), minimum_kg=15_000),
     )
     yard = Place(30.250, 75.850)
     return Scenario(

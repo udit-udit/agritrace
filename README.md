@@ -24,7 +24,10 @@ In development. Working so far:
 - two simulated planning days with farms, trucks, buyer capacity and pickup windows
 - a nearest-first schedule, used as the manual baseline
 - an optimised schedule that picks truck, time block and buyer together (OR-Tools CP-SAT):
-  fewest uncollected tonnes first, then shortest distance, then earliest finish
+  fewest uncollected tonnes first, then buyers' minimum orders, then shortest distance,
+  then earliest finish
+- buyer results: how much arrives in each block, share of capacity used, and a warning
+  when a minimum order will not be met
 - a web API (FastAPI) that returns both schedules for a day as JSON
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
 
@@ -49,16 +52,19 @@ days (7,109 lots). Every seed from 1 to 500 is included.
 |---|---|---|
 | Straw left uncollected | 35.7% | 26.9% |
 | Mean uncollected per day | 20.1 t | 15.2 t |
-| Mean travel per day | 588.7 km | 650.6 km |
-| Travel per collected tonne | 16.24 km | 15.80 km |
+| Buyers' minimum orders met | 72.5% | 89.8% |
+| Buyer capacity used | 64.6% | 73.4% |
+| Mean travel per day | 588.7 km | 663.2 km |
+| Travel per collected tonne | 16.24 km | 16.11 km |
 
 - The optimiser left less straw on 473 days, the same on 27 and more on none.
 - Mean improvement: 4.9 t per day (95% bootstrap interval 4.6 to 5.3 t).
-- 470 of 500 plans were proven best. The other 30 are the best found in the time limit.
+- 471 of 500 plans were proven best. The other 29 are the best found in the time limit.
 - These figures describe our invented random days, not real farms. The manual side is
-  a nearest-first rule, not a record of real dispatchers.
+  a nearest-first rule, not a record of real dispatchers, and it does not look at
+  minimum orders.
 
-Repeat it with `python -m app.benchmark` from `backend` (about 80 seconds). Raw rows are in
+Repeat it with `python -m app.benchmark` from `backend` (one to two minutes). Raw rows are in
 [benchmark.csv](backend/results/benchmark.csv). Plans that reach the time limit can
 differ slightly between computers.
 

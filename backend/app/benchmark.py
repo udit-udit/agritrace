@@ -14,6 +14,7 @@ from statistics import mean, median
 from time import perf_counter
 
 from .baseline import nearest_first
+from .buyers import buyer_results
 from .checker import find_problems
 from .planner import most_collectable_kg, optimise
 from .random_days import random_day
@@ -29,6 +30,7 @@ def measure(seed: int) -> dict:
     start = perf_counter()
     planned = optimise(day, SECONDS_PER_GOAL)
     seconds = perf_counter() - start
+    manual_buyers, planned_buyers = buyer_results(day, manual), buyer_results(day, planned)
     return {
         "seed": seed,
         "lots": len(day.lots),
@@ -39,6 +41,12 @@ def measure(seed: int) -> dict:
         "optimised_missed_kg": planned.missed_kg,
         "manual_m": manual.distance_m,
         "optimised_m": planned.distance_m,
+        "buyers": len(day.buyers),
+        "buyers_capacity_kg": sum(buyer.capacity_kg for buyer in day.buyers),
+        "manual_orders_met": sum(b.short_kg == 0 for b in manual_buyers),
+        "optimised_orders_met": sum(b.short_kg == 0 for b in planned_buyers),
+        "manual_short_kg": sum(b.short_kg for b in manual_buyers),
+        "optimised_short_kg": sum(b.short_kg for b in planned_buyers),
         "proven_best": planned.proven_best,
         "problems": len(find_problems(day, manual)) + len(find_problems(day, planned)),
         "solve_seconds": round(seconds, 3),
@@ -62,6 +70,8 @@ def summarise(rows: list[dict]) -> dict:
     saved_t = [(r["manual_missed_kg"] - r["optimised_missed_kg"]) / 1000 for r in rows]
     extra_km = [(r["optimised_m"] - r["manual_m"]) / 1000 for r in rows]
     requested = sum(r["requested_kg"] for r in rows)
+    buyers = sum(r["buyers"] for r in rows)
+    capacity = sum(r["buyers_capacity_kg"] for r in rows)
 
     def method(name: str) -> dict:
         missed = [r[f"{name}_missed_kg"] for r in rows]
@@ -75,6 +85,10 @@ def summarise(rows: list[dict]) -> dict:
             "nothing_missed_days": sum(m == 0 for m in missed),
             "mean_travel_km": round(metres / len(rows) / 1000, 1),
             "km_per_tonne": round(metres / collected, 2) if collected else None,
+            "buyer_orders_met_pct": round(100 * sum(r[f"{name}_orders_met"] for r in rows) / buyers, 1),
+            "days_every_order_met": sum(r[f"{name}_short_kg"] == 0 for r in rows),
+            "mean_order_shortfall_t": round(mean(r[f"{name}_short_kg"] for r in rows) / 1000, 2),
+            "buyer_capacity_used_pct": round(100 * collected / capacity, 1),
         }
 
     low, high = mean_range(saved_t)
@@ -83,6 +97,7 @@ def summarise(rows: list[dict]) -> dict:
         "simulated": True,
         "days": len(rows),
         "lots": sum(r["lots"] for r in rows),
+        "buyers": buyers,
         "manual": method("manual"),
         "optimised": method("optimised"),
         "saved_t": {

@@ -11,6 +11,7 @@ from fastapi import FastAPI, HTTPException
 
 from .baseline import nearest_first
 from .benchmark import RESULTS
+from .buyers import buyer_results
 from .checker import find_problems
 from .models import Place, Plan, Scenario
 from .planner import optimise
@@ -50,6 +51,7 @@ def day_json(day: Scenario) -> dict:
                 "id": buyer.id,
                 "name": buyer.name,
                 "capacity_t": buyer.capacity_kg / 1000,
+                "minimum_t": buyer.minimum_kg / 1000,
                 "place": place_json(buyer.place),
             }
             for buyer in day.buyers
@@ -70,6 +72,17 @@ def plan_json(day: Scenario, plan: Plan) -> dict:
         "uncollected_t": plan.missed_kg / 1000,
         "travel_km": round(plan.distance_m / 1000, 1),
         "km_per_tonne": round(ratio, 2) if ratio is not None else None,
+        "buyers": [
+            {
+                "id": buyer.id,
+                "delivered_t": buyer.delivered_kg / 1000,
+                "capacity_used_pct": round(100 * buyer.capacity_used, 1),
+                "short_t": buyer.short_kg / 1000,
+                "km_per_tonne": round(buyer.km_per_tonne, 2) if buyer.km_per_tonne is not None else None,
+                "arrivals_t": {block: kg / 1000 for block, kg in buyer.arrivals_kg.items()},
+            }
+            for buyer in buyer_results(day, plan)
+        ],
         "uncollected_lots": [lot.id for lot in day.lots if lot.id not in taken],
         "trips": [
             {

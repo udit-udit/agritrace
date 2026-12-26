@@ -1,9 +1,10 @@
 """Optimised schedule: choose a truck, block and buyer for every lot together.
 
-Three goals are solved in order, and a later goal can never undo an earlier one:
+Four goals are solved in order, and a later goal can never undo an earlier one:
 1. leave as little straw uncollected as possible,
-2. then drive the shortest total distance,
-3. then finish early, to leave spare time if something goes wrong.
+2. then fall short of buyers' minimum orders by as little as possible,
+3. then drive the shortest total distance,
+4. then finish early, to leave spare time if something goes wrong.
 """
 
 from ortools.sat.python import cp_model
@@ -51,9 +52,15 @@ def optimise(day: Scenario, seconds_per_goal: float = 10, seed: int = 7) -> Plan
     for truck in day.trucks:
         for block in day.blocks:
             model.add_at_most_one(chosen(lambda t: (t.truck_id, t.block) == (truck.id, block)))
+    shortfalls = []
     for buyer in day.buyers:
         load = sum(v * t.mass_kg for v, t in zip(use, trips) if t.buyer_id == buyer.id)
         model.add(load <= buyer.capacity_kg)
+        if buyer.minimum_kg:
+            # How far below its minimum order this buyer ends up, never negative.
+            short = model.new_int_var(0, buyer.minimum_kg, f"short_{buyer.id}")
+            model.add(short >= buyer.minimum_kg - load)
+            shortfalls.append(short)
 
     collected = sum(v * t.mass_kg for v, t in zip(use, trips))
     model.add(collected <= most_collectable_kg(day))
@@ -67,7 +74,10 @@ def optimise(day: Scenario, seconds_per_goal: float = 10, seed: int = 7) -> Plan
 
     picked = [0] * len(trips)
     proven = True
-    for goal in (day.requested_kg - collected, distance, lateness):
+    goals = [day.requested_kg - collected, distance, lateness]
+    if shortfalls:
+        goals.insert(1, sum(shortfalls))
+    for goal in goals:
         model.minimize(goal)
         # Start from the plan found so far, which already meets the earlier goals.
         model.clear_hints()

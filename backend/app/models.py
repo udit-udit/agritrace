@@ -51,10 +51,14 @@ class Buyer:
     name: str
     capacity_kg: int
     place: Place | None = None
+    # The least this buyer needs today. A target for the optimiser, not a hard limit.
+    minimum_kg: int = 0
 
     def __post_init__(self):
         if self.capacity_kg < 0:
             raise ValueError(f"Buyer {self.id}: capacity cannot be negative")
+        if not 0 <= self.minimum_kg <= self.capacity_kg:
+            raise ValueError(f"Buyer {self.id}: minimum order must be between 0 and capacity")
 
 
 @dataclass(frozen=True)
