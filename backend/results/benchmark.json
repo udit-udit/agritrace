@@ -16,51 +16,78 @@
     "mean_order_shortfall_t": 5.09,
     "buyer_capacity_used_pct": 64.6
   },
+  "deadline": {
+    "mean_missed_t": 16.73,
+    "median_missed_t": 14.3,
+    "p95_missed_t": 42.2,
+    "missed_share_pct": 29.7,
+    "nothing_missed_days": 40,
+    "mean_travel_km": 659.7,
+    "km_per_tonne": 16.65,
+    "buyer_orders_met_pct": 80.7,
+    "days_every_order_met": 291,
+    "mean_order_shortfall_t": 3.54,
+    "buyer_capacity_used_pct": 70.7
+  },
   "optimised": {
     "mean_missed_t": 15.18,
     "median_missed_t": 12.35,
     "p95_missed_t": 40.8,
     "missed_share_pct": 26.9,
     "nothing_missed_days": 48,
-    "mean_travel_km": 663.2,
-    "km_per_tonne": 16.11,
+    "mean_travel_km": 662.9,
+    "km_per_tonne": 16.1,
     "buyer_orders_met_pct": 89.8,
     "days_every_order_met": 443,
     "mean_order_shortfall_t": 0.68,
     "buyer_capacity_used_pct": 73.4
   },
-  "saved_t": {
-    "mean": 4.93,
-    "mean_95_range": [
+  "gain_over_manual": {
+    "mean_t": 4.93,
+    "mean_95_range_t": [
       4.64,
       5.26
     ],
-    "median": 4.4,
-    "best_day": 20.6,
-    "worst_day": 0.0
+    "median_t": 4.4,
+    "best_day_t": 20.6,
+    "worst_day_t": 0.0,
+    "days_less_missed": 473,
+    "days_equal_missed": 27,
+    "days_more_missed": 0,
+    "mean_extra_km": 74.3
   },
-  "days_less_missed": 473,
-  "days_equal_missed": 27,
-  "days_more_missed": 0,
-  "mean_extra_km": 74.5,
-  "days_equal_missed_and_shorter": 23,
-  "days_equal_missed_and_longer": 0,
-  "days_proven_best": 471,
+  "gain_over_deadline": {
+    "mean_t": 1.55,
+    "mean_95_range_t": [
+      1.4,
+      1.7
+    ],
+    "median_t": 1.1,
+    "best_day_t": 9.0,
+    "worst_day_t": 0.0,
+    "days_less_missed": 359,
+    "days_equal_missed": 141,
+    "days_more_missed": 0,
+    "mean_extra_km": 3.2
+  },
+  "days_proven_best": 474,
   "days_failing_checker": 0,
   "solve_seconds": {
-    "median": 0.1245,
-    "p95": 5.917,
-    "max": 13.684
+    "median": 0.062,
+    "p95": 5.364,
+    "max": 11.567
   },
   "by_load": {
     "spare trucks (under 1 lot per trip)": {
       "days": 141,
       "manual_missed_share_pct": 20.3,
+      "deadline_missed_share_pct": 15.9,
       "optimised_missed_share_pct": 12.6
     },
     "busy trucks (1 or more lots per trip)": {
       "days": 359,
       "manual_missed_share_pct": 39.8,
+      "deadline_missed_share_pct": 33.4,
       "optimised_missed_share_pct": 30.8
     }
   }

@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { type Comparison, lotName } from "./api";
+import { type Comparison, lotName, METHOD_KEYS, METHODS, type Method } from "./api";
 import RouteMap from "./RouteMap";
 import Versus from "./Versus";
 
-export default function ScheduleView({ day, manual, optimised }: Comparison) {
-  const [method, setMethod] = useState<"manual" | "optimised">("optimised");
+export default function ScheduleView({ day, ...plans }: Comparison) {
+  const { manual, optimised } = plans;
+  const [method, setMethod] = useState<Method>("optimised");
   const [block, setBlock] = useState<number | null>(null);
-  const plan = method === "manual" ? manual : optimised;
+  const plan = plans[method];
   const saved = manual.uncollected_t - optimised.uncollected_t;
   const extraKm = optimised.travel_km - manual.travel_km;
   const lots = new Map(day.lots.map((lot) => [lot.id, lot]));
@@ -14,18 +15,20 @@ export default function ScheduleView({ day, manual, optimised }: Comparison) {
   return (
     <>
       <h2>
-        Planning ahead collects {saved.toFixed(1)} t more straw
+        Our plan collects {saved.toFixed(1)} t more straw than the manual one
         {extraKm > 0 && ` for ${extraKm.toFixed(0)} km more driving`}
       </h2>
       <Versus
+        results={plans}
         rows={[
-          { label: "Straw left uncollected", manual: manual.uncollected_t, optimised: optimised.uncollected_t, unit: " t" },
-          { label: "Travel distance", manual: manual.travel_km, optimised: optimised.travel_km, unit: " km" },
-          { label: "Travel per tonne", manual: manual.km_per_tonne, optimised: optimised.km_per_tonne, unit: " km", places: 2 },
+          { label: "Straw left uncollected", value: (p) => p.uncollected_t, unit: " t" },
+          { label: "Travel distance", value: (p) => p.travel_km, unit: " km" },
+          { label: "Travel per tonne", value: (p) => p.km_per_tonne, unit: " km", places: 2 },
         ]}
       />
       <p className="note">
-        Manual means sending each truck on its shortest available trip.{" "}
+        Manual sends each truck on its shortest available trip. Deadline first takes the farm whose window closes soonest,
+        then the bigger load.{" "}
         {optimised.proven_best
           ? "The optimised plan is proven best for this model."
           : "The optimised plan is the best found in the time limit."}
@@ -34,12 +37,11 @@ export default function ScheduleView({ day, manual, optimised }: Comparison) {
       <div className="heading">
         <h2>Who goes where</h2>
         <div role="group" aria-label="Schedule shown">
-          <button aria-pressed={method === "manual"} onClick={() => setMethod("manual")}>
-            Manual
-          </button>
-          <button aria-pressed={method === "optimised"} onClick={() => setMethod("optimised")}>
-            Optimised
-          </button>
+          {METHOD_KEYS.map((key) => (
+            <button key={key} aria-pressed={method === key} onClick={() => setMethod(key)}>
+              {METHODS[key]}
+            </button>
+          ))}
         </div>
       </div>
       <div className="scroll">

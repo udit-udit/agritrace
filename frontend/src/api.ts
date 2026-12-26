@@ -43,7 +43,12 @@ export type Day = {
   buyers: { id: string; name: string; capacity_t: number; minimum_t: number; place: Place | null }[];
 };
 
-export type Comparison = { day: Day; manual: Plan; optimised: Plan };
+/** The three schedules, in the order they are shown. */
+export const METHODS = { manual: "Manual", deadline: "Deadline first", optimised: "Optimised" };
+export type Method = keyof typeof METHODS;
+export const METHOD_KEYS = Object.keys(METHODS) as Method[];
+
+export type Comparison = { day: Day } & Record<Method, Plan>;
 
 export type BenchmarkMethod = {
   mean_missed_t: number;
@@ -55,15 +60,19 @@ export type BenchmarkMethod = {
   buyer_capacity_used_pct: number;
 };
 
-export type Benchmark = {
-  days: number;
-  lots: number;
-  manual: BenchmarkMethod;
-  optimised: BenchmarkMethod;
-  saved_t: { mean: number; mean_95_range: [number, number] };
+export type Gain = {
+  mean_t: number;
+  mean_95_range_t: [number, number];
   days_less_missed: number;
   days_equal_missed: number;
   days_more_missed: number;
+};
+
+export type Benchmark = Record<Method, BenchmarkMethod> & {
+  days: number;
+  lots: number;
+  gain_over_manual: Gain;
+  gain_over_deadline: Gain;
   days_proven_best: number;
 };
 

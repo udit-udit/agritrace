@@ -11,12 +11,13 @@ from app.planner import optimise, possible_trips
 from app.random_days import random_day
 
 
-def row(manual_kg, optimised_kg, manual_m=10_000, optimised_m=10_000):
+def row(manual_kg, deadline_kg, optimised_kg, optimised_m=10_000):
     return {
-        "lots": 2, "requested_kg": 10_000, "manual_missed_kg": manual_kg, "optimised_missed_kg": optimised_kg,
-        "manual_m": manual_m, "optimised_m": optimised_m, "proven_best": True, "problems": 0, "solve_seconds": 0.1,
-        "buyers": 2, "buyers_capacity_kg": 10_000, "manual_orders_met": 1, "optimised_orders_met": 2,
-        "manual_short_kg": 500, "optimised_short_kg": 0,
+        "lots": 2, "requested_kg": 10_000, "manual_missed_kg": manual_kg,
+        "deadline_missed_kg": deadline_kg, "optimised_missed_kg": optimised_kg,
+        "manual_m": 10_000, "deadline_m": 10_000, "optimised_m": optimised_m, "proven_best": True, "problems": 0, "solve_seconds": 0.1,
+        "buyers": 2, "buyers_capacity_kg": 10_000, "manual_orders_met": 1, "deadline_orders_met": 1, "optimised_orders_met": 2,
+        "manual_short_kg": 500, "deadline_short_kg": 500, "optimised_short_kg": 0,
     }  # fmt: skip
 
 
@@ -27,13 +28,15 @@ def score(day, plan):
 
 
 def test_summary_matches_a_hand_calculation():
-    result = summarise([row(4000, 1000), row(2000, 2000, optimised_m=8000), row(0, 1000)])
-    assert (result["days_less_missed"], result["days_equal_missed"], result["days_more_missed"]) == (1, 1, 1)
-    assert result["saved_t"]["mean"] == 0.67  # (3 + 0 - 1) / 3
-    assert result["saved_t"]["worst_day"] == -1
+    result = summarise([row(4000, 2000, 1000), row(2000, 2000, 2000, optimised_m=7000), row(0, 1000, 1000)])
+    gain = result["gain_over_manual"]
+    assert (gain["days_less_missed"], gain["days_equal_missed"], gain["days_more_missed"]) == (1, 1, 1)
+    assert gain["mean_t"] == 0.67  # (3 + 0 - 1) / 3
+    assert gain["worst_day_t"] == -1
+    assert gain["mean_extra_km"] == -1  # (0 - 3 + 0) / 3
+    assert result["gain_over_deadline"]["mean_t"] == 0.33  # (1 + 0 + 0) / 3
     assert result["manual"]["missed_share_pct"] == 20.0  # 6 t of 30 t
     assert result["manual"]["km_per_tonne"] == 1.25  # 30 km for 24 t
-    assert result["days_equal_missed_and_shorter"] == 1
     assert result["manual"]["buyer_orders_met_pct"] == 50.0
     assert result["optimised"]["buyer_orders_met_pct"] == 100.0
     assert result["manual"]["buyer_capacity_used_pct"] == 80.0  # 24 t of 30 t

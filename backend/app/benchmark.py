@@ -1,4 +1,4 @@
-"""Compare both schedules on many random days: python -m app.benchmark --days 500
+"""Compare the schedules on many random days: python -m app.benchmark --days 500
 
 Every seed from 1 to the number of days is used and nothing is left out. The
 summary goes to results/benchmark.json and the raw rows to results/benchmark.csv.
@@ -13,7 +13,7 @@ from random import Random
 from statistics import mean, median
 from time import perf_counter
 
-from .baseline import nearest_first
+from .baseline import deadline_first, nearest_first
 from .buyers import buyer_results
 from .checker import find_problems
 from .planner import most_collectable_kg, optimise
@@ -24,33 +24,32 @@ SECONDS_PER_GOAL = 5
 
 
 def measure(seed: int) -> dict:
-    """Run both schedules on one random day."""
+    """Run every schedule on one random day."""
     day = random_day(seed)
-    manual = nearest_first(day)
+    plans = {"manual": nearest_first(day), "deadline": deadline_first(day)}
     start = perf_counter()
-    planned = optimise(day, SECONDS_PER_GOAL)
+    plans["optimised"] = optimise(day, SECONDS_PER_GOAL)
     seconds = perf_counter() - start
-    manual_buyers, planned_buyers = buyer_results(day, manual), buyer_results(day, planned)
-    return {
+
+    row = {
         "seed": seed,
         "lots": len(day.lots),
         "truck_slots": sum(len(truck.blocks) for truck in day.trucks),
         "requested_kg": day.requested_kg,
         "buyers_accept_kg": most_collectable_kg(day),
-        "manual_missed_kg": manual.missed_kg,
-        "optimised_missed_kg": planned.missed_kg,
-        "manual_m": manual.distance_m,
-        "optimised_m": planned.distance_m,
         "buyers": len(day.buyers),
         "buyers_capacity_kg": sum(buyer.capacity_kg for buyer in day.buyers),
-        "manual_orders_met": sum(b.short_kg == 0 for b in manual_buyers),
-        "optimised_orders_met": sum(b.short_kg == 0 for b in planned_buyers),
-        "manual_short_kg": sum(b.short_kg for b in manual_buyers),
-        "optimised_short_kg": sum(b.short_kg for b in planned_buyers),
-        "proven_best": planned.proven_best,
-        "problems": len(find_problems(day, manual)) + len(find_problems(day, planned)),
-        "solve_seconds": round(seconds, 3),
     }
+    for name, plan in plans.items():
+        buyers = buyer_results(day, plan)
+        row[f"{name}_missed_kg"] = plan.missed_kg
+        row[f"{name}_m"] = plan.distance_m
+        row[f"{name}_orders_met"] = sum(b.short_kg == 0 for b in buyers)
+        row[f"{name}_short_kg"] = sum(b.short_kg for b in buyers)
+    row["proven_best"] = plans["optimised"].proven_best
+    row["problems"] = sum(len(find_problems(day, plan)) for plan in plans.values())
+    row["solve_seconds"] = round(seconds, 3)
+    return row
 
 
 def percentile(values: list[float], share: float) -> float:
@@ -65,10 +64,24 @@ def mean_range(values: list[float], repeats: int = 2000) -> tuple[float, float]:
     return percentile(means, 0.025), percentile(means, 0.975)
 
 
-def summarise(rows: list[dict]) -> dict:
+def gain_over(rows: list[dict], rule: str) -> dict:
     """Paired comparison: both schedules face the same day, so subtract day by day."""
-    saved_t = [(r["manual_missed_kg"] - r["optimised_missed_kg"]) / 1000 for r in rows]
-    extra_km = [(r["optimised_m"] - r["manual_m"]) / 1000 for r in rows]
+    saved_t = [(r[f"{rule}_missed_kg"] - r["optimised_missed_kg"]) / 1000 for r in rows]
+    low, high = mean_range(saved_t)
+    return {
+        "mean_t": round(mean(saved_t), 2),
+        "mean_95_range_t": [round(low, 2), round(high, 2)],
+        "median_t": round(median(saved_t), 2),
+        "best_day_t": round(max(saved_t), 2),
+        "worst_day_t": round(min(saved_t), 2),
+        "days_less_missed": sum(s > 0 for s in saved_t),
+        "days_equal_missed": sum(s == 0 for s in saved_t),
+        "days_more_missed": sum(s < 0 for s in saved_t),
+        "mean_extra_km": round(mean(r["optimised_m"] - r[f"{rule}_m"] for r in rows) / 1000, 1),
+    }
+
+
+def summarise(rows: list[dict]) -> dict:
     requested = sum(r["requested_kg"] for r in rows)
     buyers = sum(r["buyers"] for r in rows)
     capacity = sum(r["buyers_capacity_kg"] for r in rows)
@@ -91,7 +104,6 @@ def summarise(rows: list[dict]) -> dict:
             "buyer_capacity_used_pct": round(100 * collected / capacity, 1),
         }
 
-    low, high = mean_range(saved_t)
     seconds = [r["solve_seconds"] for r in rows]
     return {
         "simulated": True,
@@ -99,20 +111,10 @@ def summarise(rows: list[dict]) -> dict:
         "lots": sum(r["lots"] for r in rows),
         "buyers": buyers,
         "manual": method("manual"),
+        "deadline": method("deadline"),
         "optimised": method("optimised"),
-        "saved_t": {
-            "mean": round(mean(saved_t), 2),
-            "mean_95_range": [round(low, 2), round(high, 2)],
-            "median": round(median(saved_t), 2),
-            "best_day": round(max(saved_t), 2),
-            "worst_day": round(min(saved_t), 2),
-        },
-        "days_less_missed": sum(s > 0 for s in saved_t),
-        "days_equal_missed": sum(s == 0 for s in saved_t),
-        "days_more_missed": sum(s < 0 for s in saved_t),
-        "mean_extra_km": round(mean(extra_km), 1),
-        "days_equal_missed_and_shorter": sum(s == 0 and k < 0 for s, k in zip(saved_t, extra_km)),
-        "days_equal_missed_and_longer": sum(s == 0 and k > 0 for s, k in zip(saved_t, extra_km)),
+        "gain_over_manual": gain_over(rows, "manual"),
+        "gain_over_deadline": gain_over(rows, "deadline"),
         "days_proven_best": sum(r["proven_best"] for r in rows),
         "days_failing_checker": sum(r["problems"] > 0 for r in rows),
         "solve_seconds": {"median": median(seconds), "p95": percentile(seconds, 0.95), "max": max(seconds)},
@@ -129,6 +131,7 @@ def by_load(rows: list[dict]) -> dict:
         name: {
             "days": len(group),
             "manual_missed_share_pct": share(group, "manual_missed_kg"),
+            "deadline_missed_share_pct": share(group, "deadline_missed_kg"),
             "optimised_missed_share_pct": share(group, "optimised_missed_kg"),
         }
         for name, group in groups.items()

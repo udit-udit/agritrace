@@ -11,7 +11,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 
-from .baseline import nearest_first
+from .baseline import deadline_first, nearest_first
 from .benchmark import RESULTS
 from .buyers import buyer_results
 from .checker import find_problems
@@ -106,6 +106,7 @@ def comparison_json(day_id: str) -> dict:
     return {
         "day": day_json(day),
         "manual": plan_json(day, nearest_first(day)),
+        "deadline": plan_json(day, deadline_first(day)),
         "optimised": plan_json(day, optimise(day)),
     }
 
@@ -122,7 +123,7 @@ def list_days() -> list[dict]:
 
 @app.get("/api/days/{day_id}/comparison")
 def comparison(day_id: str) -> dict:
-    """Manual and optimised schedules for one day, both passed by the checker."""
+    """Manual, deadline-first and optimised schedules for one day, all passed by the checker."""
     if day_id not in SCENARIOS:
         raise HTTPException(404, f"No day called {day_id}. Try: {', '.join(SCENARIOS)}")
     return comparison_json(day_id)

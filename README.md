@@ -23,6 +23,7 @@ In development. Working so far:
 
 - two simulated planning days with farms, trucks, buyer capacity and pickup windows
 - a nearest-first schedule, used as the manual baseline
+- a deadline-first schedule, a smarter simple rule and a tougher comparison
 - an optimised schedule that picks truck, time block and buyer together (OR-Tools CP-SAT):
   fewest uncollected tonnes first, then buyers' minimum orders, then shortest distance,
   then earliest finish
@@ -30,7 +31,7 @@ In development. Working so far:
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test
 - a map of every truck trip (Leaflet, OpenStreetMap)
-- a web API (FastAPI) that returns both schedules for a day as JSON
+- a web API (FastAPI) that returns all three schedules for a day as JSON
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
 
 ## Results on simulated data
@@ -38,33 +39,38 @@ In development. Working so far:
 | Day | Schedule | Uncollected | Travel |
 |---|---|---|---|
 | Five farms | Manual (nearest first) | 6.0 t | 46.0 km |
+| Five farms | Deadline first | 0.0 t | 60.0 km |
 | Five farms | Optimised | 0.0 t | 60.0 km |
 | Sangrur | Manual (nearest first) | 11.0 t | 426.2 km |
+| Sangrur | Deadline first | 2.8 t | 491.3 km |
 | Sangrur | Optimised | 2.5 t | 511.4 km |
 
-The optimised schedules drive further because they collect more straw. Road
+The optimised schedules drive further because they collect more straw. Deadline first
+does well on these two small days: it ties on five farms and comes close on Sangrur. Road
 distance is estimated as straight-line distance times 1.3 on the Sangrur day.
 
 ### 500 random days
 
-One good example proves little, so both schedules also ran on 500 random simulated
+One good example proves little, so all three schedules also ran on 500 random simulated
 days (7,109 lots). Every seed from 1 to 500 is included.
 
-| Measure | Manual | Optimised |
-|---|---|---|
-| Straw left uncollected | 35.7% | 26.9% |
-| Mean uncollected per day | 20.1 t | 15.2 t |
-| Buyers' minimum orders met | 72.5% | 89.8% |
-| Buyer capacity used | 64.6% | 73.4% |
-| Mean travel per day | 588.7 km | 663.2 km |
-| Travel per collected tonne | 16.24 km | 16.11 km |
+| Measure | Manual | Deadline first | Optimised |
+|---|---|---|---|
+| Straw left uncollected | 35.7% | 29.7% | 26.9% |
+| Mean uncollected per day | 20.1 t | 16.7 t | 15.2 t |
+| Buyers' minimum orders met | 72.5% | 80.7% | 89.8% |
+| Buyer capacity used | 64.6% | 70.7% | 73.4% |
+| Mean travel per day | 588.7 km | 659.7 km | 662.9 km |
+| Travel per collected tonne | 16.24 km | 16.65 km | 16.10 km |
 
-- The optimiser left less straw on 473 days, the same on 27 and more on none.
-- Mean improvement: 4.9 t per day (95% bootstrap interval 4.6 to 5.3 t).
-- 471 of 500 plans were proven best. The other 29 are the best found in the time limit.
+- Against manual, the optimiser left less straw on 473 days, the same on 27 and more on none.
+  Mean gain: 4.9 t per day (95% bootstrap interval 4.6 to 5.3 t).
+- Against deadline first, it left less on 359 days, the same on 141 and more on none.
+  Mean gain: 1.6 t per day (1.4 to 1.7 t).
+- 474 of 500 plans were proven best. The other 26 are the best found in the time limit.
 - These figures describe our invented random days, not real farms. The manual side is
-  a nearest-first rule, not a record of real dispatchers, and it does not look at
-  minimum orders.
+  a nearest-first rule, not a record of real dispatchers, and neither simple
+  rule looks at minimum orders.
 
 Repeat it with `python -m app.benchmark` from `backend` (one to two minutes). Raw rows are in
 [benchmark.csv](backend/results/benchmark.csv). Plans that reach the time limit can

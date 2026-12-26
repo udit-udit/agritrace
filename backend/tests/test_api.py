@@ -34,4 +34,7 @@ def test_unknown_day_gives_a_clear_404():
 def test_saved_benchmark_is_served():
     body = client.get("/api/benchmark").json()
     assert body["simulated"] is True
-    assert body["days_less_missed"] + body["days_equal_missed"] + body["days_more_missed"] == body["days"]
+    assert all(
+        gain["days_less_missed"] + gain["days_equal_missed"] + gain["days_more_missed"] == body["days"]
+        for gain in (body["gain_over_manual"], body["gain_over_deadline"])
+    )

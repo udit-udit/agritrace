@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from app.baseline import nearest_first
+from app.baseline import deadline_first, nearest_first
 from app.checker import find_problems
 from app.models import Plan, Trip, Truck
 from app.planner import optimise
@@ -17,8 +17,8 @@ A1 = trip("A", "L", 1, 4000, 8)
 
 
 @pytest.mark.parametrize("build", [five_farms, sangrur_day])
-@pytest.mark.parametrize("method", [nearest_first, optimise])
-def test_both_schedules_are_valid(build, method):
+@pytest.mark.parametrize("method", [nearest_first, deadline_first, optimise])
+def test_every_schedule_is_valid(build, method):
     day = build()
     assert find_problems(day, method(day)) == []
 

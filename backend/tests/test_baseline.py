@@ -1,6 +1,6 @@
 from dataclasses import replace
 
-from app.baseline import nearest_first
+from app.baseline import deadline_first, nearest_first
 from app.models import Truck
 from app.scenarios import five_farms, sangrur_day
 
@@ -45,3 +45,17 @@ def test_unavailable_truck_is_not_used():
     large, small = day.trucks
     plan = nearest_first(replace(day, trucks=(Truck("L", 6000, frozenset({1})), small)))
     assert all(t.block == 1 for t in plan.trips if t.truck_id == "L")
+
+
+def test_deadline_first_takes_the_closing_window_before_the_nearest_farm():
+    plan = deadline_first(five_farms())
+    assert [(t.block, t.truck_id, t.lot_id) for t in plan.trips][:2] == [(1, "L", "B"), (1, "S", "C")]
+    assert plan.missed_kg < nearest_first(five_farms()).missed_kg
+
+
+def test_deadline_first_takes_the_bigger_lot_when_windows_close_together():
+    day = sangrur_day()
+    first = deadline_first(day).trips[0]
+    assert (first.truck_id, first.lot_id) == ("T1", "S03")  # the only window closing in block 1
+    second = deadline_first(day).trips[1]
+    assert second.lot_id == "S01"  # 5.2 t, ahead of S07 and S12 which also close in block 2
