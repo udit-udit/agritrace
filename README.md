@@ -41,7 +41,9 @@ In development. Working so far:
 - a web API (FastAPI) that returns all three schedules for a day as JSON
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
 - ten real satellite images of farmland near Sangrur, September to December 2026, and
-  2,126 field outlines found in them with a watershed, ready for a crop stage map
+  2,126 field outlines found in them with a watershed
+- crop stage rules that label each field growing, maturing, harvested, next crop or
+  unknown on each date
 
 ## Results on simulated data
 
@@ -158,6 +160,12 @@ against. Instead we hid each of the nine sharp dates in turn, outlined the field
 other eight, and measured how much greenness still varied inside them on the hidden date:
 32% of all variation, against 49% for a square grid with the same number of pieces. Plots
 under 0.2 ha are left out, and neighbours that are always farmed alike come out as one field.
+
+Crop stages come from rules, not a trained model, because we have no ground-checked labels
+to train or test one. A field counts as harvested only if it is both not green and dry.
+When the two signs disagree, or the image is hazy, the stage is unknown. The rules use no
+later images. See the hectares in each stage with `python -m app.stages`. The
+satellite cannot tell when straw is ready to collect, so the farmer has to confirm it.
 
 ## AI contribution
 
