@@ -23,6 +23,7 @@ from .planner import optimise
 from .repair import Breakdown, repair
 from .report import km_per_tonne
 from .scenarios import SCENARIOS
+from .straw import as_json as straw_json
 from .stages import FOLDER as PHOTOS
 from .stages import MAX_HAZE, STAGES, load_season, season_stages
 
@@ -254,6 +255,7 @@ def crop_field(field_id: str) -> dict:
     return {
         "id": field.id,
         "hectares": field.hectares,
+        "straw": straw_json(field.hectares),
         "history": [
             {
                 "date": day,

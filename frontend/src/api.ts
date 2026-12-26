@@ -133,6 +133,7 @@ export type Crops = {
 export type FieldHistory = {
   id: string;
   hectares: number;
+  straw: { low_t: number; likely_t: number; high_t: number; straw_t_per_ha: [number, number]; recovered_share: [number, number] };
   history: { date: string; hazy: boolean; ndvi: number | null; ndmi: number | null; stage: Stage }[];
 };
 
