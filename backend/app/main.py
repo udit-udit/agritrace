@@ -13,12 +13,15 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field as Limit
 
 from .baseline import deadline_first, nearest_first
 from .benchmark import RESULTS
 from .buyers import buyer_results
 from .checker import find_problems, find_repair_problems
 from .models import Place, Plan, Scenario, Trip, Truck
+from .pickup_plan import pickup_day, schedule, why_left
+from .pickups import MAX_LOADS, Refused, Request, make_lots
 from .planner import optimise
 from .repair import Breakdown, repair
 from .report import km_per_tonne
@@ -277,6 +280,50 @@ def crop_photo(day: str) -> FileResponse:
     if day not in load_season().dates:
         raise HTTPException(404, f"No satellite photo for {day}")
     return FileResponse(PHOTOS / f"{day}.jpg", headers={"Cache-Control": "public, max-age=86400"})
+
+
+class PickupAsk(BaseModel):
+    field: str = Limit(max_length=10)
+    confirmed: bool = False
+    first_block: int
+    last_block: int
+
+
+class PickupAsks(BaseModel):
+    date: str = Limit(max_length=10)
+    requests: list[PickupAsk] = Limit(max_length=MAX_LOADS)
+
+
+@lru_cache(maxsize=100)
+def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
+    lots = make_lots(list(requests), load_season(), season_stages(), date)
+    day = pickup_day(lots)
+    plan = schedule(day)
+    taken = {trip.lot_id for trip in plan.trips}
+    return {
+        "date": date,
+        "day": day_json(day),
+        "plan": plan_json(day, plan),  # plan_json runs the independent checker
+        "left": [
+            {"lot": lot.id, "tonnes": lot.mass_kg / 1000, "reason": why_left(day, plan, lot)}
+            for lot in lots
+            if lot.id not in taken
+        ],
+    }
+
+
+def planned_pickups(body: PickupAsks) -> dict:
+    requests = tuple(Request(a.field, a.confirmed, a.first_block, a.last_block) for a in body.requests)
+    try:
+        return pickups_json(body.date, requests)
+    except Refused as reason:
+        raise HTTPException(422, str(reason))
+
+
+@app.post("/api/pickups/plan")
+def pickups(body: PickupAsks) -> dict:
+    """Give trucks, times and buyers to farmers' confirmed fields. Nothing is stored or booked."""
+    return planned_pickups(body)
 
 
 # Serve the built web page too, so one server and one link are enough.
