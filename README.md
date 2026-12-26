@@ -23,6 +23,8 @@ In development. Working so far:
 
 - two simulated planning days with farms, trucks, buyer capacity and pickup windows
 - a nearest-first schedule, used as the manual baseline
+- an optimised schedule that picks truck, time block and buyer together (OR-Tools CP-SAT):
+  fewest uncollected tonnes first, then shortest distance, then earliest finish
 
 ## Setup
 

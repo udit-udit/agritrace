@@ -99,6 +99,8 @@ class Plan:
     method: str
     requested_kg: int
     trips: tuple[Trip, ...] = field(default_factory=tuple)
+    # True only when the solver proved that no better plan exists for this model.
+    proven_best: bool = False
 
     @property
     def collected_kg(self) -> int:
