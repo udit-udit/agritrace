@@ -3,9 +3,10 @@ import { type Comparison, useApi } from "./api";
 import BenchmarkView from "./BenchmarkView";
 import BreakdownView from "./BreakdownView";
 import BuyerView from "./BuyerView";
+import CropView from "./CropView";
 import ScheduleView from "./ScheduleView";
 
-const VIEWS = { schedule: "Schedule", breakdown: "Truck breakdown", buyers: "Buyers", benchmark: "500-day test" };
+const VIEWS = { schedule: "Schedule", breakdown: "Truck breakdown", buyers: "Buyers", crops: "Crop map", benchmark: "500-day test" };
 type View = keyof typeof VIEWS;
 
 export default function App() {
@@ -21,7 +22,7 @@ export default function App() {
           <h1>AgriTrace</h1>
           <p>Get straw off the field before the farmer's deadline.</p>
         </div>
-        <span className="tag">Simulated data</span>
+        <span className="tag">{view === "crops" ? "Real satellite images" : "Simulated data"}</span>
       </header>
       <nav aria-label="Views">
         {(Object.keys(VIEWS) as View[]).map((key) => (
@@ -29,7 +30,7 @@ export default function App() {
             {VIEWS[key]}
           </button>
         ))}
-        {view !== "benchmark" && (
+        {view !== "benchmark" && view !== "crops" && (
           <label>
             Day{" "}
             <select value={dayId} onChange={(event) => setDayId(event.target.value)}>
@@ -45,6 +46,8 @@ export default function App() {
       <main>
         {view === "benchmark" ? (
           <BenchmarkView />
+        ) : view === "crops" ? (
+          <CropView />
         ) : error ? (
           <p role="alert">Could not load this day. {error}. Is the Python server running?</p>
         ) : !data ? (

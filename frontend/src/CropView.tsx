@@ -1,0 +1,123 @@
+import { useEffect, useState } from "react";
+import { type Crops, shortDate, type Stage, STAGE_KEYS, STAGES, useApi } from "./api";
+import CropMap from "./CropMap";
+import FieldHistory from "./FieldHistory";
+
+const SECONDS_PER_IMAGE = 1.5;
+const whole = (hectares: number) => Math.round(hectares).toLocaleString("en-IN");
+
+/** Start on the date when the most crop is about to be cut: that is when pickups get planned. */
+const busiest = (crops: Crops) => {
+  const maturing = crops.images.map((image) => image.hectares.maturing);
+  return maturing.indexOf(Math.max(...maturing));
+};
+
+/** Start with the largest field that went through every stage, so its history explains them all. */
+const example = (crops: Crops) => {
+  const full = crops.fields.filter((f) => STAGE_KEYS.every((stage) => f.stages.includes(stage)));
+  return (full.length ? full : crops.fields).reduce((a, b) => (b.hectares > a.hectares ? b : a)).id;
+};
+
+export default function CropView() {
+  const { data, error } = useApi<Crops>("/api/crops");
+  if (error) return <p role="alert">Could not load the crop map. {error}.</p>;
+  if (!data) return <p role="status">Loading the crop map…</p>;
+  return <CropSeason crops={data} />;
+}
+
+function CropSeason({ crops }: { crops: Crops }) {
+  const [image, setImage] = useState(() => busiest(crops));
+  const [chosen, setChosen] = useState(() => example(crops));
+  const [only, setOnly] = useState<Stage | null>(null);
+  const [colours, setColours] = useState(true);
+  const [playing, setPlaying] = useState(false);
+  const lastImage = crops.images.length - 1;
+  const { date, hazy, hectares } = crops.images[image];
+
+  useEffect(() => {
+    if (!playing) return;
+    if (image === lastImage) return setPlaying(false);
+    const timer = setTimeout(() => setImage(image + 1), SECONDS_PER_IMAGE * 1000);
+    return () => clearTimeout(timer);
+  }, [playing, image, lastImage]);
+
+  const pick = (n: number) => {
+    setPlaying(false);
+    setImage(n);
+  };
+  const play = () => {
+    if (!playing && image === lastImage) setImage(0);
+    setPlaying(!playing);
+  };
+
+  return (
+    <>
+      <h2>
+        {hazy
+          ? `${shortDate(date)}: too hazy to judge any field`
+          : `${shortDate(date)}: ${whole(hectares.maturing)} ha close to harvest, ${whole(hectares.harvested)} ha already cut`}
+      </h2>
+      <p className="note">
+        {crops.fields.length.toLocaleString("en-IN")} fields in a 5 km square near Sangrur, from real satellite images. Click a field to
+        see its season.
+      </p>
+
+      <div className="season">
+        <button onClick={play}>{playing ? "Pause" : "Play season"}</button>
+        <div>
+          <div className="columns" aria-hidden="true">
+            {crops.images.map((shot, n) => (
+              <div key={shot.date} className={n === image ? "column now" : "column"} onClick={() => pick(n)}>
+                <div>
+                  {[...STAGE_KEYS].reverse().map(
+                    (stage) =>
+                      shot.hectares[stage] > 0 && (
+                        <i key={stage} title={`${shortDate(shot.date)}: ${STAGES[stage].name}, ${whole(shot.hectares[stage])} ha`}
+                          style={{ flexGrow: shot.hectares[stage], background: STAGES[stage].colour }} />
+                      ),
+                  )}
+                </div>
+                <span>{shortDate(shot.date)}</span>
+              </div>
+            ))}
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={lastImage}
+            value={image}
+            onChange={(event) => pick(Number(event.target.value))}
+            aria-label="Image date"
+            aria-valuetext={shortDate(date)}
+          />
+        </div>
+      </div>
+
+      <div className="stages" role="group" aria-label="Show one stage only">
+        {STAGE_KEYS.map((stage) => (
+          <button key={stage} aria-pressed={only === stage} onClick={() => setOnly(only === stage ? null : stage)}>
+            <i className="dot" style={{ background: STAGES[stage].colour }} /> {STAGES[stage].name} <b>{whole(hectares[stage])} ha</b>
+          </button>
+        ))}
+        <label className="check">
+          <input type="checkbox" checked={colours} onChange={(event) => setColours(event.target.checked)} /> Colour the fields
+        </label>
+      </div>
+
+      <div className="crops">
+        <CropMap crops={crops} image={image} only={only} colours={colours} chosen={chosen} onChoose={setChosen} />
+        <aside aria-live="polite">
+          <FieldHistory id={chosen} image={image} onImage={pick} />
+        </aside>
+      </div>
+
+      <h3>How to read this map</h3>
+      <p>
+        Field borders are worked out from the images and are not surveyed. Stages come from simple rules on how green and how moist a
+        field looks, and have not been checked on the ground. Each date uses only images taken up to that day. A satellite cannot tell
+        that straw is ready to collect, so a farmer must confirm before a truck is booked.
+      </p>
+      <p className="note">Images: {crops.source}. Contains modified Copernicus Sentinel data 2026.</p>
+    </>
+  );
+}

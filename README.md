@@ -38,6 +38,8 @@ In development. Working so far:
   straw saved and which farmers to call. Try hiring a spare truck, or keep every farm
   whose truck still works
 - a map of every truck trip (Leaflet, OpenStreetMap)
+- a crop map page: 2,126 real fields coloured by stage over the satellite photo, with a date
+  slider, hectares in each stage and the season of any field you click
 - a web API (FastAPI) that returns all three schedules for a day as JSON, and the crop
   stages, field histories and satellite photos
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit

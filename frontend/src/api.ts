@@ -111,6 +111,34 @@ export type BreakdownTest = {
   days_proven_best: number;
 };
 
+/** Stages in season order. The colours stay apart for colour-blind readers. */
+export const STAGES = {
+  growing: { name: "Growing", colour: "#1b7f3b" },
+  maturing: { name: "Maturing", colour: "#eda100" },
+  harvested: { name: "Harvested", colour: "#b5367a" },
+  "next crop": { name: "Next crop", colour: "#2a78d6" },
+  unknown: { name: "Unknown", colour: "#8a9490" },
+};
+export type Stage = keyof typeof STAGES;
+export const STAGE_KEYS = Object.keys(STAGES) as Stage[];
+
+export type CropField = { id: string; hectares: number; outline: [number, number][]; stages: Stage[] };
+export type CropImage = { date: string; photo: string; hazy: boolean; hectares: Record<Stage, number> };
+export type Crops = {
+  source: string;
+  corners: [[number, number], [number, number]];
+  images: CropImage[];
+  fields: CropField[];
+};
+export type FieldHistory = {
+  id: string;
+  hectares: number;
+  history: { date: string; hazy: boolean; ndvi: number | null; ndmi: number | null; stage: Stage }[];
+};
+
+export const shortDate = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+
 type Loaded<T> = { data?: T; error?: string };
 
 /** "Sunam S01", but just "Farm A" when the name already ends with the id. */
