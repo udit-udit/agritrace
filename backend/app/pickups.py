@@ -1,0 +1,84 @@
+"""Pickup requests made by farmers from the crop map. Mock only: nothing is booked.
+
+A satellite cannot tell that straw is ready, so a field becomes a job only when
+the farmer confirms it. A field usually holds more straw than one truck, so its
+likely estimate is split into equal truck loads.
+"""
+
+from dataclasses import dataclass
+from math import ceil
+
+from .models import Lot, Place
+from .stages import HARVESTED, MATURING, Field, Season
+from .straw import estimate
+
+BLOCKS = (1, 2, 3, 4)
+MAX_LOAD_KG = 6000  # the largest truck
+MAX_LOADS = 20  # keeps one planning run short on a free server
+# Growing fields are too early. After the next crop appears, the window has passed.
+CAN_ASK = (MATURING, HARVESTED)
+
+
+class Refused(ValueError):
+    """A request that cannot become a job, with the reason in plain words."""
+
+
+@dataclass(frozen=True)
+class Request:
+    field_id: str
+    confirmed: bool
+    first_block: int
+    last_block: int
+
+
+def centre(field: Field) -> Place:
+    """The average corner: close enough for road distances of several kilometres."""
+    latitudes, longitudes = zip(*field.outline)
+    return Place(sum(latitudes) / len(latitudes), sum(longitudes) / len(longitudes))
+
+
+def loads(request: Request, field: Field) -> list[Lot]:
+    total = estimate(field.hectares).likely_kg
+    count = ceil(total / MAX_LOAD_KG)
+    share, extra = divmod(total, count)
+    return [
+        Lot(
+            field.id if count == 1 else f"{field.id}-{n + 1}",
+            f"Field {field.id}",
+            share + (n < extra),
+            request.first_block,
+            request.last_block,
+            centre(field),
+        )
+        for n in range(count)
+    ]
+
+
+def make_lots(requests: list[Request], season: Season, stage_of: dict[str, list[str]], date: str) -> tuple[Lot, ...]:
+    """Check every request against what was known on the date, and turn it into truck loads."""
+    if date not in season.dates:
+        raise Refused(f"No satellite image for {date}")
+    if not requests:
+        raise Refused("No pickup requests yet")
+    image = season.dates.index(date)
+    fields = {field.id: field for field in season.fields}
+    lots: list[Lot] = []
+    seen = set()
+    for request in requests:
+        field = fields.get(request.field_id)
+        if field is None:
+            raise Refused(f"No field called {request.field_id}")
+        if field.id in seen:
+            raise Refused(f"Field {field.id} is listed twice")
+        seen.add(field.id)
+        if not request.confirmed:
+            raise Refused(f"Field {field.id}: the farmer has not confirmed the harvest")
+        stage = stage_of[field.id][image]
+        if stage not in CAN_ASK:
+            raise Refused(f"Field {field.id} looks {stage} on {date}, so no pickup can be requested")
+        if not (request.first_block in BLOCKS and request.last_block in BLOCKS and request.first_block <= request.last_block):
+            raise Refused(f"Field {field.id}: choose a pickup window between blocks {BLOCKS[0]} and {BLOCKS[-1]}")
+        lots += loads(request, field)
+    if len(lots) > MAX_LOADS:
+        raise Refused(f"That is {len(lots)} truck loads. One planning day takes at most {MAX_LOADS}")
+    return tuple(lots)
