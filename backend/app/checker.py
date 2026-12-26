@@ -1,12 +1,13 @@
 """Independent check of a finished schedule.
 
-This file does not import the optimiser. It looks everything up in the original
-day again, so a mistake in the optimiser cannot hide itself here.
+This file does not import the optimiser or the repair engine. It looks everything
+up in the original day again, so a mistake in either cannot hide itself here.
 """
 
 from collections import Counter
+from dataclasses import replace
 
-from .models import Plan, Scenario
+from .models import Plan, Scenario, Truck
 
 
 def find_problems(day: Scenario, plan: Plan) -> list[str]:
@@ -51,3 +52,31 @@ def find_problems(day: Scenario, plan: Plan) -> list[str]:
     if plan.requested_kg != day.requested_kg:
         problems.append("Requested total does not match the day")
     return problems
+
+
+def find_repair_problems(
+    day: Scenario, plan: Plan, repaired: Plan, truck_id: str, block: int, spare: Truck | None = None
+) -> list[str]:
+    """Check a repaired plan against the original day and the original plan.
+
+    The breakdown is applied again here instead of trusting the repair engine.
+    """
+    trucks = {truck.id: truck for truck in day.trucks}
+    problems = []
+    if truck_id not in trucks:
+        return [f"Unknown truck {truck_id}"]
+    for trip in repaired.trips:
+        name = f"Block {trip.block}, truck {trip.truck_id}, lot {trip.lot_id}"
+        if trip.truck_id == truck_id and trip.block >= block:
+            problems.append(f"{name}: truck has broken down")
+        if spare and trip.truck_id == spare.id and trip.block < block:
+            problems.append(f"{name}: spare truck used before the breakdown")
+
+    past = {trip for trip in plan.trips if trip.block < block}
+    claimed_past = {trip for trip in repaired.trips if trip.block < block}
+    for trip in sorted(past ^ claimed_past, key=lambda t: (t.block, t.truck_id, t.lot_id)):
+        change = "removed from" if trip in past else "added to"
+        problems.append(f"Lot {trip.lot_id}, truck {trip.truck_id}: {change} block {trip.block}, already finished")
+
+    with_spare = replace(day, trucks=day.trucks + ((spare,) if spare else ()))
+    return problems + find_problems(with_spare, repaired)
