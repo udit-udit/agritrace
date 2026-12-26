@@ -9,16 +9,14 @@ from app.models import Trip, Truck
 from app.planner import optimise
 from app.random_days import random_day
 from app.repair import Breakdown, repair
-from app.scenarios import sangrur_day
 
 SPARE = Truck("SPARE", 6000, frozenset({1, 2, 3, 4}))
 
 
 @pytest.fixture(scope="module")
-def case():
+def case(sangrur):
     """Sangrur, with T1 lost from block 3."""
-    day = sangrur_day()
-    plan = optimise(day)
+    day, plan = sangrur
     return day, plan, repair(day, plan, Breakdown("T1", 3)).repaired
 
 
@@ -89,10 +87,9 @@ def test_random_repairs_are_accepted(seed):
     assert find_repair_problems(day, plan, repaired, truck, block) == []
 
 
-def test_dropping_a_farm_is_only_a_problem_under_the_kinder_rule():
+def test_dropping_a_farm_is_only_a_problem_under_the_kinder_rule(sangrur):
     # Losing T3 at the start: saving the most straw drops S09, which was on T1.
-    day = sangrur_day()
-    plan = optimise(day)
+    day, plan = sangrur
     most_straw = repair(day, plan, Breakdown("T3", 1)).repaired
     assert find_repair_problems(day, plan, most_straw, "T3", 1) == []
     found = find_repair_problems(day, plan, most_straw, "T3", 1, keep_farms=True)

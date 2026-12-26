@@ -50,8 +50,10 @@ def test_sangrur_beats_the_manual_schedule_within_the_buyer_limit():
     assert plan.proven_best
 
 
-def test_same_day_gives_the_same_plan():
-    assert optimise(sangrur_day()) == optimise(sangrur_day())
+def test_tied_plans_do_not_depend_on_how_the_solver_searches():
+    # Different seeds stand in for different computers, which find tied plans in another order.
+    plans = [optimise(sangrur_day(), seed=seed) for seed in range(1, 9)]
+    assert all(plan == plans[0] for plan in plans)
 
 
 def test_no_trucks_means_nothing_is_collected():

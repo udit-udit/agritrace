@@ -2,8 +2,10 @@
 
 Shared scheduling and matching for crop residue collection.
 
-**Problem statement:** HLT-WM-10, Crop residue collection scheduling
-**Event:** HyperLearningTech Winter Hackathon '26 (solo entry)
+**Problem statement:** HLT-WM-10, Crop residue collection scheduling  
+**Event:** HyperLearningTech Winter Hackathon '26 (solo entry)  
+**Live site:** https://agritrace-svs7.onrender.com (the free server sleeps when unused, so the
+first visit can take about a minute)
 
 ## Problem
 
@@ -65,14 +67,14 @@ days (7,109 lots). Every seed from 1 to 500 is included.
 | Mean uncollected per day | 20.1 t | 16.7 t | 15.2 t |
 | Buyers' minimum orders met | 72.5% | 80.7% | 89.8% |
 | Buyer capacity used | 64.6% | 70.7% | 73.4% |
-| Mean travel per day | 588.7 km | 659.7 km | 662.9 km |
+| Mean travel per day | 588.7 km | 659.7 km | 662.8 km |
 | Travel per collected tonne | 16.24 km | 16.65 km | 16.10 km |
 
 - Against manual, the optimiser left less straw on 473 days, the same on 27 and more on none.
   Mean gain: 4.9 t per day (95% bootstrap interval 4.6 to 5.3 t).
 - Against deadline first, it left less on 359 days, the same on 141 and more on none.
   Mean gain: 1.6 t per day (1.4 to 1.7 t).
-- 474 of 500 plans were proven best. The other 26 are the best found in the time limit.
+- 475 of 500 plans were proven best. The other 25 are the best found in the time limit.
 - These figures describe our invented random days, not real farms. The manual side is
   a nearest-first rule, not a record of real dispatchers, and neither simple
   rule looks at minimum orders.
@@ -85,16 +87,16 @@ Doing nothing means cancelling the rest of that truck's trips.
 | Measure | Do nothing | Most straw | Keep farms |
 |---|---|---|---|
 | Mean uncollected per day (15.2 t without a breakdown) | 24.6 t | 22.4 t | 23.2 t |
-| Lost straw won back | 0% | 23.8% | 15.1% |
-| Farms dropped though their truck still works | 0% | 20.6% | 0% |
-| Buyers' minimum orders met | 62.2% | 69.6% | 67.7% |
-| Extra driving per day | 0 km | 30.2 km | 31.3 km |
+| Lost straw won back | 0% | 24.0% | 14.8% |
+| Farms dropped though their truck still works | 0% | 21.0% | 0% |
+| Buyers' minimum orders met | 62.6% | 69.2% | 67.8% |
+| Extra driving per day | 0 km | 32.8 km | 32.1 km |
 
 - Saving the most straw means some small farms lose their pickup to heavier loads. The keep
   farms rule never does that but wins back less. The dispatcher chooses on the page.
-- Most straw saves 2.2 t per breakdown (95% bootstrap interval 2.0 to 2.5 t). It beat doing
-  nothing on 335 days, matched it on 165 and was worse on none.
-- Keep farms saves 1.4 t (1.2 to 1.7 t). It beat doing nothing on 133 days, matched it on 367
+- Most straw saves 2.3 t per breakdown (95% bootstrap interval 2.0 to 2.5 t). It beat doing
+  nothing on 325 days, matched it on 175 and was worse on none.
+- Keep farms saves 1.4 t (1.1 to 1.6 t). It beat doing nothing on 128 days, matched it on 372
   and was worse on none.
 
 Repeat the tests from `backend` with `python -m app.benchmark` and

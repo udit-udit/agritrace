@@ -9,15 +9,9 @@ from app.models import Plan, Truck
 from app.planner import optimise, possible_trips
 from app.random_days import random_day
 from app.repair import Breakdown, repair, rest_of_day
-from app.scenarios import five_farms, sangrur_day
+from app.scenarios import five_farms
 
 SPARE = Truck("SPARE", 6000, frozenset({1, 2, 3, 4}))
-
-
-@pytest.fixture(scope="module")
-def sangrur():
-    day = sangrur_day()
-    return day, optimise(day)
 
 
 def test_t1_failing_in_block_3_matches_the_hand_calculation(sangrur):

@@ -6,8 +6,13 @@ Four goals are solved in order, and a later goal can never undo an earlier one:
 3. then drive the shortest total distance,
 4. then finish early, to leave spare time if something goes wrong.
 
+Many plans can tie on all of these (43,584 on the Sangrur day), so a last fixed
+tie-break makes every computer choose the same one.
+
 When a plan is being repaired, keeping promised trips comes between goals 2 and 3.
 """
+
+from random import Random
 
 from ortools.sat.python import cp_model
 
@@ -101,7 +106,11 @@ def optimise(
         # Each promised trip that disappears or changes counts as one broken promise.
         goals.append(len(promised) - sum(chosen(lambda t: t in promised)))
     goals += [distance, lateness]
-    for goal in goals:
+    # Give every trip a fixed random number and prefer the lowest total. It has no
+    # meaning for the farm, so it comes last and does not affect "proven best".
+    numbers = Random(0)
+    tie_break = sum(v * numbers.randrange(1_000_000) for v in use)
+    for goal in [*goals, tie_break]:
         model.minimize(goal)
         # Start from the plan found so far, which already meets the earlier goals.
         model.clear_hints()
@@ -111,10 +120,11 @@ def optimise(
         if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
             if status != cp_model.UNKNOWN:
                 raise RuntimeError(f"Solver failed: {solver.status_name(status)}")
-            proven = False  # out of time: keep the plan from the previous goal
+            proven = proven and goal is tie_break  # out of time: keep the previous plan
             break
         picked = [solver.value(var) for var in use]
-        proven = proven and status == cp_model.OPTIMAL
+        if goal is not tie_break:
+            proven = proven and status == cp_model.OPTIMAL
         # Lock in this goal before moving to the next one.
         model.add(goal <= solver.value(goal))
 

@@ -43,10 +43,10 @@ def test_saved_benchmark_is_served():
 def test_breakdown_returns_the_repair_and_who_is_affected():
     body = client.get("/api/days/sangrur/breakdown?truck=T1&block=3").json()
     missed = [body[key]["uncollected_t"] for key in ("morning", "do_nothing", "repaired")]
-    assert missed == [2.5, 13.2, 7.3]
-    assert (body["trips_lost"], body["kept"], body["promised"]) == (2, 1, 3)
+    assert missed == [2.5, 12.8, 7.3]
+    assert (body["trips_lost"], body["kept"], body["promised"]) == (2, 2, 3)
     changes = {change["lot"]: change for change in body["changes"]}
-    assert set(changes) == {"S02", "S06", "S08", "S10"}  # S05 keeps its promised trip
+    assert set(changes) == {"S06", "S10", "S11"}  # S08 and S09 keep their promised trips
     assert changes["S10"]["after"] is None
     assert (changes["S06"]["before"]["block"], changes["S06"]["after"]["block"]) == (3, 4)
 
