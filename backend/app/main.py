@@ -4,6 +4,8 @@ Run from the backend folder: uvicorn app.main:app --reload
 Interactive documentation is then at http://127.0.0.1:8000/docs
 """
 
+import csv
+import io
 import json
 from collections import Counter
 from functools import lru_cache
@@ -11,7 +13,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field as Limit
 
@@ -324,6 +326,31 @@ def planned_pickups(body: PickupAsks) -> dict:
 def pickups(body: PickupAsks) -> dict:
     """Give trucks, times and buyers to farmers' confirmed fields. Nothing is stored or booked."""
     return planned_pickups(body)
+
+
+TRIP_SHEET_COLUMNS = ("block", "truck", "load", "tonnes_estimated", "latitude", "longitude", "buyer", "trip_km")
+
+
+@app.post("/api/pickups/tripsheet")
+def trip_sheet(body: PickupAsks) -> Response:
+    """The same pickup plan as a CSV file for drivers, with where each field is."""
+    result = planned_pickups(body)
+    places = {lot["id"]: lot["place"] for lot in result["day"]["lots"]}
+    buyers = {buyer["id"]: buyer["name"] for buyer in result["day"]["buyers"]}
+    sheet = io.StringIO()
+    rows = csv.writer(sheet)
+    rows.writerow(TRIP_SHEET_COLUMNS)
+    for trip in result["plan"]["trips"]:  # already in block and truck order
+        place = places[trip["lot"]]
+        rows.writerow([
+            trip["block"], trip["truck"], trip["lot"], trip["tonnes"],
+            round(place["lat"], 5), round(place["lon"], 5), buyers[trip["buyer"]], trip["km"],
+        ])
+    return Response(
+        sheet.getvalue(),
+        media_type="text/csv",
+        headers={"Content-Disposition": f'attachment; filename="trip-sheet-{body.date}.csv"'},
+    )
 
 
 # Serve the built web page too, so one server and one link are enough.

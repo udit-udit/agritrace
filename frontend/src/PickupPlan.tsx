@@ -29,6 +29,22 @@ export default function PickupPlan({ date, requests, onRemove }: Props) {
     return () => request.abort();
   }, [body]);
 
+  const [problem, setProblem] = useState("");
+  const download = async () => {
+    setProblem("");
+    try {
+      const reply = await fetch("/api/pickups/tripsheet", { method: "POST", headers: { "Content-Type": "application/json" }, body });
+      if (!reply.ok) throw new Error();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(await reply.blob());
+      link.download = `trip-sheet-${date}.csv`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    } catch {
+      setProblem("The trip sheet could not be downloaded. Please try again.");
+    }
+  };
+
   const { result, error } = answer.body === body ? answer : { result: undefined, error: undefined };
 
   return (
@@ -56,6 +72,14 @@ export default function PickupPlan({ date, requests, onRemove }: Props) {
             </b>
             , {result.plan.travel_km} km of driving.
           </p>
+          {result.plan.trips.length > 0 && (
+            <p>
+              <button className="download" onClick={download}>
+                Download trip sheet (CSV)
+              </button>
+            </p>
+          )}
+          {problem && <p role="alert">{problem}</p>}
           <div className="scroll">
             <table>
               <thead>

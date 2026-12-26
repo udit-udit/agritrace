@@ -1,5 +1,7 @@
 """Scheduling of confirmed fields, through the API, on the real satellite fields."""
 
+import csv
+import io
 from dataclasses import replace
 
 from fastapi.testclient import TestClient
@@ -52,3 +54,23 @@ def test_buyer_full_is_given_as_the_reason():
     plan = schedule(tiny)
     [left, _] = [lot for lot in lots if lot.id not in {t.lot_id for t in plan.trips}]
     assert why_left(tiny, plan, left) == "no buyer has room left for it"
+
+
+def test_trip_sheet_lists_the_same_trips_with_field_positions():
+    fields = maturing(3)
+    requests = [{"field": f, "confirmed": True, "first_block": 1, "last_block": 4} for f in fields]
+    body = {"date": DATE, "requests": requests}
+    plan = client.post("/api/pickups/plan", json=body).json()
+    reply = client.post("/api/pickups/tripsheet", json=body)
+    assert reply.headers["content-type"].startswith("text/csv")
+    assert f"trip-sheet-{DATE}.csv" in reply.headers["content-disposition"]
+    rows = list(csv.DictReader(io.StringIO(reply.text)))
+    assert [(r["load"], r["truck"], int(r["block"])) for r in rows] == [
+        (t["lot"], t["truck"], t["block"]) for t in plan["plan"]["trips"]
+    ]
+    assert all(30 < float(r["latitude"]) < 31 and 75 < float(r["longitude"]) < 76 for r in rows)
+
+
+def test_trip_sheet_refuses_an_unconfirmed_field():
+    request = {"field": maturing(1)[0], "confirmed": False, "first_block": 1, "last_block": 4}
+    assert client.post("/api/pickups/tripsheet", json={"date": DATE, "requests": [request]}).status_code == 422
