@@ -40,8 +40,8 @@ In development. Working so far:
 - a map of every truck trip (Leaflet, OpenStreetMap)
 - a web API (FastAPI) that returns all three schedules for a day as JSON
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
-- ten real satellite images of farmland near Sangrur, September to December 2026, ready
-  for a crop stage map
+- ten real satellite images of farmland near Sangrur, September to December 2026, and
+  2,126 field outlines found in them with a watershed, ready for a crop stage map
 
 ## Results on simulated data
 
@@ -150,7 +150,14 @@ again:
 pip install -r backend/requirements-satellite.txt
 cd backend
 python -m satellite.fetch_images
+python -m satellite.outline_fields
 ```
+
+Field outlines are computed, not surveyed, and we have no official borders to check them
+against. Instead we hid each of the nine sharp dates in turn, outlined the fields from the
+other eight, and measured how much greenness still varied inside them on the hidden date:
+32% of all variation, against 49% for a square grid with the same number of pieces. Plots
+under 0.2 ha are left out, and neighbours that are always farmed alike come out as one field.
 
 ## AI contribution
 
