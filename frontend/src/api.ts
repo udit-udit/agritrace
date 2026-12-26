@@ -89,6 +89,22 @@ export type Benchmark = Record<Method, BenchmarkMethod> & {
   days_proven_best: number;
 };
 
+export type BreakdownTest = {
+  days: number;
+  mean_missed_t: { morning: number; nothing: number; repaired: number };
+  mean_saved_t: number;
+  mean_saved_95_range_t: [number, number];
+  recovery_pct: number;
+  days_better: number;
+  days_equal: number;
+  days_worse: number;
+  mean_extra_km: number;
+  orders_met_pct: { nothing: number; repaired: number };
+  promised_kept_pct: number;
+  promised_dropped_pct: number;
+  days_proven_best: number;
+};
+
 type Loaded<T> = { data?: T; error?: string };
 
 /** "Sunam S01", but just "Farm A" when the name already ends with the id. */

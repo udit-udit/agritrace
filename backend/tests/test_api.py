@@ -63,3 +63,10 @@ def test_bad_breakdowns_are_explained():
     assert reply.status_code == 422 and "Try: T1, T2, T3" in reply.json()["detail"]
     reply = client.get("/api/days/sangrur/breakdown?truck=T1&block=9")
     assert reply.status_code == 422 and "Try: 1, 2, 3, 4" in reply.json()["detail"]
+
+
+def test_saved_breakdown_results_are_served():
+    body = client.get("/api/breakdowns").json()
+    assert body["simulated"] is True
+    assert body["days_better"] + body["days_equal"] + body["days_worse"] == body["days"]
+    assert body["days_failing_checker"] == 0

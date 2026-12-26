@@ -76,8 +76,27 @@ days (7,109 lots). Every seed from 1 to 500 is included.
   a nearest-first rule, not a record of real dispatchers, and neither simple
   rule looks at minimum orders.
 
-Repeat it with `python -m app.benchmark` from `backend` (one to two minutes). Raw rows are in
-[benchmark.csv](backend/results/benchmark.csv). Plans that reach the time limit can
+### 500 truck breakdowns
+
+On each of the same 500 days, one random truck fails at the start of a random block.
+Doing nothing means cancelling the rest of that truck's trips.
+
+| Measure | Do nothing | Repaired |
+|---|---|---|
+| Mean uncollected per day (15.2 t without a breakdown) | 24.6 t | 22.4 t |
+| Buyers' minimum orders met | 62.2% | 69.6% |
+
+- The repair wins back 23.8% of the straw the breakdowns would cost: 2.2 t per breakdown
+  (95% bootstrap interval 2.0 to 2.5 t), for 30 km more driving.
+- It was better than doing nothing on 335 days, the same on 165 and worse on none.
+- It keeps 70.6% of the later trips whose truck still worked exactly as promised, but drops
+  20.6% of those farms to make room for heavier loads. That saves the most straw but is hard
+  on small farms.
+
+Repeat the tests from `backend` with `python -m app.benchmark` and
+`python -m app.breakdown_benchmark` (one to two minutes each). Raw rows are in
+[benchmark.csv](backend/results/benchmark.csv) and
+[breakdowns.csv](backend/results/breakdowns.csv). Plans that reach the time limit can
 differ slightly between computers.
 
 ## Setup

@@ -185,13 +185,23 @@ def breakdown(day_id: str, truck: str, block: int, spare: bool = False) -> dict:
     return breakdown_json(day_id, truck, block, spare)
 
 
+def saved_result(name: str) -> dict:
+    file = RESULTS / f"{name}.json"
+    if not file.exists():
+        raise HTTPException(404, f"No saved {name} results. The README says how to create them")
+    return json.loads(file.read_text())
+
+
 @app.get("/api/benchmark")
 def benchmark() -> dict:
-    """Saved summary of both schedules on many random simulated days."""
-    file = RESULTS / "benchmark.json"
-    if not file.exists():
-        raise HTTPException(404, "No benchmark saved yet. Run: python -m app.benchmark")
-    return json.loads(file.read_text())
+    """Saved summary of every schedule on many random simulated days."""
+    return saved_result("benchmark")
+
+
+@app.get("/api/breakdowns")
+def breakdowns() -> dict:
+    """Saved summary of one random truck breakdown on each of the same days."""
+    return saved_result("breakdowns")
 
 
 # Serve the built web page too, so one server and one link are enough.
