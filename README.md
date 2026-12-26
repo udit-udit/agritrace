@@ -19,7 +19,10 @@ reports uncollected tonnes and travel distance for both.
 
 ## Status
 
-In development. This section will list only features that work.
+In development. Working so far:
+
+- two simulated planning days with farms, trucks, buyer capacity and pickup windows
+- a nearest-first schedule, used as the manual baseline
 
 ## Setup
 
@@ -30,6 +33,13 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r backend/requirements.txt
 pytest
+```
+
+Print the manual schedule for a simulated day (`five-farms` or `sangrur`):
+
+```bash
+cd backend
+python -m app.report five-farms
 ```
 
 ## Data
