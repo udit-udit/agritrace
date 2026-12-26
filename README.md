@@ -38,7 +38,8 @@ In development. Working so far:
   straw saved and which farmers to call. Try hiring a spare truck, or keep every farm
   whose truck still works
 - a map of every truck trip (Leaflet, OpenStreetMap)
-- a web API (FastAPI) that returns all three schedules for a day as JSON
+- a web API (FastAPI) that returns all three schedules for a day as JSON, and the crop
+  stages, field histories and satellite photos
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
 - ten real satellite images of farmland near Sangrur, September to December 2026, and
   2,126 field outlines found in them with a watershed

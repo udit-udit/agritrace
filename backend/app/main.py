@@ -5,10 +5,13 @@ Interactive documentation is then at http://127.0.0.1:8000/docs
 """
 
 import json
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .baseline import deadline_first, nearest_first
@@ -20,8 +23,11 @@ from .planner import optimise
 from .repair import Breakdown, repair
 from .report import km_per_tonne
 from .scenarios import SCENARIOS
+from .stages import FOLDER as PHOTOS
+from .stages import MAX_HAZE, STAGES, load_season, season_stages
 
 app = FastAPI(title="AgriTrace", description="Crop residue collection scheduling on simulated data")
+app.add_middleware(GZipMiddleware)  # the crop map is about 800 KB, or 120 KB zipped
 
 
 def place_json(place: Place | None) -> dict | None:
@@ -204,6 +210,71 @@ def benchmark() -> dict:
 def breakdowns() -> dict:
     """Saved summary of one random truck breakdown on each of the same days."""
     return saved_result("breakdowns")
+
+
+@lru_cache
+def crops_json() -> dict:
+    season = load_season()
+    labels = season_stages()
+    images = []
+    for i, day in enumerate(season.dates):
+        area = Counter()
+        for field in season.fields:
+            area[labels[field.id][i]] += field.hectares
+        images.append({
+            "date": day,
+            "photo": f"/api/crops/photos/{day}.jpg",
+            "hazy": season.haze[i] > MAX_HAZE,
+            "hectares": {stage: round(area[stage], 1) for stage in STAGES},
+        })
+    return {
+        "source": season.source,
+        "corners": season.corners,
+        "images": images,
+        "fields": [
+            {"id": f.id, "hectares": f.hectares, "outline": f.outline, "stages": labels[f.id]}
+            for f in season.fields
+        ],
+    }
+
+
+@app.get("/api/crops")
+def crops() -> dict:
+    """Real satellite fields near Sangrur, with the crop stage of each on every image date."""
+    return crops_json()
+
+
+@app.get("/api/crops/fields/{field_id}")
+def crop_field(field_id: str) -> dict:
+    """One field's greenness (NDVI) and moisture (NDMI) over the season, and its stages."""
+    season = load_season()
+    field = next((f for f in season.fields if f.id == field_id), None)
+    if field is None:
+        raise HTTPException(404, f"No field called {field_id}")
+    return {
+        "id": field.id,
+        "hectares": field.hectares,
+        "history": [
+            {
+                "date": day,
+                "hazy": haze > MAX_HAZE,
+                "ndvi": None if green is None else green / 100,
+                "ndmi": None if moist is None else moist / 100,
+                "stage": stage,
+            }
+            for day, haze, green, moist, stage in zip(
+                season.dates, season.haze, field.ndvi, field.ndmi, season_stages()[field.id]
+            )
+        ],
+    }
+
+
+@app.get("/api/crops/photos/{day}.jpg")
+def crop_photo(day: str) -> FileResponse:
+    """The satellite photo of one date, already drawn on the web map's grid."""
+    if day not in load_season().dates:
+        raise HTTPException(404, f"No satellite photo for {day}")
+    return FileResponse(PHOTOS / f"{day}.jpg", headers={"Cache-Control": "public, max-age=86400"})
 
 
 # Serve the built web page too, so one server and one link are enough.
