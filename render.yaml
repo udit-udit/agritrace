@@ -1,0 +1,8 @@
+# Render reads this file to create the live site. It holds no secrets.
+services:
+  - type: web
+    name: agritrace
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
