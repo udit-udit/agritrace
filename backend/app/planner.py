@@ -41,18 +41,33 @@ def most_collectable_kg(day: Scenario) -> int:
 
 
 def optimise(
-    day: Scenario, seconds_per_goal: float = 10, seed: int = 7, promised: tuple[Trip, ...] = ()
+    day: Scenario,
+    seconds_per_goal: float = 10,
+    seed: int = 7,
+    promised: tuple[Trip, ...] = (),
+    keep_farms: bool = False,
 ) -> Plan:
+    """Find the best plan. Promised trips must be possible together, as in a repair.
+
+    With keep_farms, every farm with a promised trip must still be collected, though
+    its truck, time or buyer may change.
+    """
     trips = possible_trips(day)
     model = cp_model.CpModel()
     # use[n] is 1 when trip n is part of the plan.
     use = [model.new_bool_var(f"{t.lot_id}_{t.truck_id}_{t.block}_{t.buyer_id}") for t in trips]
 
+    must_collect = {trip.lot_id for trip in promised} if keep_farms else set()
+
     def chosen(test):
         return [var for var, trip in zip(use, trips) if test(trip)]
 
     for lot in day.lots:
-        model.add_at_most_one(chosen(lambda t: t.lot_id == lot.id))
+        options = chosen(lambda t: t.lot_id == lot.id)
+        if lot.id in must_collect:
+            model.add_exactly_one(options)
+        else:
+            model.add_at_most_one(options)
     for truck in day.trucks:
         for block in day.blocks:
             model.add_at_most_one(chosen(lambda t: (t.truck_id, t.block) == (truck.id, block)))
@@ -76,7 +91,8 @@ def optimise(
     solver.parameters.num_workers = 1  # one worker and a fixed seed keep runs repeatable
     solver.parameters.random_seed = seed
 
-    picked = [0] * len(trips)
+    # The promised trips alone are a legal plan, so there is always something to fall back on.
+    picked = [int(trip in promised) for trip in trips]
     proven = True
     goals = [day.requested_kg - collected]
     if shortfalls:

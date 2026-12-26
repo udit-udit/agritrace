@@ -33,7 +33,8 @@ In development. Working so far:
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test
 - a truck breakdown page: choose the truck and the time, see the repaired schedule, the
-  straw saved and which farmers to call, and try hiring a spare truck
+  straw saved and which farmers to call. Try hiring a spare truck, or keep every farm
+  whose truck still works
 - a map of every truck trip (Leaflet, OpenStreetMap)
 - a web API (FastAPI) that returns all three schedules for a day as JSON
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
@@ -81,17 +82,20 @@ days (7,109 lots). Every seed from 1 to 500 is included.
 On each of the same 500 days, one random truck fails at the start of a random block.
 Doing nothing means cancelling the rest of that truck's trips.
 
-| Measure | Do nothing | Repaired |
-|---|---|---|
-| Mean uncollected per day (15.2 t without a breakdown) | 24.6 t | 22.4 t |
-| Buyers' minimum orders met | 62.2% | 69.6% |
+| Measure | Do nothing | Most straw | Keep farms |
+|---|---|---|---|
+| Mean uncollected per day (15.2 t without a breakdown) | 24.6 t | 22.4 t | 23.2 t |
+| Lost straw won back | 0% | 23.8% | 15.1% |
+| Farms dropped though their truck still works | 0% | 20.6% | 0% |
+| Buyers' minimum orders met | 62.2% | 69.6% | 67.7% |
+| Extra driving per day | 0 km | 30.2 km | 31.3 km |
 
-- The repair wins back 23.8% of the straw the breakdowns would cost: 2.2 t per breakdown
-  (95% bootstrap interval 2.0 to 2.5 t), for 30 km more driving.
-- It was better than doing nothing on 335 days, the same on 165 and worse on none.
-- It keeps 70.6% of the later trips whose truck still worked exactly as promised, but drops
-  20.6% of those farms to make room for heavier loads. That saves the most straw but is hard
-  on small farms.
+- Saving the most straw means some small farms lose their pickup to heavier loads. The keep
+  farms rule never does that but wins back less. The dispatcher chooses on the page.
+- Most straw saves 2.2 t per breakdown (95% bootstrap interval 2.0 to 2.5 t). It beat doing
+  nothing on 335 days, matched it on 165 and was worse on none.
+- Keep farms saves 1.4 t (1.2 to 1.7 t). It beat doing nothing on 133 days, matched it on 367
+  and was worse on none.
 
 Repeat the tests from `backend` with `python -m app.benchmark` and
 `python -m app.breakdown_benchmark` (one to two minutes each). Raw rows are in

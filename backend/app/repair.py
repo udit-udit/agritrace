@@ -74,7 +74,9 @@ def repair(
     breakdown: Breakdown,
     spare: Truck | None = None,
     seconds_per_goal: float = 10,
+    keep_farms: bool = False,
 ) -> Repair:
+    """Save the most straw or, with keep_farms, first keep every farm whose truck still works."""
     broken_day = day_with_breakdown(day, breakdown, spare)
     done = tuple(trip for trip in plan.trips if trip.block < breakdown.block)
     later = [trip for trip in plan.trips if trip.block >= breakdown.block]
@@ -82,7 +84,10 @@ def repair(
     promised = tuple(trip for trip in later if trip.truck_id != breakdown.truck_id)
 
     rest = optimise(
-        rest_of_day(broken_day, done, breakdown.block), seconds_per_goal, promised=promised
+        rest_of_day(broken_day, done, breakdown.block),
+        seconds_per_goal,
+        promised=promised,
+        keep_farms=keep_farms,
     )
     return Repair(
         day=broken_day,

@@ -55,7 +55,13 @@ def find_problems(day: Scenario, plan: Plan) -> list[str]:
 
 
 def find_repair_problems(
-    day: Scenario, plan: Plan, repaired: Plan, truck_id: str, block: int, spare: Truck | None = None
+    day: Scenario,
+    plan: Plan,
+    repaired: Plan,
+    truck_id: str,
+    block: int,
+    spare: Truck | None = None,
+    keep_farms: bool = False,
 ) -> list[str]:
     """Check a repaired plan against the original day and the original plan.
 
@@ -77,6 +83,12 @@ def find_repair_problems(
     for trip in sorted(past ^ claimed_past, key=lambda t: (t.block, t.truck_id, t.lot_id)):
         change = "removed from" if trip in past else "added to"
         problems.append(f"Lot {trip.lot_id}, truck {trip.truck_id}: {change} block {trip.block}, already finished")
+
+    if keep_farms:
+        collected = {trip.lot_id for trip in repaired.trips}
+        for trip in plan.trips:
+            if trip.truck_id != truck_id and trip.lot_id not in collected:
+                problems.append(f"Lot {trip.lot_id}: dropped although truck {trip.truck_id} still works")
 
     with_spare = replace(day, trucks=day.trucks + ((spare,) if spare else ()))
     return problems + find_problems(with_spare, repaired)

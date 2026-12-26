@@ -85,12 +85,14 @@ def test_unknown_truck_or_block_is_refused(sangrur, breakdown):
         repair(*sangrur, breakdown)
 
 
+@pytest.mark.parametrize("keep_farms", [False, True])
 @pytest.mark.parametrize("seed", range(1, 16))
-def test_repair_matches_trying_every_plan_on_small_random_days(seed):
+def test_repair_matches_trying_every_plan_on_small_random_days(seed, keep_farms):
     day = random_day(seed)
     buyers = tuple(replace(b, capacity_kg=8000, minimum_kg=4000) for b in day.buyers[:2])
     day = replace(day, lots=day.lots[:5], trucks=day.trucks[:2], buyers=buyers)
-    result = repair(day, optimise(day), Breakdown(day.trucks[seed % 2].id, 2))
+    result = repair(day, optimise(day), Breakdown(day.trucks[seed % 2].id, 2), keep_farms=keep_farms)
+    must_collect = {trip.lot_id for trip in result.promised} if keep_farms else set()
 
     def score(plan):
         short = sum(b.short_kg for b in buyer_results(day, plan))
@@ -104,4 +106,9 @@ def test_repair_matches_trying_every_plan_on_small_random_days(seed):
         Plan("Try", day.requested_kg, result.done + tuple(t for t in choice if t))
         for choice in product(*choices)
     )
-    assert score(result.repaired) == min(score(p) for p in plans if not find_problems(result.day, p))
+    allowed = (
+        plan
+        for plan in plans
+        if must_collect <= {trip.lot_id for trip in plan.trips} and not find_problems(result.day, plan)
+    )
+    assert score(result.repaired) == min(map(score, allowed))

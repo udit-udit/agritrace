@@ -118,12 +118,12 @@ SPARE_CAPACITY_KG = 6000
 
 
 @lru_cache(maxsize=200)
-def breakdown_json(day_id: str, truck: str, block: int, spare: bool) -> dict:
+def breakdown_json(day_id: str, truck: str, block: int, spare: bool, keep_farms: bool) -> dict:
     day = SCENARIOS[day_id]()
     extra = Truck("SPARE", SPARE_CAPACITY_KG, frozenset(day.blocks)) if spare else None
     morning = optimise(day)
-    result = repair(day, morning, Breakdown(truck, block), extra)
-    problems = find_repair_problems(day, morning, result.repaired, truck, block, extra)
+    result = repair(day, morning, Breakdown(truck, block), extra, keep_farms=keep_farms)
+    problems = find_repair_problems(day, morning, result.repaired, truck, block, extra, keep_farms)
     if problems:
         raise HTTPException(500, f"The repair failed the checker: {'; '.join(problems)}")
 
@@ -174,7 +174,9 @@ def comparison(day_id: str) -> dict:
 
 
 @app.get("/api/days/{day_id}/breakdown")
-def breakdown(day_id: str, truck: str, block: int, spare: bool = False) -> dict:
+def breakdown(
+    day_id: str, truck: str, block: int, spare: bool = False, keep_farms: bool = False
+) -> dict:
     """Repair the optimised plan after a truck is lost from the start of a block."""
     check_day(day_id)
     day = SCENARIOS[day_id]()
@@ -182,7 +184,7 @@ def breakdown(day_id: str, truck: str, block: int, spare: bool = False) -> dict:
         raise HTTPException(422, f"No truck called {truck}. Try: {', '.join(t.id for t in day.trucks)}")
     if block not in day.blocks:
         raise HTTPException(422, f"No block {block}. Try: {', '.join(map(str, day.blocks))}")
-    return breakdown_json(day_id, truck, block, spare)
+    return breakdown_json(day_id, truck, block, spare, keep_farms)
 
 
 def saved_result(name: str) -> dict:

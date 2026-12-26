@@ -68,5 +68,14 @@ def test_bad_breakdowns_are_explained():
 def test_saved_breakdown_results_are_served():
     body = client.get("/api/breakdowns").json()
     assert body["simulated"] is True
-    assert body["days_better"] + body["days_equal"] + body["days_worse"] == body["days"]
+    for rule in (body["most_straw"], body["keep_farms"]):
+        assert rule["days_better"] + rule["days_equal"] + rule["days_worse"] == body["days"]
     assert body["days_failing_checker"] == 0
+
+
+def test_keep_farms_never_cancels_a_pickup_whose_truck_still_works():
+    url = "/api/days/sangrur/breakdown?truck=T3&block=1"
+    for query, someone_dropped in (("", True), ("&keep_farms=true", False)):
+        changes = client.get(url + query).json()["changes"]
+        dropped = [c for c in changes if c["before"] and not c["after"] and c["before"]["truck"] != "T3"]
+        assert bool(dropped) is someone_dropped

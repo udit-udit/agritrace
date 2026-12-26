@@ -87,3 +87,16 @@ def test_random_repairs_are_accepted(seed):
     truck, block = day.trucks[seed % len(day.trucks)].id, day.blocks[seed % len(day.blocks)]
     repaired = repair(day, plan, Breakdown(truck, block), seconds_per_goal=1).repaired
     assert find_repair_problems(day, plan, repaired, truck, block) == []
+
+
+def test_dropping_a_farm_is_only_a_problem_under_the_kinder_rule():
+    # Losing T3 at the start: saving the most straw drops S09, which was on T1.
+    day = sangrur_day()
+    plan = optimise(day)
+    most_straw = repair(day, plan, Breakdown("T3", 1)).repaired
+    assert find_repair_problems(day, plan, most_straw, "T3", 1) == []
+    found = find_repair_problems(day, plan, most_straw, "T3", 1, keep_farms=True)
+    assert "Lot S09: dropped although truck T1 still works" in found
+    kinder = repair(day, plan, Breakdown("T3", 1), keep_farms=True).repaired
+    assert find_repair_problems(day, plan, kinder, "T3", 1, keep_farms=True) == []
+    assert kinder.missed_kg >= most_straw.missed_kg

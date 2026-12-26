@@ -2,28 +2,43 @@
   "simulated": true,
   "days": 500,
   "days_with_a_lost_trip": 476,
-  "mean_missed_t": {
-    "morning": 15.18,
-    "nothing": 24.61,
-    "repaired": 22.37
+  "morning_mean_missed_t": 15.18,
+  "nothing": {
+    "mean_missed_t": 24.61,
+    "orders_met_pct": 62.2
   },
-  "mean_saved_t": 2.24,
-  "mean_saved_95_range_t": [
-    1.99,
-    2.5
-  ],
-  "recovery_pct": 23.8,
-  "days_better": 335,
-  "days_equal": 165,
-  "days_worse": 0,
-  "mean_extra_km": 30.2,
-  "orders_met_pct": {
-    "nothing": 62.2,
-    "repaired": 69.6
+  "most_straw": {
+    "mean_missed_t": 22.37,
+    "mean_saved_t": 2.24,
+    "mean_saved_95_range_t": [
+      1.99,
+      2.5
+    ],
+    "recovery_pct": 23.8,
+    "days_better": 335,
+    "days_equal": 165,
+    "days_worse": 0,
+    "mean_extra_km": 30.2,
+    "orders_met_pct": 69.6,
+    "promised_kept_pct": 70.6
+  },
+  "keep_farms": {
+    "mean_missed_t": 23.18,
+    "mean_saved_t": 1.43,
+    "mean_saved_95_range_t": [
+      1.18,
+      1.68
+    ],
+    "recovery_pct": 15.1,
+    "days_better": 133,
+    "days_equal": 367,
+    "days_worse": 0,
+    "mean_extra_km": 31.3,
+    "orders_met_pct": 67.7,
+    "promised_kept_pct": 88.8
   },
   "promised_trips": 1993,
-  "promised_kept_pct": 70.6,
-  "promised_dropped_pct": 20.6,
+  "most_straw_dropped_pct": 20.6,
   "days_proven_best": 475,
   "days_failing_checker": 0
 }

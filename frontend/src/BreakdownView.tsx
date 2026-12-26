@@ -5,10 +5,12 @@ import Versus from "./Versus";
 
 const COLUMNS = { morning: "Morning plan", do_nothing: "Do nothing", repaired: "Repaired" };
 
-function headline({ morning, do_nothing, repaired, truck, trips_lost }: Breakdown) {
+function headline({ morning, do_nothing, repaired, truck, trips_lost }: Breakdown, keepFarms: boolean) {
   const saved = do_nothing.uncollected_t - repaired.uncollected_t;
   const lost = repaired.uncollected_t - morning.uncollected_t;
   if (trips_lost === 0) return `${truck} had no trips left, so the plan still works`;
+  if (saved < 0.05 && keepFarms)
+    return `The ${lost.toFixed(1)} t lost with ${truck} cannot be saved without dropping another farm`;
   if (saved < 0.05) return `No remaining truck can save the ${lost.toFixed(1)} t lost with ${truck}`;
   if (lost < 0.05) return `The repair saves all ${saved.toFixed(1)} t that ${truck} would have collected`;
   return `The repair saves ${saved.toFixed(1)} t, but ${lost.toFixed(1)} t is still lost`;
@@ -24,15 +26,16 @@ function message(before: Trip | null, after: Trip | null) {
   return before.truck !== after.truck ? `Same time, ${after.truck} will come` : `Same time, straw goes to ${after.buyer}`;
 }
 
-function Result({ data }: { data: Breakdown }) {
+function Result({ data, keepFarms }: { data: Breakdown; keepFarms: boolean }) {
   const { day, morning, repaired, truck, block, changes } = data;
   const lots = new Map(day.lots.map((lot) => [lot.id, lot]));
   const changed = new Set(changes.map((change) => change.lot));
+  const dropped = changes.filter(({ before, after }) => before && !after && before.truck !== truck);
   const shortBuyers = repaired.buyers.filter((buyer) => buyer.short_t > 0);
 
   return (
     <>
-      <h2 aria-live="polite">{headline(data)}</h2>
+      <h2 aria-live="polite">{headline(data, keepFarms)}</h2>
       <Versus<keyof typeof COLUMNS, Plan>
         columns={COLUMNS}
         ours="repaired"
@@ -48,6 +51,13 @@ function Result({ data }: { data: Breakdown }) {
         {data.promised > 0 && `The repair keeps ${data.kept} of the ${data.promised} later trips that still had a truck. `}
         {repaired.proven_best ? "It is proven best for this model." : "It is the best found in the time limit."}
       </p>
+      {dropped.length > 0 && (
+        <p role="alert">
+          Dropped to make room for heavier loads, although their own truck still works:{" "}
+          <b>{dropped.map(({ lot }) => lotName(lots.get(lot)!)).join(", ")}</b>. To prevent this, tick “Keep every farm whose
+          truck still works”.
+        </p>
+      )}
       {shortBuyers.map((buyer) => (
         <p role="alert" key={buyer.id}>
           Warning: {buyer.id} will be {buyer.short_t.toFixed(1)} t below its minimum order.
@@ -116,7 +126,13 @@ export default function BreakdownView({ dayId, day }: { dayId: string; day: Day 
   const [truck, setTruck] = useState(day.trucks[0].id);
   const [block, setBlock] = useState(day.blocks[Math.floor(day.blocks.length / 2)]);
   const [spare, setSpare] = useState(false);
-  const query = new URLSearchParams({ truck, block: String(block), spare: String(spare) });
+  const [keepFarms, setKeepFarms] = useState(false);
+  const query = new URLSearchParams({
+    truck,
+    block: String(block),
+    spare: String(spare),
+    keep_farms: String(keepFarms),
+  });
   const { data, error } = useApi<Breakdown>(`/api/days/${dayId}/breakdown?${query}`);
 
   return (
@@ -146,13 +162,17 @@ export default function BreakdownView({ dayId, day }: { dayId: string; day: Day 
           <input type="checkbox" checked={spare} onChange={(event) => setSpare(event.target.checked)} />
           Hire a spare 6 t truck
         </label>
+        <label className="check">
+          <input type="checkbox" checked={keepFarms} onChange={(event) => setKeepFarms(event.target.checked)} />
+          Keep every farm whose truck still works
+        </label>
       </form>
       {error ? (
         <p role="alert">Could not repair the plan. {error}.</p>
       ) : !data ? (
         <p role="status">Repairing the plan…</p>
       ) : (
-        <Result data={data} />
+        <Result data={data} keepFarms={keepFarms} />
       )}
     </>
   );
