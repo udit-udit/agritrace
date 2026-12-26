@@ -25,6 +25,7 @@ In development. Working so far:
 - a nearest-first schedule, used as the manual baseline
 - an optimised schedule that picks truck, time block and buyer together (OR-Tools CP-SAT):
   fewest uncollected tonnes first, then shortest distance, then earliest finish
+- a web API (FastAPI) that returns both schedules for a day as JSON
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
 
 ## Results on simulated data
@@ -55,6 +56,13 @@ Compare the manual and optimised schedules for a simulated day (`five-farms` or 
 ```bash
 cd backend
 python -m app.report sangrur
+```
+
+Start the API, then open http://127.0.0.1:8000/docs:
+
+```bash
+cd backend
+uvicorn app.main:app --reload
 ```
 
 ## Data

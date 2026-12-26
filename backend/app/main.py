@@ -1,0 +1,111 @@
+"""Web API. The browser asks for a day; the Python schedulers answer in JSON.
+
+Run from the backend folder: uvicorn app.main:app --reload
+Interactive documentation is then at http://127.0.0.1:8000/docs
+"""
+
+from functools import lru_cache
+
+from fastapi import FastAPI, HTTPException
+
+from .baseline import nearest_first
+from .checker import find_problems
+from .models import Place, Plan, Scenario
+from .planner import optimise
+from .report import km_per_tonne
+from .scenarios import SCENARIOS
+
+app = FastAPI(title="AgriTrace", description="Crop residue collection scheduling on simulated data")
+
+
+def place_json(place: Place | None) -> dict | None:
+    return {"lat": place.lat, "lon": place.lon} if place else None
+
+
+def day_json(day: Scenario) -> dict:
+    return {
+        "name": day.name,
+        "simulated": True,
+        "blocks": day.blocks,
+        "yard": place_json(day.yard),
+        "lots": [
+            {
+                "id": lot.id,
+                "village": lot.village,
+                "tonnes": lot.mass_kg / 1000,
+                "first_block": lot.first_block,
+                "last_block": lot.last_block,
+                "place": place_json(lot.place),
+            }
+            for lot in day.lots
+        ],
+        "trucks": [
+            {"id": truck.id, "capacity_t": truck.capacity_kg / 1000, "blocks": sorted(truck.blocks)}
+            for truck in day.trucks
+        ],
+        "buyers": [
+            {
+                "id": buyer.id,
+                "name": buyer.name,
+                "capacity_t": buyer.capacity_kg / 1000,
+                "place": place_json(buyer.place),
+            }
+            for buyer in day.buyers
+        ],
+    }
+
+
+def plan_json(day: Scenario, plan: Plan) -> dict:
+    problems = find_problems(day, plan)
+    if problems:
+        raise HTTPException(500, f"{plan.method} schedule failed the checker: {'; '.join(problems)}")
+    taken = {trip.lot_id for trip in plan.trips}
+    ratio = km_per_tonne(plan)
+    return {
+        "method": plan.method,
+        "proven_best": plan.proven_best,
+        "collected_t": plan.collected_kg / 1000,
+        "uncollected_t": plan.missed_kg / 1000,
+        "travel_km": round(plan.distance_m / 1000, 1),
+        "km_per_tonne": round(ratio, 2) if ratio is not None else None,
+        "uncollected_lots": [lot.id for lot in day.lots if lot.id not in taken],
+        "trips": [
+            {
+                "block": trip.block,
+                "truck": trip.truck_id,
+                "lot": trip.lot_id,
+                "buyer": trip.buyer_id,
+                "tonnes": trip.mass_kg / 1000,
+                "km": round(trip.distance_m / 1000, 1),
+            }
+            for trip in sorted(plan.trips, key=lambda t: (t.block, t.truck_id))
+        ],
+    }
+
+
+@lru_cache  # the days never change, so each one is solved once
+def comparison_json(day_id: str) -> dict:
+    day = SCENARIOS[day_id]()
+    return {
+        "day": day_json(day),
+        "manual": plan_json(day, nearest_first(day)),
+        "optimised": plan_json(day, optimise(day)),
+    }
+
+
+@app.get("/api/health")
+def health() -> dict:
+    return {"status": "ok"}
+
+
+@app.get("/api/days")
+def list_days() -> list[dict]:
+    return [{"id": day_id, "name": build().name} for day_id, build in SCENARIOS.items()]
+
+
+@app.get("/api/days/{day_id}/comparison")
+def comparison(day_id: str) -> dict:
+    """Manual and optimised schedules for one day, both passed by the checker."""
+    if day_id not in SCENARIOS:
+        raise HTTPException(404, f"No day called {day_id}. Try: {', '.join(SCENARIOS)}")
+    return comparison_json(day_id)
