@@ -25,6 +25,7 @@ In development. Working so far:
 - a nearest-first schedule, used as the manual baseline
 - an optimised schedule that picks truck, time block and buyer together (OR-Tools CP-SAT):
   fewest uncollected tonnes first, then shortest distance, then earliest finish
+- an independent checker that rejects any schedule breaking a window, truck or buyer limit
 
 ## Setup
 
