@@ -1,0 +1,59 @@
+import { useState } from "react";
+import { type Comparison, useApi } from "./api";
+import BenchmarkView from "./BenchmarkView";
+import BuyerView from "./BuyerView";
+import ScheduleView from "./ScheduleView";
+
+const VIEWS = { schedule: "Schedule", buyers: "Buyers", benchmark: "500-day test" };
+type View = keyof typeof VIEWS;
+
+export default function App() {
+  const [view, setView] = useState<View>("schedule");
+  const [dayId, setDayId] = useState("sangrur");
+  const days = useApi<{ id: string; name: string }[]>("/api/days");
+  const { data, error } = useApi<Comparison>(`/api/days/${dayId}/comparison`);
+
+  return (
+    <>
+      <header>
+        <div>
+          <h1>AgriTrace</h1>
+          <p>Get straw off the field before the farmer's deadline.</p>
+        </div>
+        <span className="tag">Simulated data</span>
+      </header>
+      <nav aria-label="Views">
+        {(Object.keys(VIEWS) as View[]).map((key) => (
+          <button key={key} aria-pressed={view === key} onClick={() => setView(key)}>
+            {VIEWS[key]}
+          </button>
+        ))}
+        {view !== "benchmark" && (
+          <label>
+            Day{" "}
+            <select value={dayId} onChange={(event) => setDayId(event.target.value)}>
+              {(days.data ?? [{ id: "sangrur", name: "Sangrur day" }]).map((day) => (
+                <option key={day.id} value={day.id}>
+                  {day.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </nav>
+      <main>
+        {view === "benchmark" ? (
+          <BenchmarkView />
+        ) : error ? (
+          <p role="alert">Could not load this day. {error}. Is the Python server running?</p>
+        ) : !data ? (
+          <p role="status">Planning the day…</p>
+        ) : view === "schedule" ? (
+          <ScheduleView key={dayId} {...data} />
+        ) : (
+          <BuyerView {...data} />
+        )}
+      </main>
+    </>
+  );
+}

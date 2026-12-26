@@ -1,0 +1,91 @@
+import { useEffect, useState } from "react";
+
+// These types mirror the JSON built in backend/app/main.py.
+export type Place = { lat: number; lon: number };
+export type Trip = { block: number; truck: string; lot: string; buyer: string; tonnes: number; km: number };
+
+export type BuyerResult = {
+  id: string;
+  delivered_t: number;
+  capacity_used_pct: number;
+  short_t: number;
+  km_per_tonne: number | null;
+  arrivals_t: Record<string, number>;
+};
+
+export type Plan = {
+  method: string;
+  proven_best: boolean;
+  collected_t: number;
+  uncollected_t: number;
+  travel_km: number;
+  km_per_tonne: number | null;
+  buyers: BuyerResult[];
+  uncollected_lots: string[];
+  trips: Trip[];
+};
+
+export type Lot = {
+  id: string;
+  village: string;
+  tonnes: number;
+  first_block: number;
+  last_block: number;
+  place: Place | null;
+};
+
+export type Day = {
+  name: string;
+  blocks: number[];
+  yard: Place | null;
+  lots: Lot[];
+  trucks: { id: string; capacity_t: number }[];
+  buyers: { id: string; name: string; capacity_t: number; minimum_t: number; place: Place | null }[];
+};
+
+export type Comparison = { day: Day; manual: Plan; optimised: Plan };
+
+export type BenchmarkMethod = {
+  mean_missed_t: number;
+  missed_share_pct: number;
+  nothing_missed_days: number;
+  mean_travel_km: number;
+  km_per_tonne: number;
+  buyer_orders_met_pct: number;
+  buyer_capacity_used_pct: number;
+};
+
+export type Benchmark = {
+  days: number;
+  lots: number;
+  manual: BenchmarkMethod;
+  optimised: BenchmarkMethod;
+  saved_t: { mean: number; mean_95_range: [number, number] };
+  days_less_missed: number;
+  days_equal_missed: number;
+  days_more_missed: number;
+  days_proven_best: number;
+};
+
+type Loaded<T> = { data?: T; error?: string };
+
+/** "Sunam S01", but just "Farm A" when the name already ends with the id. */
+export const lotName = (lot: Lot) => (lot.village.endsWith(` ${lot.id}`) ? lot.village : `${lot.village} ${lot.id}`);
+
+/** Fetch JSON from the Python API, and ignore replies that arrive too late. */
+export function useApi<T>(path: string): Loaded<T> {
+  const [state, setState] = useState<Loaded<T> & { path: string }>({ path });
+  useEffect(() => {
+    const request = new AbortController();
+    fetch(path, { signal: request.signal })
+      .then(async (reply) => {
+        if (!reply.ok) throw new Error(`The server answered ${reply.status}`);
+        setState({ path, data: await reply.json() });
+      })
+      .catch((problem: Error) => {
+        if (!request.signal.aborted) setState({ path, error: problem.message });
+      });
+    return () => request.abort();
+  }, [path]);
+  return state.path === path ? state : {};
+}

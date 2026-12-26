@@ -6,8 +6,10 @@ Interactive documentation is then at http://127.0.0.1:8000/docs
 
 import json
 from functools import lru_cache
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 
 from .baseline import nearest_first
 from .benchmark import RESULTS
@@ -133,3 +135,9 @@ def benchmark() -> dict:
     if not file.exists():
         raise HTTPException(404, "No benchmark saved yet. Run: python -m app.benchmark")
     return json.loads(file.read_text())
+
+
+# Serve the built web page too, so one server and one link are enough.
+WEB_PAGE = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if WEB_PAGE.exists():
+    app.mount("/", StaticFiles(directory=WEB_PAGE, html=True))

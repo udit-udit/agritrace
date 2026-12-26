@@ -28,6 +28,7 @@ In development. Working so far:
   then earliest finish
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
+- a web page (React) with the schedule comparison, buyer results and the 500-day test
 - a web API (FastAPI) that returns both schedules for a day as JSON
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
 
@@ -86,12 +87,16 @@ cd backend
 python -m app.report sangrur
 ```
 
-Start the API, then open http://127.0.0.1:8000/docs:
+Build the web page (needs Node.js 22 or newer), then start the server from the project folder:
 
 ```bash
+npm --prefix frontend ci
+npm --prefix frontend run build
 cd backend
-uvicorn app.main:app --reload
+uvicorn app.main:app
 ```
+
+Open http://127.0.0.1:8000 for the page or http://127.0.0.1:8000/docs for the API.
 
 ## Data
 
