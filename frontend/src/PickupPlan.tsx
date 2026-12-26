@@ -1,0 +1,102 @@
+import { useEffect, useState } from "react";
+import { type Day, shortDate, type Trip } from "./api";
+import type { PickupAsk } from "./PickupForm";
+
+type Result = {
+  day: Day;
+  plan: { trips: Trip[]; collected_t: number; uncollected_t: number; travel_km: number };
+  left: { lot: string; tonnes: number; reason: string }[];
+};
+
+type Props = { date: string; requests: PickupAsk[]; onRemove: (field: string) => void };
+
+/** The dispatcher's side: which truck collects each confirmed field, and what is left. */
+export default function PickupPlan({ date, requests, onRemove }: Props) {
+  const body = JSON.stringify({ date, requests });
+  const [answer, setAnswer] = useState<{ body: string; result?: Result; error?: string }>({ body: "" });
+
+  useEffect(() => {
+    const request = new AbortController();
+    fetch("/api/pickups/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: request.signal })
+      .then(async (reply) => {
+        const json = await reply.json();
+        if (!reply.ok) throw new Error(typeof json.detail === "string" ? json.detail : `The server answered ${reply.status}`);
+        setAnswer({ body, result: json });
+      })
+      .catch((problem: Error) => {
+        if (!request.signal.aborted) setAnswer({ body, error: problem.message });
+      });
+    return () => request.abort();
+  }, [body]);
+
+  const { result, error } = answer.body === body ? answer : { result: undefined, error: undefined };
+
+  return (
+    <section className="pickups" aria-live="polite">
+      <h3>Pickup plan from the {shortDate(date)} image</h3>
+      <ul className="asked">
+        {requests.map((ask) => (
+          <li key={ask.field}>
+            Field {ask.field}, blocks {ask.first_block} to {ask.last_block}{" "}
+            <button onClick={() => onRemove(ask.field)} aria-label={`Remove field ${ask.field}`}>
+              Remove
+            </button>
+          </li>
+        ))}
+      </ul>
+      {error ? (
+        <p role="alert">{error}.</p>
+      ) : !result ? (
+        <p role="status">Planning the trucks…</p>
+      ) : (
+        <>
+          <p>
+            <b>
+              {result.plan.collected_t.toFixed(1)} t scheduled, {result.plan.uncollected_t.toFixed(1)} t left
+            </b>
+            , {result.plan.travel_km} km of driving.
+          </p>
+          <div className="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Block</th>
+                  <th>Truck</th>
+                  <th>Load</th>
+                  <th>Tonnes</th>
+                  <th>Buyer</th>
+                  <th>km</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.plan.trips.map((trip) => (
+                  <tr key={trip.lot}>
+                    <td>{trip.block}</td>
+                    <td>{trip.truck}</td>
+                    <td>{trip.lot}</td>
+                    <td>{trip.tonnes.toFixed(1)}</td>
+                    <td>{result.day.buyers.find((buyer) => buyer.id === trip.buyer)!.name}</td>
+                    <td>{trip.km}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {result.left.length > 0 && (
+            <ul className="missed">
+              {result.left.map((load) => (
+                <li key={load.lot}>
+                  <b>Load {load.lot}</b> ({load.tonnes.toFixed(1)} t) is not scheduled: {load.reason}.
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="note">
+            Trucks, buyers and the yard are invented. Tonnes are estimates from field area, and each field's straw is split into loads of
+            up to 6 t.
+          </p>
+        </>
+      )}
+    </section>
+  );
+}

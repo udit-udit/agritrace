@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { type Crops, shortDate, type Stage, STAGE_KEYS, STAGES, useApi } from "./api";
 import CropMap from "./CropMap";
 import FieldHistory from "./FieldHistory";
+import PickupForm, { type PickupAsk } from "./PickupForm";
+import PickupPlan from "./PickupPlan";
 
 const SECONDS_PER_IMAGE = 1.5;
 const whole = (hectares: number) => Math.round(hectares).toLocaleString("en-IN");
@@ -31,6 +33,8 @@ function CropSeason({ crops }: { crops: Crops }) {
   const [only, setOnly] = useState<Stage | null>(null);
   const [colours, setColours] = useState(true);
   const [playing, setPlaying] = useState(false);
+  // The list belongs to one image date, because each request is checked against that image.
+  const [list, setList] = useState<{ date: string; requests: PickupAsk[] }>({ date: "", requests: [] });
   const lastImage = crops.images.length - 1;
   const { date, hazy, hectares } = crops.images[image];
 
@@ -40,6 +44,11 @@ function CropSeason({ crops }: { crops: Crops }) {
     const timer = setTimeout(() => setImage(image + 1), SECONDS_PER_IMAGE * 1000);
     return () => clearTimeout(timer);
   }, [playing, image, lastImage]);
+
+  const field = crops.fields.find((f) => f.id === chosen)!;
+  const addRequest = (ask: PickupAsk) =>
+    setList((old) => ({ date, requests: old.date === date ? [...old.requests, ask] : [ask] }));
+  const removeRequest = (id: string) => setList((old) => ({ ...old, requests: old.requests.filter((r) => r.field !== id) }));
 
   const pick = (n: number) => {
     setPlaying(false);
@@ -108,8 +117,23 @@ function CropSeason({ crops }: { crops: Crops }) {
         <CropMap crops={crops} image={image} only={only} colours={colours} chosen={chosen} onChoose={setChosen} />
         <aside aria-live="polite">
           <FieldHistory id={chosen} image={image} onImage={pick} />
+          <PickupForm
+            key={`${chosen} ${date}`}
+            field={field}
+            stage={field.stages[image]}
+            date={date}
+            asked={list.date === date && list.requests.some((r) => r.field === chosen)}
+            onAsk={addRequest}
+          />
+          {list.requests.length > 0 && list.date !== date && (
+            <p className="note">
+              Your list is for {shortDate(list.date)}. Adding a field now starts a new list for {shortDate(date)}.
+            </p>
+          )}
         </aside>
       </div>
+
+      {list.requests.length > 0 && <PickupPlan date={list.date} requests={list.requests} onRemove={removeRequest} />}
 
       <h3>How to read this map</h3>
       <p>
