@@ -27,6 +27,8 @@ In development. Working so far:
 - an optimised schedule that picks truck, time block and buyer together (OR-Tools CP-SAT):
   fewest uncollected tonnes first, then buyers' minimum orders, then shortest distance,
   then earliest finish
+- a repair engine for truck breakdowns: finished trips stay, the rest is replanned, and
+  promised pickups are kept where that costs no straw or buyer orders
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test

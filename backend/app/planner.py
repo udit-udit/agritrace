@@ -5,6 +5,8 @@ Four goals are solved in order, and a later goal can never undo an earlier one:
 2. then fall short of buyers' minimum orders by as little as possible,
 3. then drive the shortest total distance,
 4. then finish early, to leave spare time if something goes wrong.
+
+When a plan is being repaired, keeping promised trips comes between goals 2 and 3.
 """
 
 from ortools.sat.python import cp_model
@@ -38,7 +40,9 @@ def most_collectable_kg(day: Scenario) -> int:
     return max(totals)
 
 
-def optimise(day: Scenario, seconds_per_goal: float = 10, seed: int = 7) -> Plan:
+def optimise(
+    day: Scenario, seconds_per_goal: float = 10, seed: int = 7, promised: tuple[Trip, ...] = ()
+) -> Plan:
     trips = possible_trips(day)
     model = cp_model.CpModel()
     # use[n] is 1 when trip n is part of the plan.
@@ -74,9 +78,13 @@ def optimise(day: Scenario, seconds_per_goal: float = 10, seed: int = 7) -> Plan
 
     picked = [0] * len(trips)
     proven = True
-    goals = [day.requested_kg - collected, distance, lateness]
+    goals = [day.requested_kg - collected]
     if shortfalls:
-        goals.insert(1, sum(shortfalls))
+        goals.append(sum(shortfalls))
+    if promised:
+        # Each promised trip that disappears or changes counts as one broken promise.
+        goals.append(len(promised) - sum(chosen(lambda t: t in promised)))
+    goals += [distance, lateness]
     for goal in goals:
         model.minimize(goal)
         # Start from the plan found so far, which already meets the earlier goals.
