@@ -1,0 +1,81 @@
+{
+  "source": "Copernicus Sentinel-2 L2A, from Element 84 Earth Search on AWS",
+  "corners": [
+    [
+      30.277263,
+      75.773761
+    ],
+    [
+      30.32272,
+      75.826097
+    ]
+  ],
+  "utm_bounds": [
+    574420,
+    3349800,
+    579420,
+    3354800
+  ],
+  "images": [
+    {
+      "date": "2026-09-08",
+      "scene": "S2B_43REP_20260908_0_L2A",
+      "clear_pct": 100.0,
+      "haze": 0.013
+    },
+    {
+      "date": "2026-09-18",
+      "scene": "S2B_43REP_20260918_0_L2A",
+      "clear_pct": 100.0,
+      "haze": 0.038
+    },
+    {
+      "date": "2026-10-03",
+      "scene": "S2C_43REP_20261003_0_L2A",
+      "clear_pct": 100.0,
+      "haze": 0.0
+    },
+    {
+      "date": "2026-10-13",
+      "scene": "S2C_43REP_20261013_0_L2A",
+      "clear_pct": 100.0,
+      "haze": 0.0
+    },
+    {
+      "date": "2026-10-28",
+      "scene": "S2B_43REP_20261028_0_L2A",
+      "clear_pct": 100.0,
+      "haze": 0.034
+    },
+    {
+      "date": "2026-11-07",
+      "scene": "S2B_43REP_20261107_0_L2A",
+      "clear_pct": 100.0,
+      "haze": 0.045
+    },
+    {
+      "date": "2026-11-17",
+      "scene": "S2B_43REP_20261117_0_L2A",
+      "clear_pct": 100.0,
+      "haze": 0.07
+    },
+    {
+      "date": "2026-11-22",
+      "scene": "S2C_43REP_20261122_0_L2A",
+      "clear_pct": 100.0,
+      "haze": 0.037
+    },
+    {
+      "date": "2026-12-07",
+      "scene": "S2B_43REP_20261207_0_L2A",
+      "clear_pct": 100.0,
+      "haze": 0.033
+    },
+    {
+      "date": "2026-12-22",
+      "scene": "S2C_43REP_20261222_0_L2A",
+      "clear_pct": 100.0,
+      "haze": 0.1
+    }
+  ]
+}

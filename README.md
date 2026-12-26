@@ -40,6 +40,8 @@ In development. Working so far:
 - a map of every truck trip (Leaflet, OpenStreetMap)
 - a web API (FastAPI) that returns all three schedules for a day as JSON
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
+- ten real satellite images of farmland near Sangrur, September to December 2026, ready
+  for a crop stage map
 
 ## Results on simulated data
 
@@ -137,6 +139,18 @@ Open http://127.0.0.1:8000 for the page or http://127.0.0.1:8000/docs for the AP
 ## Data
 
 Farms, trucks, buyers and transactions are simulated. No real farmer data is used.
+
+The satellite images are real: Copernicus Sentinel-2, read from Element 84's free Earth
+Search catalogue, for a 5 km square near Sangrur. We keep the least hazy image in each ten
+days, because the images' own cloud labels miss haze. The images are saved in
+`backend/data/satellite`, so nothing is downloaded when the site runs. To download them
+again:
+
+```bash
+pip install -r backend/requirements-satellite.txt
+cd backend
+python -m satellite.fetch_images
+```
 
 ## AI contribution
 

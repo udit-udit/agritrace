@@ -1,0 +1,6 @@
+# Only for preparing the satellite data. The live site does not need these.
+-r requirements.txt
+numpy>=2,<3
+pillow>=11,<13
+rasterio>=1.4,<2
+scikit-image>=0.25,<1
