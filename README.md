@@ -172,6 +172,6 @@ satellite cannot tell when straw is ready to collect, so the farmer has to confi
 
 ## AI contribution
 
-This project is built with substantial help from Claude (Anthropic), an AI coding
-assistant. It helped with planning and design, and writes much of the code, tests
-and documentation. udit-udit chose the problem, scope and priorities.
+This project is built with help from Claude (Anthropic), an AI coding assistant. It
+helped with planning and design, and writes much of the code, tests and documentation.
+udit-udit helps with the ideation and changes in the code, scope and priorities.
