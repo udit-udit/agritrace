@@ -29,6 +29,7 @@ In development. Working so far:
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test
+- a map of every truck trip (Leaflet, OpenStreetMap)
 - a web API (FastAPI) that returns both schedules for a day as JSON
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
 

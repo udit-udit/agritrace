@@ -61,3 +61,10 @@ small { display: block; color: var(--soft); font-size: 0.875rem; font-weight: 40
   .fill .bar { grid-column: 1 / -1; grid-row: 2; }
   th, td { padding: 0.5rem 0.4rem; }
 }
+.map { height: 28rem; border: 1px solid var(--line); border-radius: 6px; z-index: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.75rem 0 0.25rem; padding: 0; list-style: none; }
+.legend i { display: inline-block; width: 1.25rem; height: 4px; vertical-align: middle; }
+.legend .dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; }
+.pin { display: grid; place-items: center; border: 2px solid #fff; border-radius: 4px; color: #fff; font: 600 12px system-ui, sans-serif; }
+.buyer-pin { background: #7a4a12; }
+.yard-pin { background: #1f2b26; }

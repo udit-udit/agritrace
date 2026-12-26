@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { type Comparison, lotName } from "./api";
+import RouteMap from "./RouteMap";
 import Versus from "./Versus";
 
 export default function ScheduleView({ day, manual, optimised }: Comparison) {
   const [method, setMethod] = useState<"manual" | "optimised">("optimised");
+  const [block, setBlock] = useState<number | null>(null);
   const plan = method === "manual" ? manual : optimised;
   const saved = manual.uncollected_t - optimised.uncollected_t;
   const extraKm = optimised.travel_km - manual.travel_km;
@@ -79,6 +81,26 @@ export default function ScheduleView({ day, manual, optimised }: Comparison) {
           </tbody>
         </table>
       </div>
+
+      {day.yard && (
+        <>
+          <div className="heading">
+            <h3>Trips on the map</h3>
+            <label>
+              Show{" "}
+              <select value={block ?? ""} onChange={(e) => setBlock(e.target.value ? Number(e.target.value) : null)}>
+                <option value="">All blocks</option>
+                {day.blocks.map((b) => (
+                  <option key={b} value={b}>
+                    Block {b}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <RouteMap day={day} plan={plan} block={block} />
+        </>
+      )}
 
       <h3>Left in the field</h3>
       {plan.uncollected_lots.length === 0 ? (
