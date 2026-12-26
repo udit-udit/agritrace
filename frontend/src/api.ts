@@ -50,6 +50,19 @@ export const METHOD_KEYS = Object.keys(METHODS) as Method[];
 
 export type Comparison = { day: Day } & Record<Method, Plan>;
 
+export type Breakdown = {
+  truck: string;
+  block: number;
+  day: Day;
+  morning: Plan;
+  do_nothing: Plan;
+  repaired: Plan;
+  trips_lost: number;
+  promised: number;
+  kept: number;
+  changes: { lot: string; before: Trip | null; after: Trip | null }[];
+};
+
 export type BenchmarkMethod = {
   mean_missed_t: number;
   missed_share_pct: number;

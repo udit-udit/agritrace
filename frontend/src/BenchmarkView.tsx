@@ -1,4 +1,4 @@
-import { type Benchmark, type Gain, useApi } from "./api";
+import { type Benchmark, type BenchmarkMethod, type Gain, type Method, METHODS, useApi } from "./api";
 import Versus from "./Versus";
 
 function GainRow({ rule, gain }: { rule: string; gain: Gain }) {
@@ -27,7 +27,9 @@ export default function BenchmarkView() {
       <p>
         All three schedules ran on the same {data.days} random days with {data.lots.toLocaleString("en-IN")} lots.
       </p>
-      <Versus
+      <Versus<Method, BenchmarkMethod>
+        columns={METHODS}
+        ours="optimised"
         results={data}
         rows={[
           { label: "Straw left uncollected", value: (m) => m.missed_share_pct, unit: "%" },

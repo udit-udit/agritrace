@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { type Comparison, useApi } from "./api";
 import BenchmarkView from "./BenchmarkView";
+import BreakdownView from "./BreakdownView";
 import BuyerView from "./BuyerView";
 import ScheduleView from "./ScheduleView";
 
-const VIEWS = { schedule: "Schedule", buyers: "Buyers", benchmark: "500-day test" };
+const VIEWS = { schedule: "Schedule", breakdown: "Truck breakdown", buyers: "Buyers", benchmark: "500-day test" };
 type View = keyof typeof VIEWS;
 
 export default function App() {
@@ -50,6 +51,8 @@ export default function App() {
           <p role="status">Planning the day…</p>
         ) : view === "schedule" ? (
           <ScheduleView key={dayId} {...data} />
+        ) : view === "breakdown" ? (
+          <BreakdownView key={dayId} dayId={dayId} day={data.day} />
         ) : (
           <BuyerView {...data} />
         )}

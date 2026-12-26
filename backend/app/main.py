@@ -14,9 +14,10 @@ from fastapi.staticfiles import StaticFiles
 from .baseline import deadline_first, nearest_first
 from .benchmark import RESULTS
 from .buyers import buyer_results
-from .checker import find_problems
-from .models import Place, Plan, Scenario
+from .checker import find_problems, find_repair_problems
+from .models import Place, Plan, Scenario, Trip, Truck
 from .planner import optimise
+from .repair import Breakdown, repair
 from .report import km_per_tonne
 from .scenarios import SCENARIOS
 
@@ -61,6 +62,17 @@ def day_json(day: Scenario) -> dict:
     }
 
 
+def trip_json(trip: Trip) -> dict:
+    return {
+        "block": trip.block,
+        "truck": trip.truck_id,
+        "lot": trip.lot_id,
+        "buyer": trip.buyer_id,
+        "tonnes": trip.mass_kg / 1000,
+        "km": round(trip.distance_m / 1000, 1),
+    }
+
+
 def plan_json(day: Scenario, plan: Plan) -> dict:
     problems = find_problems(day, plan)
     if problems:
@@ -86,17 +98,7 @@ def plan_json(day: Scenario, plan: Plan) -> dict:
             for buyer in buyer_results(day, plan)
         ],
         "uncollected_lots": [lot.id for lot in day.lots if lot.id not in taken],
-        "trips": [
-            {
-                "block": trip.block,
-                "truck": trip.truck_id,
-                "lot": trip.lot_id,
-                "buyer": trip.buyer_id,
-                "tonnes": trip.mass_kg / 1000,
-                "km": round(trip.distance_m / 1000, 1),
-            }
-            for trip in sorted(plan.trips, key=lambda t: (t.block, t.truck_id))
-        ],
+        "trips": [trip_json(trip) for trip in sorted(plan.trips, key=lambda t: (t.block, t.truck_id))],
     }
 
 
@@ -111,6 +113,44 @@ def comparison_json(day_id: str) -> dict:
     }
 
 
+# A 6 t truck the dispatcher could hire when one breaks down.
+SPARE_CAPACITY_KG = 6000
+
+
+@lru_cache(maxsize=200)
+def breakdown_json(day_id: str, truck: str, block: int, spare: bool) -> dict:
+    day = SCENARIOS[day_id]()
+    extra = Truck("SPARE", SPARE_CAPACITY_KG, frozenset(day.blocks)) if spare else None
+    morning = optimise(day)
+    result = repair(day, morning, Breakdown(truck, block), extra)
+    problems = find_repair_problems(day, morning, result.repaired, truck, block, extra)
+    if problems:
+        raise HTTPException(500, f"The repair failed the checker: {'; '.join(problems)}")
+
+    before = {trip.lot_id: trip for trip in morning.trips}
+    after = {trip.lot_id: trip for trip in result.repaired.trips}
+    changed = [lot.id for lot in day.lots if before.get(lot.id) != after.get(lot.id)]
+    return {
+        "truck": truck,
+        "block": block,
+        "day": day_json(result.day),
+        "morning": plan_json(day, morning),
+        "do_nothing": plan_json(result.day, result.do_nothing),
+        "repaired": plan_json(result.day, result.repaired),
+        "trips_lost": len(result.lost),
+        "promised": len(result.promised),
+        "kept": len(result.kept),
+        "changes": [
+            {
+                "lot": lot_id,
+                "before": trip_json(before[lot_id]) if lot_id in before else None,
+                "after": trip_json(after[lot_id]) if lot_id in after else None,
+            }
+            for lot_id in changed
+        ],
+    }
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {"status": "ok"}
@@ -121,12 +161,28 @@ def list_days() -> list[dict]:
     return [{"id": day_id, "name": build().name} for day_id, build in SCENARIOS.items()]
 
 
+def check_day(day_id: str) -> None:
+    if day_id not in SCENARIOS:
+        raise HTTPException(404, f"No day called {day_id}. Try: {', '.join(SCENARIOS)}")
+
+
 @app.get("/api/days/{day_id}/comparison")
 def comparison(day_id: str) -> dict:
     """Manual, deadline-first and optimised schedules for one day, all passed by the checker."""
-    if day_id not in SCENARIOS:
-        raise HTTPException(404, f"No day called {day_id}. Try: {', '.join(SCENARIOS)}")
+    check_day(day_id)
     return comparison_json(day_id)
+
+
+@app.get("/api/days/{day_id}/breakdown")
+def breakdown(day_id: str, truck: str, block: int, spare: bool = False) -> dict:
+    """Repair the optimised plan after a truck is lost from the start of a block."""
+    check_day(day_id)
+    day = SCENARIOS[day_id]()
+    if truck not in {t.id for t in day.trucks}:
+        raise HTTPException(422, f"No truck called {truck}. Try: {', '.join(t.id for t in day.trucks)}")
+    if block not in day.blocks:
+        raise HTTPException(422, f"No block {block}. Try: {', '.join(map(str, day.blocks))}")
+    return breakdown_json(day_id, truck, block, spare)
 
 
 @app.get("/api/benchmark")

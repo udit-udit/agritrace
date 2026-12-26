@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { type Comparison, lotName, METHOD_KEYS, METHODS, type Method } from "./api";
 import RouteMap from "./RouteMap";
+import TruckGrid from "./TruckGrid";
 import Versus from "./Versus";
 
 export default function ScheduleView({ day, ...plans }: Comparison) {
@@ -19,6 +20,8 @@ export default function ScheduleView({ day, ...plans }: Comparison) {
         {extraKm > 0 && ` for ${extraKm.toFixed(0)} km more driving`}
       </h2>
       <Versus
+        columns={METHODS}
+        ours="optimised"
         results={plans}
         rows={[
           { label: "Straw left uncollected", value: (p) => p.uncollected_t, unit: " t" },
@@ -44,45 +47,7 @@ export default function ScheduleView({ day, ...plans }: Comparison) {
           ))}
         </div>
       </div>
-      <div className="scroll">
-        <table className="grid">
-          <thead>
-            <tr>
-              <th>Truck</th>
-              {day.blocks.map((block) => (
-                <th key={block}>Block {block}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {day.trucks.map((truck) => (
-              <tr key={truck.id}>
-                <th>
-                  {truck.id}
-                  <small>carries {truck.capacity_t} t</small>
-                </th>
-                {day.blocks.map((block) => {
-                  const trip = plan.trips.find((t) => t.truck === truck.id && t.block === block);
-                  return (
-                    <td key={block} className={trip ? "trip" : "idle"}>
-                      {trip ? (
-                        <>
-                          <b>{lotName(lots.get(trip.lot)!)}</b>
-                          <small>
-                            {trip.tonnes} t to {trip.buyer}, {trip.km} km
-                          </small>
-                        </>
-                      ) : (
-                        "Free"
-                      )}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <TruckGrid day={day} plan={plan} />
 
       {day.yard && (
         <>

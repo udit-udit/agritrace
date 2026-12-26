@@ -38,3 +38,28 @@ def test_saved_benchmark_is_served():
         gain["days_less_missed"] + gain["days_equal_missed"] + gain["days_more_missed"] == body["days"]
         for gain in (body["gain_over_manual"], body["gain_over_deadline"])
     )
+
+
+def test_breakdown_returns_the_repair_and_who_is_affected():
+    body = client.get("/api/days/sangrur/breakdown?truck=T1&block=3").json()
+    missed = [body[key]["uncollected_t"] for key in ("morning", "do_nothing", "repaired")]
+    assert missed == [2.5, 13.2, 7.3]
+    assert (body["trips_lost"], body["kept"], body["promised"]) == (2, 1, 3)
+    changes = {change["lot"]: change for change in body["changes"]}
+    assert set(changes) == {"S02", "S06", "S08", "S10"}  # S05 keeps its promised trip
+    assert changes["S10"]["after"] is None
+    assert (changes["S06"]["before"]["block"], changes["S06"]["after"]["block"]) == (3, 4)
+
+
+def test_breakdown_with_a_spare_truck():
+    body = client.get("/api/days/sangrur/breakdown?truck=T1&block=3&spare=true").json()
+    assert body["repaired"]["uncollected_t"] == 2.5
+    assert "SPARE" in [truck["id"] for truck in body["day"]["trucks"]]
+
+
+def test_bad_breakdowns_are_explained():
+    assert client.get("/api/days/mars/breakdown?truck=T1&block=1").status_code == 404
+    reply = client.get("/api/days/sangrur/breakdown?truck=T9&block=1")
+    assert reply.status_code == 422 and "Try: T1, T2, T3" in reply.json()["detail"]
+    reply = client.get("/api/days/sangrur/breakdown?truck=T1&block=9")
+    assert reply.status_code == 422 and "Try: 1, 2, 3, 4" in reply.json()["detail"]

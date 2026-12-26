@@ -45,6 +45,16 @@ small { display: block; color: var(--soft); font-size: 0.875rem; font-weight: 40
 .grid td { border-radius: 6px; vertical-align: top; }
 .trip { background: var(--wash); }
 .idle { color: var(--soft); background: #f5f7f6; }
+.grid em { display: block; margin-top: 0.25rem; font-size: 0.8125rem; font-style: normal; font-weight: 600; }
+.done { background: #eef1ef; }
+.changed { background: var(--straw-wash); box-shadow: inset 0 0 0 2px var(--straw); }
+.broken { background: #f9e3e0; color: #8f2a1f; font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-top: 1rem; }
+.controls label { display: grid; gap: 0.25rem; }
+.controls .check { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; }
+.controls input { width: 1.125rem; height: 1.125rem; accent-color: var(--green); }
+.calls { min-width: 36rem; }
+.cancelled td b { color: #8f2a1f; }
 .missed { padding: 0; list-style: none; }
 .missed li { margin-bottom: 0.4rem; padding: 0.6rem 0.75rem; border-radius: 6px; background: var(--straw-wash); }
 .buyer { padding: 0.5rem 0 1rem; border-bottom: 1px solid var(--line); }
