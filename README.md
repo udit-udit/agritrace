@@ -27,6 +27,18 @@ In development. Working so far:
   fewest uncollected tonnes first, then shortest distance, then earliest finish
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
 
+## Results on simulated data
+
+| Day | Schedule | Uncollected | Travel |
+|---|---|---|---|
+| Five farms | Manual (nearest first) | 6.0 t | 46.0 km |
+| Five farms | Optimised | 0.0 t | 60.0 km |
+| Sangrur | Manual (nearest first) | 11.0 t | 426.2 km |
+| Sangrur | Optimised | 2.5 t | 511.4 km |
+
+The optimised schedules drive further because they collect more straw. Road
+distance is estimated as straight-line distance times 1.3 on the Sangrur day.
+
 ## Setup
 
 Requires Python 3.11 or newer.
@@ -38,11 +50,11 @@ pip install -r backend/requirements.txt
 pytest
 ```
 
-Print the manual schedule for a simulated day (`five-farms` or `sangrur`):
+Compare the manual and optimised schedules for a simulated day (`five-farms` or `sangrur`):
 
 ```bash
 cd backend
-python -m app.report five-farms
+python -m app.report sangrur
 ```
 
 ## Data

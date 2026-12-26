@@ -1,9 +1,11 @@
-"""Print a schedule in the terminal: python -m app.report five-farms"""
+"""Compare manual and optimised schedules in the terminal: python -m app.report sangrur"""
 
 import argparse
 
 from .baseline import nearest_first
+from .checker import find_problems
 from .models import Plan, Scenario
+from .planner import optimise
 from .scenarios import SCENARIOS
 
 
@@ -28,11 +30,41 @@ def describe(day: Scenario, plan: Plan) -> str:
     return "\n".join(lines)
 
 
+def km_per_tonne(plan: Plan) -> float | None:
+    """Metres per kilogram equals kilometres per tonne. None if nothing was collected."""
+    return plan.distance_m / plan.collected_kg if plan.collected_kg else None
+
+
+def compare(day: Scenario, manual: Plan, planned: Plan) -> str:
+    """Side-by-side result. Refuses to report on a schedule that breaks a limit."""
+    for plan in (manual, planned):
+        problems = find_problems(day, plan)
+        if problems:
+            raise ValueError(f"{plan.method} schedule is not valid: {'; '.join(problems)}")
+
+    rows = [
+        ("Collected (t)", manual.collected_kg / 1000, planned.collected_kg / 1000, 1),
+        ("Uncollected (t)", manual.missed_kg / 1000, planned.missed_kg / 1000, 1),
+        ("Travel (km)", manual.distance_m / 1000, planned.distance_m / 1000, 1),
+        ("Km per tonne", km_per_tonne(manual), km_per_tonne(planned), 2),
+    ]
+    lines = [f"{'':<17}{'Manual':>10}{'Optimised':>11}{'Change':>10}"]
+    for label, before, after, places in rows:
+        old, new = (f"{v:.{places}f}" if v is not None else "n/a" for v in (before, after))
+        change = "n/a" if None in (before, after) else f"{after - before:+.{places}f}"
+        lines.append(f"{label:<17}{old:>10}{new:>11}{change:>10}")
+    quality = "proven best for this model" if planned.proven_best else "best found in the time limit"
+    lines += ["", f"Both schedules passed the checker. Optimised schedule: {quality}."]
+    return "\n".join(lines)
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Show the manual schedule for a simulated day")
+    parser = argparse.ArgumentParser(description="Compare schedules for a simulated day")
     parser.add_argument("scenario", choices=SCENARIOS, nargs="?", default="five-farms")
     day = SCENARIOS[parser.parse_args().scenario]()
-    print(describe(day, nearest_first(day)))
+    manual, planned = nearest_first(day), optimise(day)
+    summary = compare(day, manual, planned)
+    print(describe(day, manual), describe(day, planned), summary, sep="\n\n\n")
 
 
 if __name__ == "__main__":
