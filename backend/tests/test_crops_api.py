@@ -77,3 +77,25 @@ def test_supply_and_buyer_room_are_sent_with_the_map(crops):
     assert crops["buyer_t_per_day"] == 48
     assert all(row["low_t"] <= row["likely_t"] <= row["high_t"] for row in crops["supply"])
     assert all(row["capacity_t"] == 48 * row["days"] for row in crops["supply"])
+
+
+def test_the_page_can_tell_when_the_pickup_list_is_full(crops):
+    """Without this the page took one field too many, and the whole plan was replaced by an error."""
+    big = sorted(crops["fields"], key=lambda f: -f["hectares"])
+    harvested_date = "2026-11-07"
+    image = [i["date"] for i in crops["images"]].index(harvested_date)
+    chosen, used = [], 0
+    for field in (f for f in big if f["stages"][image] == "harvested"):
+        chosen.append(field)
+        used += field["loads"]
+        if used > crops["max_loads"]:
+            break
+
+    def plan(fields):
+        asks = [{"field": f["id"], "confirmed": True, "first_block": 1, "last_block": 4} for f in fields]
+        return client.post("/api/pickups/plan", json={"date": harvested_date, "requests": asks})
+
+    assert plan(chosen).status_code == 422
+    accepted = plan(chosen[:-1])
+    assert accepted.status_code == 200
+    assert len(accepted.json()["day"]["lots"]) == used - chosen[-1]["loads"]

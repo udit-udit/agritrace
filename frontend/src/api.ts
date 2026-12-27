@@ -122,7 +122,7 @@ export const STAGES = {
 export type Stage = keyof typeof STAGES;
 export const STAGE_KEYS = Object.keys(STAGES) as Stage[];
 
-export type CropField = { id: string; hectares: number; outline: [number, number][]; stages: Stage[] };
+export type CropField = { id: string; hectares: number; loads: number; outline: [number, number][]; stages: Stage[] };
 export type CropImage = { date: string; photo: string; hazy: boolean; hectares: Record<Stage, number> };
 export type HarvestCheck = { date: string; days: number; marked: number; marked_cut: number; standing: number; standing_cut: number };
 export type Supply = { date: string; days: number; low_t: number; likely_t: number; high_t: number; capacity_t: number };
@@ -130,6 +130,7 @@ export type Crops = {
   source: string;
   corners: [[number, number], [number, number]];
   images: CropImage[];
+  max_loads: number;
   harvest_check: HarvestCheck[];
   supply: Supply[];
   buyer_t_per_day: number;

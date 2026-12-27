@@ -4,10 +4,17 @@ import { type CropField, shortDate, type Stage, STAGES } from "./api";
 export const BLOCKS = [1, 2, 3, 4];
 export type PickupAsk = { field: string; confirmed: boolean; first_block: number; last_block: number };
 
-type Props = { field: CropField; stage: Stage; date: string; asked: boolean; onAsk: (ask: PickupAsk) => void };
+type Props = {
+  field: CropField;
+  stage: Stage;
+  date: string;
+  asked: boolean;
+  room: number; // truck loads still free on the list
+  onAsk: (ask: PickupAsk) => void;
+};
 
 /** The farmer's side: confirm the harvest and say when a truck may come. */
-export default function PickupForm({ field, stage, date, asked, onAsk }: Props) {
+export default function PickupForm({ field, stage, date, asked, room, onAsk }: Props) {
   const [confirmed, setConfirmed] = useState(false);
   const [first, setFirst] = useState(1);
   const [last, setLast] = useState(4);
@@ -21,6 +28,14 @@ export default function PickupForm({ field, stage, date, asked, onAsk }: Props) 
     );
   }
   if (asked) return <p className="good">Field {field.id} is on the pickup list below.</p>;
+  if (field.loads > room) {
+    return (
+      <p className="note">
+        The pickup list is too full for this field. It needs {field.loads} truck {field.loads === 1 ? "load" : "loads"} and there is room
+        for {room}. Remove a field below first.
+      </p>
+    );
+  }
 
   return (
     <form

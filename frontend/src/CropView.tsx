@@ -48,6 +48,8 @@ function CropSeason({ crops }: { crops: Crops }) {
   }, [playing, image, lastImage]);
 
   const field = crops.fields.find((f) => f.id === chosen)!;
+  const listed = list.date === date ? list.requests : [];
+  const room = crops.max_loads - listed.reduce((sum, ask) => sum + crops.fields.find((f) => f.id === ask.field)!.loads, 0);
   const addRequest = (ask: PickupAsk) =>
     setList((old) => ({ date, requests: old.date === date ? [...old.requests, ask] : [ask] }));
   const removeRequest = (id: string) => setList((old) => ({ ...old, requests: old.requests.filter((r) => r.field !== id) }));
@@ -136,7 +138,8 @@ function CropSeason({ crops }: { crops: Crops }) {
             field={field}
             stage={field.stages[image]}
             date={date}
-            asked={list.date === date && list.requests.some((r) => r.field === chosen)}
+            asked={listed.some((r) => r.field === chosen)}
+            room={room}
             onAsk={addRequest}
           />
           {list.requests.length > 0 && list.date !== date && (

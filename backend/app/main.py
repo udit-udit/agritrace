@@ -24,7 +24,7 @@ from .checker import find_problems, find_repair_problems
 from .harvest_check import season_check
 from .models import Place, Plan, Scenario, Trip, Truck
 from .pickup_plan import pickup_day, schedule, why_left
-from .pickups import MAX_LOADS, Refused, Request, make_lots
+from .pickups import MAX_LOADS, Refused, Request, load_count, make_lots
 from .planner import optimise
 from .repair import Breakdown, repair
 from .report import km_per_tonne
@@ -241,11 +241,12 @@ def crops_json() -> dict:
         "source": season.source,
         "corners": season.corners,
         "images": images,
+        "max_loads": MAX_LOADS,
         "harvest_check": season_check(),
         "supply": supply(season.dates, season.haze, season.fields, labels, daily_capacity_kg()),
         "buyer_t_per_day": daily_capacity_kg() / 1000,
         "fields": [
-            {"id": f.id, "hectares": f.hectares, "outline": f.outline, "stages": labels[f.id]}
+            {"id": f.id, "hectares": f.hectares, "loads": load_count(f.hectares), "outline": f.outline, "stages": labels[f.id]}
             for f in season.fields
         ],
     }

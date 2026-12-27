@@ -37,9 +37,14 @@ def centre(field: Field) -> Place:
     return Place(sum(latitudes) / len(latitudes), sum(longitudes) / len(longitudes))
 
 
+def load_count(hectares: float) -> int:
+    """How many truck trips the likely straw of a field of this size needs."""
+    return ceil(estimate(hectares).likely_kg / MAX_LOAD_KG)
+
+
 def loads(request: Request, field: Field) -> list[Lot]:
     total = estimate(field.hectares).likely_kg
-    count = ceil(total / MAX_LOAD_KG)
+    count = load_count(field.hectares)
     share, extra = divmod(total, count)
     return [
         Lot(
