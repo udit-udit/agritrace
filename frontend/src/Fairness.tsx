@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
+import { SceneRow } from "./Scene";
 import { METHOD_KEYS, METHODS, type Method, type Plan, type Village } from "./api";
 
 const worst = (rows: Village[]) => Math.min(...rows.map((row) => row.share_pct));
 
 /** How much of each village's straw is collected, and what a fairer plan would cost. */
-export default function Fairness({ plans, fair }: { plans: Record<Method, Plan>; fair: Plan }) {
+export default function Fairness({ plans, fair, method }: { plans: Record<Method, Plan>; fair: Plan; method: Method }) {
   const best = plans.optimised;
   const before = worst(best.villages);
   const after = worst(fair.villages);
@@ -12,7 +14,6 @@ export default function Fairness({ plans, fair }: { plans: Record<Method, Plan>;
 
   return (
     <>
-      <h3>Village fairness</h3>
       <p>
         {before === 100 ? (
           "The optimised plan already collects everything every village asked for."
@@ -29,6 +30,19 @@ export default function Fairness({ plans, fair }: { plans: Record<Method, Plan>;
           </>
         )}
       </p>
+      {plans[method].villages.length <= 8 && (
+        <SceneRow
+          of="huts"
+          shape={plans[method].villages.map((v) => v.village).join()}
+          live={{ levels: plans[method].villages.map((v) => v.share_pct / 100) }}
+          stands={plans[method].villages.map((v) => ({
+            key: v.village,
+            name: v.village,
+            big: `${v.share_pct}%`,
+            lines: [`${v.served_t.toFixed(1)} of ${v.asked_t.toFixed(1)} t`],
+          }))}
+        />
+      )}
       <div className="scroll">
         <table className="versus">
           <thead>
@@ -47,6 +61,7 @@ export default function Fairness({ plans, fair }: { plans: Record<Method, Plan>;
                 <td>{village.asked_t.toFixed(1)} t</td>
                 {columns.map(([name, plan]) => (
                   <td key={name} className={plan.villages[n].share_pct === worst(plan.villages) && worst(plan.villages) < 100 ? "ours" : ""}>
+                    <i className="ring" aria-hidden="true" style={{ "--share": `${plan.villages[n].share_pct}%` } as CSSProperties} />{" "}
                     {plan.villages[n].share_pct}%
                   </td>
                 ))}

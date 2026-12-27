@@ -9,33 +9,54 @@ import DispatcherView from "./DispatcherView";
 import OwnDay from "./OwnDay";
 import RainView from "./RainView";
 import ScheduleView from "./ScheduleView";
+import SideMenu, { type MenuGroup } from "./SideMenu";
 import SupportView from "./SupportView";
 
-const VIEWS = {
-  // In the order of the story: the plan, the proof, what can go wrong, then the field side and your own numbers.
-  schedule: "Schedule",
-  buyers: "Buyers",
-  benchmark: "500-day test",
-  breakdown: "Truck breakdown",
-  rain: "Rain",
-  dispatcher: "Dispatcher",
-  support: "Extra support",
-  crops: "Crop map",
-  balers: "Balers",
-  own: "Your own day",
-};
-type View = keyof typeof VIEWS;
+// In the order of the story: the plan and its proof, what can change, the field side, then your own numbers.
+const MENU = [
+  {
+    title: "The plan",
+    items: [
+      { key: "schedule", name: "Schedule", hint: "Who collects what, and when" },
+      { key: "buyers", name: "Buyers", hint: "What each plant receives" },
+      { key: "benchmark", name: "500-day test", hint: "Proof over many days" },
+    ],
+  },
+  {
+    title: "When the day changes",
+    items: [
+      { key: "breakdown", name: "Truck breakdown", hint: "Repair a broken plan" },
+      { key: "rain", name: "Rain", hint: "Get bales under cover" },
+      { key: "dispatcher", name: "Dispatcher", hint: "Put a farm first or lock it" },
+      { key: "support", name: "Extra support", hint: "One more truck or baler" },
+    ],
+  },
+  {
+    title: "In the field",
+    items: [
+      { key: "crops", name: "Crop map", hint: "Harvest seen from space" },
+      { key: "balers", name: "Balers", hint: "The baler owner's calendar" },
+    ],
+  },
+  { title: "Try it", items: [{ key: "own", name: "Your own day", hint: "Plan your farms and trucks" }] },
+] as const;
+type View = (typeof MENU)[number]["items"][number]["key"];
+const NAMES = new Map<string, string>(MENU.flatMap((group) => group.items.map((item) => [item.key, item.name] as const)));
 
 /** The tab named in the address, as in /#crops, so each one can be linked and survives a refresh. */
 const fromAddress = (): View => {
   const name = window.location.hash.slice(1);
-  return Object.hasOwn(VIEWS, name) ? (name as View) : "schedule";
+  return NAMES.has(name) ? (name as View) : "schedule";
 };
 
 export default function App() {
   const [view, setView] = useState<View>(fromAddress);
   useEffect(() => {
-    const follow = () => setView(fromAddress()); // the Back and Forward buttons
+    // Choosing a tab, or the Back and Forward buttons
+    const follow = () => {
+      setView(fromAddress());
+      window.scrollTo(0, 0);
+    };
     window.addEventListener("hashchange", follow);
     return () => window.removeEventListener("hashchange", follow);
   }, []);
@@ -46,20 +67,22 @@ export default function App() {
   return (
     <>
       <header>
-        <div>
-          <h1>AgriTrace</h1>
-          <p>Get straw off the field before the farmer's deadline.</p>
-        </div>
-        <span className="tag">{view === "crops" ? "Real satellite images" : view === "own" ? "Your numbers" : "Simulated data"}</span>
-      </header>
-      <nav aria-label="Views">
-        {(Object.keys(VIEWS) as View[]).map((key) => (
-          <button key={key} aria-pressed={view === key} onClick={() => (window.location.hash = key)}>
-            {VIEWS[key]}
-          </button>
-        ))}
+        <SideMenu groups={MENU as unknown as MenuGroup<View>[]} view={view} onChoose={(key) => (window.location.hash = key)} />
+        <h1>
+          <a
+            href="#schedule"
+            aria-label="AgriTrace, first page"
+            onClick={() => {
+              setDayId("sangrur");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
+            AgriTrace
+          </a>
+        </h1>
+        <p>{NAMES.get(view)}</p>
         {view !== "benchmark" && view !== "crops" && view !== "own" && view !== "balers" && (
-          <label>
+          <label className="day">
             Day{" "}
             <select value={dayId} onChange={(event) => setDayId(event.target.value)}>
               {(days.data ?? [{ id: "sangrur", name: "Sangrur day" }]).map((day) => (
@@ -70,8 +93,9 @@ export default function App() {
             </select>
           </label>
         )}
-      </nav>
-      <main>
+        <span className="tag">{view === "crops" ? "Real satellite images" : view === "own" ? "Your numbers" : "Simulated data"}</span>
+      </header>
+      <main key={view}>
         {view === "benchmark" ? (
           <BenchmarkView />
         ) : view === "crops" ? (

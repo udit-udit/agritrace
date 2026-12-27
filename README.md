@@ -65,7 +65,12 @@ farmer's confirmed field into truck trips.
   biogas plant (35%). These limits are invented for the demo
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
-- a web page (React) with the schedule comparison, buyer results and the 500-day test
+- a web page (React) with the schedule comparison, buyer results and the 500-day test. The
+  tabs slide in from the left edge
+- 3D pictures ([Three.js](https://threejs.org)) drawn from the same figures, which the page
+  also gives in words. If frames come late, the pictures lose detail first and then hold still
+- on the schedule page: the day played on the map, the three plans as a race, and what the
+  extra straw is worth at our assumed yield and an invented INR 2,400 a tonne
 - a truck breakdown page: choose the truck and the time, see the repaired schedule, the
   straw saved and which farmers to call. Try hiring a spare truck, or keep every farm
   whose truck still works

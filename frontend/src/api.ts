@@ -157,6 +157,13 @@ type Loaded<T> = { data?: T; error?: string };
 /** "Sunam S01", but just "Farm A" when the name already ends with the id. */
 export const lotName = (lot: Lot) => (lot.village.endsWith(` ${lot.id}`) ? lot.village : `${lot.village} ${lot.id}`);
 
+/** A buyer's name without the "(simulated)" the page already says at the top. */
+export const buyerName = (day: Day, id: string) => (day.buyers.find((buyer) => buyer.id === id)?.name ?? id).replace(" (simulated)", "");
+
+/** One colour per truck, the same on the map and in the timetable. */
+export const TRUCK_COLOURS = ["#1f6fb2", "#b3541e", "#7a3e9d", "#2b7a4b", "#6b6b00"];
+export const truckColour = (day: Day, id: string) => TRUCK_COLOURS[Math.max(0, day.trucks.findIndex((truck) => truck.id === id)) % TRUCK_COLOURS.length];
+
 /** Fetch JSON from the Python API, and ignore replies that arrive too late. */
 export function useApi<T>(path: string): Loaded<T> {
   const [state, setState] = useState<Loaded<T> & { path: string }>({ path });
