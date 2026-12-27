@@ -13,6 +13,7 @@ export type PickupAsk = {
   release_until?: number;
   offer: OfferKey;
   clear_by: number;
+  baled: boolean;
 };
 
 /** Truck loads needed for a field of this size, the same sum the server does. */
@@ -36,6 +37,7 @@ export default function PickupForm({ field, stage, date, asked, room, limits, on
   const [last, setLast] = useState(4);
   const [area, setArea] = useState(String(field.hectares));
   const [clearBy, setClearBy] = useState(7);
+  const [baled, setBaled] = useState(true);
   const [offer, setOffer] = useState<OfferKey | null>(null);
   const loads = loadsFor(Number(area) || field.hectares, limits);
 
@@ -54,13 +56,17 @@ export default function PickupForm({ field, stage, date, asked, room, limits, on
       onSubmit={(event) => {
         event.preventDefault();
         if (offer)
-          onAsk({ field: field.id, confirmed, first_block: first, last_block: last, hectares: Number(area), offer, clear_by: clearBy });
+          onAsk({ field: field.id, confirmed, first_block: first, last_block: last, hectares: Number(area), offer, clear_by: clearBy, baled });
       }}
     >
       <h4>Request a pickup</h4>
       <label className="check">
         <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} required />
         The farmer confirms the field is cut and the straw is ready
+      </label>
+      <label className="check">
+        <input type="checkbox" checked={!baled} onChange={(event) => setBaled(!event.target.checked)} />
+        The straw still needs raking and baling
       </label>
       <div className="controls">
         <label>

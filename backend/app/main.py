@@ -328,6 +328,7 @@ class PickupAsk(BaseModel):
     release_until: int | None = None
     offer: str = Limit(default=DIRECT, max_length=6)
     clear_by: int | None = Limit(default=None, ge=1, le=60)
+    baled: bool = True
 
 
 class PickupAsks(BaseModel):
@@ -359,7 +360,7 @@ def field_of(lot_id: str) -> str:
 
 @lru_cache(maxsize=100)
 def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
-    lots = make_lots(list(requests), load_season(), season_stages(), date)
+    lots, late = make_lots(list(requests), load_season(), season_stages(), date)
     checks = inspections(requests)
     allowed = tuple(lot for lot in lots if checks[field_of(lot.id)]["status"] != FAILED)
     ours = tuple(lot for lot in allowed if lot.channel != LOCAL)  # a local buyer brings their own transport
@@ -389,12 +390,16 @@ def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
             {"lot": lot.id, "tonnes": lot.mass_kg / 1000, "reason": "it failed inspection"}
             for lot in lots
             if lot not in allowed
+        ]
+        + [
+            {"lot": lot.id, "tonnes": lot.mass_kg / 1000, "reason": "the baler cannot finish it inside its pickup window"}
+            for lot in late
         ],
     }
 
 
 def planned_pickups(body: PickupAsks) -> dict:
-    requests = tuple(Request(a.field, a.confirmed, a.first_block, a.last_block, a.hectares, a.inspection, a.release_until, a.offer, a.clear_by) for a in body.requests)
+    requests = tuple(Request(a.field, a.confirmed, a.first_block, a.last_block, a.hectares, a.inspection, a.release_until, a.offer, a.clear_by, a.baled) for a in body.requests)
     try:
         return pickups_json(body.date, requests)
     except Refused as reason:

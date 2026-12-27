@@ -62,7 +62,8 @@ export default function PickupPlan({ date, requests, onRemove, onRecord }: Props
       <ul className="asked">
         {requests.map((ask) => (
           <li key={ask.field}>
-            Field {ask.field}, {ask.hectares} ha, blocks {ask.first_block} to {ask.last_block}, {OFFER_NAMES[ask.offer].toLowerCase()}{" "}
+            Field {ask.field}, {ask.hectares} ha, blocks {ask.first_block} to {ask.last_block}, {OFFER_NAMES[ask.offer].toLowerCase()}
+            {!ask.baled && ", not yet baled"}{" "}
             <button onClick={() => onRemove(ask.field)} aria-label={`Remove field ${ask.field}`}>
               Remove
             </button>

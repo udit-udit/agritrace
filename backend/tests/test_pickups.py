@@ -64,15 +64,15 @@ def test_real_field_on_a_real_date():
     season, stages = load_season(), season_stages()
     date = "2026-10-28"
     name = next(i for i, row in stages.items() if row[season.dates.index(date)] == "maturing")
-    lots = make_lots([ask(name)], season, stages, date)
+    lots = make_lots([ask(name)], season, stages, date)[0]
     assert all(lot.village == f"Field {name}" for lot in lots)
     with pytest.raises(Refused, match="No satellite image"):
         make_lots([ask(name)], season, stages, "2026-10-29")
 
 
 def test_the_farmers_area_replaces_ours():
-    ours = make_lots([ask("B")], SEASON, STAGES, "d1")
-    corrected = make_lots([Request("B", True, 1, 4, hectares=2.0)], SEASON, STAGES, "d1")
+    ours = make_lots([ask("B")], SEASON, STAGES, "d1")[0]
+    corrected = make_lots([Request("B", True, 1, 4, hectares=2.0)], SEASON, STAGES, "d1")[0]
     assert sum(lot.mass_kg for lot in corrected) == order_kg(2.0)
     assert len(corrected) < len(ours)
 

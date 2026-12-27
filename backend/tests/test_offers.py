@@ -57,7 +57,7 @@ def test_a_choice_that_misses_the_deadline_is_refused():
 
 
 def test_each_load_goes_only_to_the_kind_of_buyer_the_farmer_chose():
-    lots = make_lots([ask("A", DIRECT), ask("B", BANK)], SEASON, STAGES, "d1")
+    lots = make_lots([ask("A", DIRECT), ask("B", BANK)], SEASON, STAGES, "d1")[0]
     day = pickup_day(lots)
     plan = schedule(day)
     went_to = {trip.lot_id: trip.buyer_id for trip in plan.trips}

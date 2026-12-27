@@ -63,6 +63,9 @@ On the **Crop map** tab:
 3. Correct the area if the outline is wrong, and choose the time blocks (1 to 4) in which a
    truck may come. A field with more than 6 t of loaded straw is split into several truck
    loads. One plan holds at most 20 loads.
+   If the straw still needs raking and baling, loads wait for one of two invented balers
+   (rake 2 ha/h, 1 h to travel, bale 4 t/h, 2 h to check and load; a block is 3 h). A load
+   the baler cannot finish inside the window is listed as left, with that reason.
 4. Choose how to sell it. Three mock offers show what is left per field after preparation,
    transport and handling:
 

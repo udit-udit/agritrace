@@ -6,9 +6,10 @@ not surveyed. A field usually holds more straw than one truck, so its likely loa
 weight is split into equal truck loads.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import ceil
 
+from .baling import Job, first_block_after, ready_hours
 from .inspection import PASSED, RECORDS
 from .models import Lot, Place
 from .offers import DIRECT, OFFERS
@@ -41,6 +42,7 @@ class Request:
     release_until: int | None = None  # last block the inspector's release is good for
     offer: str = DIRECT  # the farmer's choice; planning never changes it
     clear_by: int | None = None  # days the farmer has to empty the field
+    baled: bool = True  # if not, a baler has to work before any load can leave
 
 
 def centre(field: Field) -> Place:
@@ -84,15 +86,36 @@ def loads(request: Request, field: Field) -> list[Lot]:
     ]
 
 
-def make_lots(requests: list[Request], season: Season, stage_of: dict[str, list[str]], date: str) -> tuple[Lot, ...]:
-    """Check every request against what was known on the date, and turn it into truck loads."""
+def after_baling(orders: list[tuple[Request, float, list[Lot]]]) -> tuple[list[Lot], list[Lot]]:
+    """Move pickup windows to when the baler is done; loads it cannot finish in time are late."""
+    waiting = [order for order in orders if not order[0].baled]
+    hours = ready_hours([Job(area, tuple(lot.mass_kg for lot in lots)) for _, area, lots in waiting])
+    ready = {lot.id: first_block_after(hour) for (_, _, lots), times in zip(waiting, hours) for lot, hour in zip(lots, times)}
+    on_time, late = [], []
+    for _, _, lots in orders:
+        for lot in lots:
+            first = max(lot.first_block, ready.get(lot.id, lot.first_block))
+            if first <= lot.last_block:
+                on_time.append(replace(lot, first_block=first))
+            else:
+                late.append(lot)
+    return on_time, late
+
+
+def make_lots(
+    requests: list[Request], season: Season, stage_of: dict[str, list[str]], date: str
+) -> tuple[tuple[Lot, ...], tuple[Lot, ...]]:
+    """Check every request against what was known on the date, and turn it into truck loads.
+
+    Returns the loads that can be ready inside their window, and those a baler would finish too late.
+    """
     if date not in season.dates:
         raise Refused(f"No satellite image for {date}")
     if not requests:
         raise Refused("No pickup requests yet")
     image = season.dates.index(date)
     fields = {field.id: field for field in season.fields}
-    lots: list[Lot] = []
+    orders: list[tuple[Request, float, list[Lot]]] = []
     seen = set()
     for request in requests:
         field = fields.get(request.field_id)
@@ -125,7 +148,9 @@ def make_lots(requests: list[Request], season: Season, stage_of: dict[str, list[
                     f"Field {field.id}: {request.hectares:g} ha is too far from the {field.hectares:g} ha outline. "
                     f"Enter {least:.2f} to {most:.2f} ha, or choose another field"
                 )
-        lots += loads(request, field)
-    if len(lots) > MAX_LOADS:
-        raise Refused(f"That is {len(lots)} truck loads. One planning day takes at most {MAX_LOADS}")
-    return tuple(lots)
+        orders.append((request, request.hectares or field.hectares, loads(request, field)))
+    count = sum(len(lots) for _, _, lots in orders)
+    if count > MAX_LOADS:
+        raise Refused(f"That is {count} truck loads. One planning day takes at most {MAX_LOADS}")
+    on_time, late = after_baling(orders)
+    return tuple(on_time), tuple(late)
