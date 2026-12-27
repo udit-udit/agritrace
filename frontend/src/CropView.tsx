@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Alerts from "./Alerts";
 import { type Crops, shortDate, type Stage, STAGE_KEYS, STAGES, useApi } from "./api";
 import CropMap from "./CropMap";
 import FieldHistory from "./FieldHistory";
@@ -156,6 +157,8 @@ function CropSeason({ crops }: { crops: Crops }) {
       {list.requests.length > 0 && <PickupPlan date={list.date} requests={list.requests} onRemove={removeRequest} onRecord={recordInspection} />}
 
       <SupplyView rows={crops.supply} perDay={crops.buyer_t_per_day} />
+
+      <Alerts date={date} />
 
       <HarvestCheck rows={crops.harvest_check} />
 

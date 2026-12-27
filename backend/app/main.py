@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field as Limit
 
 from .bank import CAPACITY_KG as BANK_KG, ledger
+from .alerts import maturing_kg, weekly_need_kg, weeks
 from .baseline import deadline_first, nearest_first
 from .benchmark import RESULTS
 from .buyers import buyer_results
@@ -317,6 +318,16 @@ def visit_list(day: str) -> Response:
     if day not in season.dates:
         raise HTTPException(404, f"No satellite image for {day}")
     return csv_file(f"farmer-visits-{day}.csv", VISIT_COLUMNS, visit_rows(season, season_stages(), day))
+
+
+@app.get("/api/crops/alerts/{day}")
+def alerts(day: str, share: int = Query(10, ge=1, le=100)) -> dict:
+    """Expected straw against buyer orders for three weeks, with chances we assumed."""
+    season = load_season()
+    if day not in season.dates:
+        raise HTTPException(404, f"No satellite image for {day}")
+    standing = maturing_kg(season.fields, season_stages(), season.dates.index(day))
+    return {"standing_t": round(standing / 1000), "share_pct": share, "weeks": weeks(day, standing, share / 100, weekly_need_kg())}
 
 
 class PickupAsk(BaseModel):

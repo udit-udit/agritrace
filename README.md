@@ -123,6 +123,14 @@ The label helps before the harvest peak. At the peak it adds nothing, because ne
 field is cut anyway. This is not an accuracy figure: "cut" is judged by the same satellite
 rules. Repeat it with `python -m app.harvest_check` from `backend`.
 
+## Weekly buyer alerts
+
+For the three weeks after an image date, the page sets the straw expected from fields then
+marked maturing against the buyers' minimum orders (245 t a week), for a chosen share of
+farmers. We have no harvest-date forecast, so the chance that a maturing field is cut in
+week 1, 2 or 3 is **assumed**: 25%, 45% and 20%. A rainy case moves every field a week
+later at once, since nearby fields share their weather.
+
 ## Can a neural network find the fields better?
 
 We trained a small U-Net from scratch (1.9 million weights, 40 rounds) to find field
