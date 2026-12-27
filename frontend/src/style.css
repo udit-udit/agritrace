@@ -614,17 +614,15 @@ a.main { display: inline-block; padding: 0.5rem 1.1rem; text-decoration: none; }
   body { padding-right: 8rem; }
   header { margin-right: -8rem; }
   /* The words of each opening stand centred over its 3D picture */
-  .hero { text-align: center; }
+  /* It stays in the middle of the window, for the stairs only begin below it */
+  .hero { --across: min(74rem, 100vw - 4rem); width: var(--across); margin-left: calc(50% - var(--across) / 2 + 4rem); text-align: center; }
   .hero .title { text-wrap: balance; }
   .hero .intro p { max-width: 80ch; margin-inline: auto; text-wrap: balance; }
   .hero-tools { justify-content: center; }
   .hero > .switch { margin-inline: auto; }
   .road { margin-inline: auto; }
-  .pole { position: fixed; inset: 4rem 0 0 auto; z-index: 28; width: 8rem; pointer-events: none; }
-  /* The dark opening and its hills carry on behind the stairs */
-  .hero::before { right: calc(50% - 50vw - 4rem); }
-  .hills { width: calc(100vw + 8rem); }
-  .sides { margin-right: calc(50% - 50vw - 4rem); padding-right: 5rem; }
-  .stairs { position: absolute; inset: 0; overflow: hidden; }
+  .pole { position: absolute; top: 0; right: 0; z-index: 28; width: 8rem; pointer-events: none; }
+  .sides { margin-inline: calc(50% - 50vw + 4rem) calc(50% - 50vw - 4rem); }
+  .stairs { width: 8rem; overflow: hidden; }
   .stairs canvas { display: block; }
 }

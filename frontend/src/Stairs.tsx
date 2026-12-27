@@ -1,24 +1,28 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-/* A white spiral staircase down the right side of the page. Scrolling the page topples a square bale down it:
-   it tips over the edge of its step, drops, and lands on the next, down to a round base in a ring of grass.
-   The whole staircase turns a little with each fall, bale and all, so the bale stays in view.
-   There is no panel behind it: it stands on the page itself, dark or light. */
+/* A white spiral staircase on the right of the page. It comes out from under the green opening and is
+   as long as the page below it, so its round base only comes into view at the very bottom.
+   Scrolling topples a square bale down it: it tips over the edge of its step, drops, and lands on the next.
+   Only the part near the window is drawn. The picture is fixed to the page, so the browser itself scrolls it. */
 
 const WIDE = 2.6; // how much of the scene fits across the pole
-const LOW = 0.62; // the least height of a step; it grows a little so the stairs fill the window exactly
-const TURN = (Math.PI * 2) / 7; // seven steps make one round
+const RISE = 0.9; // about the height of a step; it changes a little so the stairs end exactly at the bottom of the page
+const ROUND = 7; // steps in one round
+const TURN = (Math.PI * 2) / ROUND;
 const THICK = 0.24;
 const BALE = 0.56;
 const DEEP = 0.68;
 const OUT = 0.7; // the bale's distance from the pole
 const TILT = 0.38; // the camera looks down a little, to show the tops of the steps
-const DISC = 0.92; // the round of grass above the stairs
 const BASE = 1.05; // the round base the bale comes to rest on
 const FOOT = 1.23; // the ring of grass around it
 const HIGH = 0.2; // the height of the base
-const OVER = 1.3; // how far it is above the first step, room for the bale
+const OVER = 1.3; // from the green down to the first step, room for the bale
+const SPARE = 400; // pixels drawn above and below the window, so a quick scroll never shows an empty strip
+const EDGE = 14; // pixels from the end of the green opening up to the edge of its hills
+const UNDER = 24; // pixels left free under the staircase
+const JUMP = 200; // the picture moves along the page this many pixels at a time
 
 const part = (now: number, from: number, to: number) => Math.min(1, Math.max(0, (now - from) / (to - from)));
 
@@ -310,69 +314,133 @@ export default function Stairs() {
     };
 
     const { bale, free } = makeBale();
-    const tower = new THREE.Group();
+    const tower = new THREE.Group(); // its height 0 is the first step
     const carried = new THREE.Group(); // the bale, standing on the stairs
     carried.add(bale);
     scene.add(tower);
+    tower.position.y = -OVER;
+    const made: THREE.InstancedMesh[] = []; // to be freed at the end
+    const foot = lawn(FOOT, 7000, (x, z) => Math.hypot(x, z) > BASE + 0.015);
+    const base = new THREE.Mesh(round, [drum, paving, paving]);
+    base.scale.set(BASE, HIGH, BASE);
+    const pole = new THREE.Mesh(post, pillar);
+    const collar = new THREE.Mesh(round, pillar); // where the pole meets the base
+    collar.scale.set(0.3, 0.1, 0.3);
+    for (const one of [base, pole, collar]) one.castShadow = one.receiveShadow = true;
+    tower.add(foot, base, pole, collar, carried);
+    camera.position.set(0, 30 * Math.sin(TILT), 30 * Math.cos(TILT));
+    camera.rotation.set(-TILT, 0, 0);
 
-    let steps = 1;
-    let rise = LOW;
-    const made: THREE.InstancedMesh[] = []; // to be freed before building again
-    /** As many steps as the window is tall. */
-    const build = () => {
-      const { clientWidth: width, clientHeight: height } = holder;
-      if (!width || !height) return;
-      renderer.setSize(width, height);
-      const tall = (WIDE * height) / width;
-      Object.assign(camera, { left: -WIDE / 2, right: WIDE / 2, top: 0, bottom: -tall, near: 0.1, far: 80 });
-      camera.position.set(0, 30 * Math.sin(TILT), 30 * Math.cos(TILT));
-      camera.rotation.set(-TILT, 0, 0);
-      camera.updateProjectionMatrix();
-      // The disc and its grass begin just under the top of the window, and the first step below them.
-      const start = (-0.2 - DISC * Math.sin(TILT)) / Math.cos(TILT) - 0.28 - OVER;
-      const below = (HIGH + 0.17) * Math.cos(TILT) + FOOT * Math.sin(TILT) + 0.2; // from the last step down to the window's edge
-      const drop = (tall - below) / Math.cos(TILT) + start;
-      steps = Math.max(1, Math.floor(drop / LOW));
-      rise = Math.max(LOW, drop / steps);
-      tower.position.y = start;
-      tower.clear();
-      // the sun covers exactly the height of the stairs
-      const middle = -tall / 2 / Math.cos(TILT);
-      sun.target.position.set(0, middle, 0);
-      sun.position.set(-8, middle + 11, 10);
-      const reach = tall / 2 + 1.5;
-      Object.assign(sun.shadow.camera, { left: -1.9, right: 1.9, top: reach, bottom: -reach, near: 0.1, far: 40 });
-      sun.shadow.camera.updateProjectionMatrix();
-      made.splice(0).forEach((one) => one.dispose());
-      const treads = new THREE.InstancedMesh(step, white, steps);
-      made.push(treads);
+    let treads: THREE.InstancedMesh | undefined;
+    let steps = 0;
+    let rise = RISE;
+    let length = 0; // of the staircase on the page, in pixels
+    /** As many steps as the page is long, in whole rounds, so the bale starts and ends at the front. */
+    const build = (scale: number) => {
+      const below = (HIGH + 0.17) * Math.cos(TILT) + FOOT * Math.sin(TILT); // from the last step down to the edge of the grass
+      const drop = (length / scale - below) / Math.cos(TILT) - OVER;
+      steps = ROUND * Math.max(1, Math.round(drop / RISE / ROUND));
+      rise = drop / steps;
+      if (treads) {
+        tower.remove(treads);
+        treads.dispose();
+      }
+      treads = new THREE.InstancedMesh(step, white, steps);
       treads.frustumCulled = false;
       treads.castShadow = treads.receiveShadow = true;
       const place = new THREE.Matrix4();
       for (let k = 0; k < steps; k++) treads.setMatrixAt(k, place.makeRotationY(k * TURN).setPosition(0, -k * rise, 0));
+      tower.add(treads);
       const end = -steps * rise; // the top of the base, where the last fall ends
-      const pole = new THREE.Mesh(post, pillar);
-      pole.castShadow = pole.receiveShadow = true;
-      pole.scale.y = OVER - 0.1 - end;
-      flutes.repeat.set(2, pole.scale.y / 0.62);
+      pole.scale.y = OVER + 1 - end; // its top is behind the green
       pole.position.y = end + pole.scale.y / 2;
-      const roof = lawn(DISC, 2600);
-      roof.position.y = OVER;
-      const foot = lawn(FOOT, 7000, (x, z) => Math.hypot(x, z) > BASE + 0.015);
+      flutes.repeat.set(2, pole.scale.y / 0.62);
       foot.position.y = end - HIGH;
-      const base = new THREE.Mesh(round, [drum, paving, paving]);
-      base.castShadow = base.receiveShadow = true;
-      base.scale.set(BASE, HIGH, BASE);
       base.position.y = end - HIGH / 2;
-      tower.add(treads, pole, roof, foot, base, carried);
-      for (const [radius, y] of [[0.3, end + 0.05], [0.3, OVER - 0.22]]) {
-        const collar = new THREE.Mesh(round, pillar); // where the pole meets the base and the roof
-        collar.castShadow = collar.receiveShadow = true;
-        collar.scale.set(radius, 0.1, radius);
-        collar.position.y = y;
-        tower.add(collar);
+      collar.position.y = end + 0.05;
+    };
+
+    /** The green covers the top of the pole: the picture is cut along the edge of the front hill. */
+    const cover = () => {
+      const hill = document.querySelector<SVGPathElement>(".hills path:last-child");
+      const drawn = hill?.ownerSVGElement?.getBoundingClientRect();
+      if (!hill || !drawn) return;
+      const { left, top: above } = holder.getBoundingClientRect();
+      const edge: string[] = [];
+      for (let along = 1000, x = 0; x < 1440 && along < 2000; along += 10) {
+        const point = hill.getPointAtLength(along); // the hills are drawn 1440 wide and 120 high, then stretched
+        x = point.x;
+        edge.push(`${drawn.left + (x / 1440) * drawn.width - left}px ${drawn.top + (point.y / 120) * drawn.height - above}px`);
       }
-      ask();
+      holder.style.clipPath = `polygon(${edge.join()}, 100% 100%, 0 100%)`;
+    };
+
+    let wide = 0;
+    let tall = 0;
+    let across = 0;
+    let from = NaN; // where on the page the picture and the staircase begin, in pixels
+    let top = NaN;
+    /** Fits the staircase to the page and the picture to the window. False if there is no place for it. */
+    const fit = () => {
+      const opening = document.querySelector(".hero");
+      const page = document.querySelector("main");
+      const scrolled = window.scrollY;
+      // main rises a little as a tab opens; its offsetTop leaves that out
+      const start = opening && page ? page.offsetTop + opening.getBoundingClientRect().bottom - page.getBoundingClientRect().top - EDGE : 0;
+      const end = page ? page.offsetTop + page.offsetHeight - UNDER : 0;
+      if (!start || end - start < 400) {
+        holder.style.height = "0";
+        length = 0;
+        return false;
+      }
+      const scale = holder.clientWidth / WIDE; // pixels to one unit of the scene
+      const height = window.innerHeight + 2 * SPARE;
+      const resized = holder.clientWidth !== wide || height !== tall || window.innerWidth !== across;
+      if (resized) {
+        wide = holder.clientWidth;
+        tall = height;
+        across = window.innerWidth;
+        renderer.setSize(wide, tall);
+      }
+      const longer = resized || Math.abs(end - start - length) > 0.5;
+      if (longer) {
+        length = end - start;
+        build(scale);
+      }
+      const place = Math.round((scrolled - SPARE) / JUMP) * JUMP;
+      if (longer || place !== from || start !== top) {
+        from = place;
+        top = start;
+        holder.style.height = `${end + UNDER}px`; // cuts the picture off there, so it never makes the page longer
+        renderer.domElement.style.transform = `translateY(${from}px)`;
+        const high = (top - from) / scale;
+        cover();
+        Object.assign(camera, { left: -WIDE / 2, right: WIDE / 2, top: high, bottom: high - tall / scale, near: 0.1, far: 500 });
+        camera.updateProjectionMatrix();
+        // the sun covers the part in the picture
+        const middle = (high - tall / scale / 2) / Math.cos(TILT);
+        sun.target.position.set(0, middle, 0);
+        sun.position.set(-8, middle + 11, 10);
+        const reach = tall / scale / 2 + 1.5;
+        Object.assign(sun.shadow.camera, { left: -1.9, right: 1.9, top: reach, bottom: -reach, near: 0.1, far: 40 });
+        sun.shadow.camera.updateProjectionMatrix();
+      }
+      return true;
+    };
+
+    /** How many steps down the bale is. It waits on the top step until that reaches the middle of the window, stays
+        about there while the stairs go by, and sinks to the base as the page ends. */
+    const place = () => {
+      const scale = wide / WIDE;
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      const first = top + ((OVER - BALE / 2) * Math.cos(TILT) + OUT * Math.sin(TILT)) * scale; // the bale on the top step
+      const run = steps * rise * Math.cos(TILT) * scale; // from there to the base
+      // a page hardly longer than the window ends too soon for that, so there the bale leaves a little earlier
+      const wait = Math.min(Math.max(0, first - window.innerHeight / 2), room * 0.6);
+      if (window.scrollY <= wait) return 0;
+      const share = Math.min(1, (window.scrollY - wait) / (room - wait));
+      const gone = (room - wait) * share + (run - room + wait) * share ** 3;
+      return Math.min(1, Math.max(0, gone / run)) * steps;
     };
 
     /** The bale at a point on its way down: 2.5 is halfway through the fall from the second step to the third. */
@@ -392,8 +460,6 @@ export default function Stairs() {
       const under = -(from + dropped) * rise;
       bale.position.set(0, under + half * Math.SQRT2 * Math.cos(swing) + bounce, OUT);
       bale.rotation.z = -from * (Math.PI / 2) - tip + rock;
-      const turned = part(now, 0.5, 1); // the stairs turn while it drops and lands, and stand still while it tips
-      tower.rotation.y = -(from + turned * turned * (3 - 2 * turned)) * TURN;
       renderer.render(scene, camera);
     };
 
@@ -404,8 +470,8 @@ export default function Stairs() {
     let waiting = 0;
     const frame = (time: number) => {
       waiting = 0;
-      const room = document.documentElement.scrollHeight - window.innerHeight;
-      const exact = room > 1 ? Math.min(1, Math.max(0, window.scrollY / room)) * steps : 0;
+      if (!fit()) return;
+      const exact = place();
       if (exact !== seen) moved = time;
       seen = exact;
       const passed = Math.min(50, before ? time - before : 16);
@@ -422,16 +488,18 @@ export default function Stairs() {
     const ask = () => {
       waiting ||= requestAnimationFrame(frame);
     };
-    const sized = new ResizeObserver(build);
-    sized.observe(holder);
-    const longer = new ResizeObserver(ask); // the page grew or shrank, so the bale's place on it changed
+    const longer = new ResizeObserver(ask); // the page grew or shrank, or another tab was opened
     longer.observe(document.body);
+    window.addEventListener("resize", ask);
+    window.addEventListener("hashchange", ask);
     window.addEventListener("scroll", ask, { passive: true });
     return () => {
       window.removeEventListener("scroll", ask);
-      sized.disconnect();
+      window.removeEventListener("resize", ask);
+      window.removeEventListener("hashchange", ask);
       longer.disconnect();
       cancelAnimationFrame(waiting);
+      treads?.dispose();
       made.forEach((one) => one.dispose());
       for (const thing of [stone, white, flutes, pillar, rim, edge, wall, drum, floor, paving, earth, step, post, round, turf, blade, blades]) thing.dispose();
       free();
