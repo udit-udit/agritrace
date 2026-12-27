@@ -46,7 +46,8 @@ export default function FieldHistory({ id, image, onImage }: { id: string; image
         Straw estimate: <b>about {data.straw.likely_t} t</b> ({data.straw.low_t} to {data.straw.high_t} t)
         <small>
           Assumes {data.straw.straw_t_per_ha.join(" to ")} t of straw per hectare, of which a baler picks up{" "}
-          {data.straw.recovered_share.map((share) => `${share * 100}%`).join(" to ")}. Only the area comes from the satellite.
+          {data.straw.recovered_share.map((share) => `${share * 100}%`).join(" to ")}. On a truck it
+          weighs about {data.straw.loaded_t} t, with {data.straw.moisture * 100}% water. Only the area comes from the satellite.
         </small>
       </p>
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={`Greenness and moisture of field ${data.id} over the season. The same numbers are in the table below.`}>

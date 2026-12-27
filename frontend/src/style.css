@@ -133,3 +133,5 @@ summary { cursor: pointer; }
 
 .proof small { display: block; color: var(--soft); }
 @media (max-width: 40rem) { .proof th, .proof td { padding: 0.4rem 0.3rem; font-size: 0.8125rem; } }
+.pickup input[type="number"] { width: 7rem; height: auto; min-height: 2.5rem; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+button:disabled { opacity: 0.5; cursor: default; }

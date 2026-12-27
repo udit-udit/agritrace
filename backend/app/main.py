@@ -24,7 +24,7 @@ from .checker import find_problems, find_repair_problems
 from .harvest_check import season_check
 from .models import Place, Plan, Scenario, Trip, Truck
 from .pickup_plan import pickup_day, schedule, why_left
-from .pickups import MAX_LOADS, Refused, Request, load_count, make_lots
+from .pickups import AREA_LIMITS, MAX_LOAD_KG, MAX_LOADS, Refused, Request, make_lots, order_kg
 from .planner import optimise
 from .repair import Breakdown, repair
 from .report import km_per_tonne
@@ -241,12 +241,17 @@ def crops_json() -> dict:
         "source": season.source,
         "corners": season.corners,
         "images": images,
-        "max_loads": MAX_LOADS,
+        "pickup_limits": {
+            "max_loads": MAX_LOADS,
+            "max_load_kg": MAX_LOAD_KG,
+            "loaded_kg_per_ha": order_kg(1),
+            "area_share": AREA_LIMITS,
+        },
         "harvest_check": season_check(),
         "supply": supply(season.dates, season.haze, season.fields, labels, daily_capacity_kg()),
         "buyer_t_per_day": daily_capacity_kg() / 1000,
         "fields": [
-            {"id": f.id, "hectares": f.hectares, "loads": load_count(f.hectares), "outline": f.outline, "stages": labels[f.id]}
+            {"id": f.id, "hectares": f.hectares, "outline": f.outline, "stages": labels[f.id]}
             for f in season.fields
         ],
     }
@@ -316,6 +321,7 @@ class PickupAsk(BaseModel):
     confirmed: bool = False
     first_block: int
     last_block: int
+    hectares: float | None = Limit(default=None, gt=0, le=1000)
 
 
 class PickupAsks(BaseModel):
@@ -342,7 +348,7 @@ def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
 
 
 def planned_pickups(body: PickupAsks) -> dict:
-    requests = tuple(Request(a.field, a.confirmed, a.first_block, a.last_block) for a in body.requests)
+    requests = tuple(Request(a.field, a.confirmed, a.first_block, a.last_block, a.hectares) for a in body.requests)
     try:
         return pickups_json(body.date, requests)
     except Refused as reason:

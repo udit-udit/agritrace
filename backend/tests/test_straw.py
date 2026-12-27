@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.straw import as_json, estimate
+from app.straw import as_json, estimate, loaded_kg
 
 client = TestClient(app)
 
@@ -17,6 +17,10 @@ def test_range_is_ordered_and_grows_with_area(hectares):
     small, large = estimate(hectares), estimate(hectares * 2)
     assert 0 < small.low_kg < small.likely_kg < small.high_kg
     assert large.likely_kg == pytest.approx(2 * small.likely_kg, abs=1)
+
+
+def test_loaded_weight_includes_the_water():
+    assert loaded_kg(7680) == 9035  # the worked example: 7.68 / 0.85
 
 
 def test_no_area_is_refused():

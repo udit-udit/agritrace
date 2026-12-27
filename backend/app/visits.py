@@ -8,7 +8,7 @@ from .pickups import centre
 from .stages import MATURING, Season
 from .straw import estimate
 
-COLUMNS = ("order", "field", "hectares", "straw_t_low", "straw_t_likely", "straw_t_high", "latitude", "longitude")
+COLUMNS = ("order", "field", "hectares", "dry_straw_t_low", "dry_straw_t_likely", "dry_straw_t_high", "latitude", "longitude")
 
 
 def visit_rows(season: Season, stage_of: dict[str, list[str]], date: str) -> list[list]:

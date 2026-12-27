@@ -53,7 +53,7 @@ export default function PickupPlan({ date, requests, onRemove }: Props) {
       <ul className="asked">
         {requests.map((ask) => (
           <li key={ask.field}>
-            Field {ask.field}, blocks {ask.first_block} to {ask.last_block}{" "}
+            Field {ask.field}, {ask.hectares} ha, blocks {ask.first_block} to {ask.last_block}{" "}
             <button onClick={() => onRemove(ask.field)} aria-label={`Remove field ${ask.field}`}>
               Remove
             </button>
@@ -116,7 +116,7 @@ export default function PickupPlan({ date, requests, onRemove }: Props) {
             </ul>
           )}
           <p className="note">
-            Trucks, buyers and the yard are invented. Tonnes are estimates from field area, and each field's straw is split into loads of
+            Trucks, buyers and the yard are invented. Tonnes are loaded weights estimated from field area, and each field's straw is split into loads of
             up to 6 t.
           </p>
         </>

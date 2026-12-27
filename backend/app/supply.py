@@ -2,7 +2,7 @@
 
 A field's straw counts once, on the first image where it looks harvested. It is set
 against the buyers' daily capacity times the days since the image before, as if they
-took straw every one of those days. Tonnes are estimates from field area, the buyers
+took straw every one of those days. Both are loaded tonnes, water included. They are estimates from field area, the buyers
 are invented, and the square covers only part of what a real buyer would draw on.
 """
 
@@ -10,7 +10,7 @@ from datetime import date
 
 from .pickup_plan import pickup_day
 from .stages import HARVESTED, MAX_HAZE
-from .straw import estimate
+from .straw import estimate, loaded_kg
 
 
 def daily_capacity_kg() -> int:
@@ -36,9 +36,9 @@ def supply(dates, haze, fields, labels, capacity_kg: int) -> list[dict]:
         rows.append({
             "date": dates[i],
             "days": span,
-            "low_t": round(sum(e.low_kg for e in new) / 1000),
-            "likely_t": round(sum(e.likely_kg for e in new) / 1000),
-            "high_t": round(sum(e.high_kg for e in new) / 1000),
+            "low_t": round(loaded_kg(sum(e.low_kg for e in new)) / 1000),
+            "likely_t": round(loaded_kg(sum(e.likely_kg for e in new)) / 1000),
+            "high_t": round(loaded_kg(sum(e.high_kg for e in new)) / 1000),
             "capacity_t": round(capacity_kg * span / 1000),
         })
         previous = i

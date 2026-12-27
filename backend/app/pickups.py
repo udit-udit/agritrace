@@ -1,8 +1,9 @@
 """Pickup requests made by farmers from the crop map. Mock only: nothing is booked.
 
 A satellite cannot tell that straw is ready, so a field becomes a job only when
-the farmer confirms it. A field usually holds more straw than one truck, so its
-likely estimate is split into equal truck loads.
+the farmer confirms it. The farmer can also correct the area, because our outlines are
+not surveyed. A field usually holds more straw than one truck, so its likely loaded
+weight is split into equal truck loads.
 """
 
 from dataclasses import dataclass
@@ -10,13 +11,17 @@ from math import ceil
 
 from .models import Lot, Place
 from .stages import HARVESTED, MATURING, Field, Season
-from .straw import estimate
+from .straw import estimate, loaded_kg
 
 BLOCKS = (1, 2, 3, 4)
 MAX_LOAD_KG = 6000  # the largest truck
 MAX_LOADS = 20  # keeps one planning run short on a free server
 # Growing fields are too early. After the next crop appears, the window has passed.
 CAN_ASK = (MATURING, HARVESTED)
+
+
+# A corrected area outside this share of our outline means the outline is the wrong field.
+AREA_LIMITS = (0.5, 2.0)
 
 
 class Refused(ValueError):
@@ -29,6 +34,7 @@ class Request:
     confirmed: bool
     first_block: int
     last_block: int
+    hectares: float | None = None  # the farmer's own figure, when ours is wrong
 
 
 def centre(field: Field) -> Place:
@@ -37,14 +43,14 @@ def centre(field: Field) -> Place:
     return Place(sum(latitudes) / len(latitudes), sum(longitudes) / len(longitudes))
 
 
-def load_count(hectares: float) -> int:
-    """How many truck trips the likely straw of a field of this size needs."""
-    return ceil(estimate(hectares).likely_kg / MAX_LOAD_KG)
+def order_kg(hectares: float) -> int:
+    """Likely loaded weight of all the straw from a field of this size."""
+    return loaded_kg(estimate(hectares).likely_kg)
 
 
 def loads(request: Request, field: Field) -> list[Lot]:
-    total = estimate(field.hectares).likely_kg
-    count = load_count(field.hectares)
+    total = order_kg(request.hectares or field.hectares)
+    count = ceil(total / MAX_LOAD_KG)
     share, extra = divmod(total, count)
     return [
         Lot(
@@ -83,6 +89,13 @@ def make_lots(requests: list[Request], season: Season, stage_of: dict[str, list[
             raise Refused(f"Field {field.id} looks {stage} on {date}, so no pickup can be requested")
         if not (request.first_block in BLOCKS and request.last_block in BLOCKS and request.first_block <= request.last_block):
             raise Refused(f"Field {field.id}: choose a pickup window between blocks {BLOCKS[0]} and {BLOCKS[-1]}")
+        if request.hectares is not None:
+            least, most = (field.hectares * share for share in AREA_LIMITS)
+            if not least <= request.hectares <= most:
+                raise Refused(
+                    f"Field {field.id}: {request.hectares:g} ha is too far from the {field.hectares:g} ha outline. "
+                    f"Enter {least:.2f} to {most:.2f} ha, or choose another field"
+                )
         lots += loads(request, field)
     if len(lots) > MAX_LOADS:
         raise Refused(f"That is {len(lots)} truck loads. One planning day takes at most {MAX_LOADS}")

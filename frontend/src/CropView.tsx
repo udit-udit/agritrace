@@ -3,7 +3,7 @@ import { type Crops, shortDate, type Stage, STAGE_KEYS, STAGES, useApi } from ".
 import CropMap from "./CropMap";
 import FieldHistory from "./FieldHistory";
 import HarvestCheck from "./HarvestCheck";
-import PickupForm, { type PickupAsk } from "./PickupForm";
+import PickupForm, { loadsFor, type PickupAsk } from "./PickupForm";
 import PickupPlan from "./PickupPlan";
 import SupplyView from "./SupplyView";
 
@@ -49,7 +49,7 @@ function CropSeason({ crops }: { crops: Crops }) {
 
   const field = crops.fields.find((f) => f.id === chosen)!;
   const listed = list.date === date ? list.requests : [];
-  const room = crops.max_loads - listed.reduce((sum, ask) => sum + crops.fields.find((f) => f.id === ask.field)!.loads, 0);
+  const room = crops.pickup_limits.max_loads - listed.reduce((sum, ask) => sum + loadsFor(ask.hectares, crops.pickup_limits), 0);
   const addRequest = (ask: PickupAsk) =>
     setList((old) => ({ date, requests: old.date === date ? [...old.requests, ask] : [ask] }));
   const removeRequest = (id: string) => setList((old) => ({ ...old, requests: old.requests.filter((r) => r.field !== id) }));
@@ -140,6 +140,7 @@ function CropSeason({ crops }: { crops: Crops }) {
             date={date}
             asked={listed.some((r) => r.field === chosen)}
             room={room}
+            limits={crops.pickup_limits}
             onAsk={addRequest}
           />
           {list.requests.length > 0 && list.date !== date && (

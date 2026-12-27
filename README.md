@@ -60,8 +60,9 @@ On the **Crop map** tab:
    CSV of them, largest first, with location and straw estimate.
 2. Click a maturing or harvested field. A pickup can be requested only after ticking that
    the farmer confirms the field is cut and the straw is ready.
-3. Choose the time blocks (1 to 4) in which a truck may come. A field with more than 6 t of
-   straw is split into several truck loads. One plan holds at most 20 loads.
+3. Correct the area if the outline is wrong, and choose the time blocks (1 to 4) in which a
+   truck may come. A field with more than 6 t of loaded straw is split into several truck
+   loads. One plan holds at most 20 loads.
 4. The optimiser gives each load a truck, block and buyer, and the independent checker
    verifies the plan. A load left out is listed with a reason.
 5. **Download trip sheet** gives drivers a CSV of block, truck, load, estimated tonnes,
@@ -78,10 +79,11 @@ have not measured:
 |---|---|---|---|
 | Dry paddy straw per hectare | 5 t | 6.25 t | 7.5 t |
 | Share a baler picks up | 50% | 60% | 70% |
-| Straw for a buyer, per hectare | 2.5 t | 3.75 t | 5.25 t |
+| Dry straw for a buyer, per hectare | 2.5 t | 3.75 t | 5.25 t |
 
-For example, a 2 hectare field is shown as 5 to 10.5 t, most likely 7.5 t. Truck plans use
-the likely figure.
+For example, a 2 hectare field is shown as 5 to 10.5 dry tonnes, most likely 7.5 t. A truck
+also carries the water in the straw. At an assumed 15% moisture, 7.5 dry tonnes weigh 8.8 t
+loaded. Truck plans use the likely loaded weight.
 
 ## Does "maturing" mean a harvest is coming?
 
@@ -104,7 +106,7 @@ rules. Repeat it with `python -m app.harvest_check` from `backend`.
 
 The crop map page sets the straw estimated to be freed between images against what the two
 invented buyers (48 t a day together) could take in the same days. In the harvest rush, about
-5,900 t more is freed than they could take, in this one 5 km square. That straw would need
+7,200 loaded tonnes more is freed than they could take, in this one 5 km square. That straw would need
 storage, more buyers or a longer collection window.
 
 ## Results on simulated data

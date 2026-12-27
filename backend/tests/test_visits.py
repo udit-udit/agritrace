@@ -26,7 +26,7 @@ def test_lists_exactly_the_maturing_fields_largest_first():
     sizes = [float(row["hectares"]) for row in rows]
     assert sizes == sorted(sizes, reverse=True)
     assert [int(row["order"]) for row in rows] == list(range(1, len(rows) + 1))
-    assert all(float(r["straw_t_low"]) <= float(r["straw_t_likely"]) <= float(r["straw_t_high"]) for r in rows)
+    assert all(float(r["dry_straw_t_low"]) <= float(r["dry_straw_t_likely"]) <= float(r["dry_straw_t_high"]) for r in rows)
 
 
 def test_a_date_with_nothing_maturing_gives_only_the_headings():

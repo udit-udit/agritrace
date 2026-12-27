@@ -46,7 +46,7 @@ export default function SupplyView({ rows, perDay }: { rows: Supply[]; perDay: n
         </table>
       </div>
       <p className="note">
-        Estimates from field area, for this 5 km square only. A field counts on the first image where it looks cut. Buyers are assumed
+        Loaded tonnes estimated from field area, for this 5 km square only. A field counts on the first image where it looks cut. Buyers are assumed
         to take straw every day.
       </p>
     </>

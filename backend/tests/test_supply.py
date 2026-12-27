@@ -17,20 +17,20 @@ LABELS = {"A": [G, H, H], "B": [G, G, H], "C": [G, G, G]}
 def test_each_field_counts_once_on_the_first_date_it_looks_cut():
     rows = supply(DATES, [0, 0, 0], FIELDS, LABELS, 1000)
     assert [(r["date"], r["days"], r["likely_t"], r["capacity_t"]) for r in rows] == [
-        ("2026-10-11", 10, 8, 10),  # 2 ha x 3.75 = 7.5 t
-        ("2026-10-16", 5, 15, 5),  # 4 ha x 3.75
+        ("2026-10-11", 10, 9, 10),  # 2 ha x 3.75 / 0.85 = 8.8 t loaded
+        ("2026-10-16", 5, 18, 5),  # 4 ha x 3.75 / 0.85
     ]
-    assert rows[1]["low_t"] == 10 and rows[1]["high_t"] == 21
+    assert rows[1]["low_t"] == 12 and rows[1]["high_t"] == 25
 
 
 def test_a_hazy_date_is_skipped_and_its_days_go_to_the_next_one():
     rows = supply(DATES, [0, 0.5, 0], FIELDS, {"A": [G, G, H], "B": [G, G, H], "C": [G, G, N]}, 1000)
-    assert [(r["date"], r["days"], r["likely_t"]) for r in rows] == [("2026-10-16", 15, 22)]
+    assert [(r["date"], r["days"], r["likely_t"]) for r in rows] == [("2026-10-16", 15, 26)]
 
 
 def test_the_real_season_never_counts_a_field_twice():
     season, labels = load_season(), season_stages()
     rows = supply(season.dates, season.haze, season.fields, labels, daily_capacity_kg())
     cut_area = sum(f.hectares for f in season.fields if H in labels[f.id])
-    assert abs(sum(r["likely_t"] for r in rows) - cut_area * 3.75) < 10
+    assert abs(sum(r["likely_t"] for r in rows) - cut_area * 3.75 / 0.85) < 10
     assert max(r["likely_t"] / r["capacity_t"] for r in rows) > 3  # the harvest rush

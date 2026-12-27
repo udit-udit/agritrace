@@ -1,5 +1,7 @@
 """The crop map endpoints, on the real satellite fields."""
 
+from math import ceil
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -81,21 +83,23 @@ def test_supply_and_buyer_room_are_sent_with_the_map(crops):
 
 def test_the_page_can_tell_when_the_pickup_list_is_full(crops):
     """Without this the page took one field too many, and the whole plan was replaced by an error."""
-    big = sorted(crops["fields"], key=lambda f: -f["hectares"])
-    harvested_date = "2026-11-07"
-    image = [i["date"] for i in crops["images"]].index(harvested_date)
-    chosen, used = [], 0
-    for field in (f for f in big if f["stages"][image] == "harvested"):
-        chosen.append(field)
-        used += field["loads"]
-        if used > crops["max_loads"]:
-            break
+    limits = crops["pickup_limits"]
+    date = "2026-11-07"
+    image = [i["date"] for i in crops["images"]].index(date)
+    cut = sorted((f for f in crops["fields"] if f["stages"][image] == "harvested"), key=lambda f: -f["hectares"])
+
+    def count(field):  # the sum the page does
+        return ceil(round(field["hectares"] * limits["loaded_kg_per_ha"]) / limits["max_load_kg"])
+
+    chosen = []
+    while sum(map(count, chosen)) <= limits["max_loads"]:
+        chosen.append(cut[len(chosen)])
 
     def plan(fields):
         asks = [{"field": f["id"], "confirmed": True, "first_block": 1, "last_block": 4} for f in fields]
-        return client.post("/api/pickups/plan", json={"date": harvested_date, "requests": asks})
+        return client.post("/api/pickups/plan", json={"date": date, "requests": asks})
 
     assert plan(chosen).status_code == 422
     accepted = plan(chosen[:-1])
     assert accepted.status_code == 200
-    assert len(accepted.json()["day"]["lots"]) == used - chosen[-1]["loads"]
+    assert len(accepted.json()["day"]["lots"]) == sum(map(count, chosen[:-1]))
