@@ -19,9 +19,10 @@ AgriTrace matches each straw lot to a buyer and a truck before the farmer's
 deadline. It compares a manual nearest-first schedule with an optimised one and
 reports uncollected tonnes and travel distance for both.
 
-## Status
+It also reads real satellite images to show which fields are close to harvest, and turns a
+farmer's confirmed field into truck trips.
 
-In development. Working so far:
+## What works
 
 - two simulated planning days with farms, trucks, buyer capacity and pickup windows
 - a nearest-first schedule, used as the manual baseline
@@ -42,11 +43,69 @@ In development. Working so far:
   slider, hectares in each stage and the season of any field you click
 - a web API (FastAPI) that returns all three schedules for a day as JSON, and the crop
   stages, field histories and satellite photos
+- pickup requests from the crop map, with a truck plan and a trip sheet for drivers
+- a list of farmers to visit, a view of straw against buyer capacity, and a check of how
+  often "maturing" fields were soon cut
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
 - ten real satellite images of farmland near Sangrur, September to December 2026, and
   2,126 field outlines found in them with a watershed
 - crop stage rules that label each field growing, maturing, harvested, next crop or
   unknown on each date
+
+## From field to truck
+
+On the **Crop map** tab:
+
+1. Choose an image date. For fields marked maturing, **Download farmer visit list** gives a
+   CSV of them, largest first, with location and straw estimate.
+2. Click a maturing or harvested field. A pickup can be requested only after ticking that
+   the farmer confirms the field is cut and the straw is ready.
+3. Choose the time blocks (1 to 4) in which a truck may come. A field with more than 6 t of
+   straw is split into several truck loads. One plan holds at most 20 loads.
+4. The optimiser gives each load a truck, block and buyer, and the independent checker
+   verifies the plan. A load left out is listed with a reason.
+5. **Download trip sheet** gives drivers a CSV of block, truck, load, estimated tonnes,
+   location, buyer and trip distance.
+
+It is a practice flow: nothing is saved, booked or paid.
+
+## Straw estimate
+
+The satellite measures area only. Tonnes come from two figures we assumed for the demo and
+have not measured:
+
+| Figure | Low | Likely | High |
+|---|---|---|---|
+| Dry paddy straw per hectare | 5 t | 6.25 t | 7.5 t |
+| Share a baler picks up | 50% | 60% | 70% |
+| Straw for a buyer, per hectare | 2.5 t | 3.75 t | 5.25 t |
+
+For example, a 2 hectare field is shown as 5 to 10.5 t, most likely 7.5 t. Truck plans use
+the likely figure.
+
+## Does "maturing" mean a harvest is coming?
+
+For each image date, we counted how many fields were cut in the following images. A
+calendar date cannot tell fields apart, so the comparison is every field still standing.
+
+| Image date | Looked ahead | Maturing fields cut | All standing fields cut |
+|---|---|---|---|
+| 18 Sep | 15 days | 76% (25 of 33) | 2% |
+| 3 Oct | 10 days | 28% (48 of 171) | 3% |
+| 13 Oct | 15 days | 83% (656 of 791) | 43% |
+| 28 Oct | 10 days | 91% (936 of 1,023) | 91% |
+| 7 Nov | 15 days | 100% (89 of 89) | 100% |
+
+The label helps before the harvest peak. At the peak it adds nothing, because nearly every
+field is cut anyway. This is not an accuracy figure: "cut" is judged by the same satellite
+rules. Repeat it with `python -m app.harvest_check` from `backend`.
+
+## Straw against buyer capacity
+
+The crop map page sets the straw estimated to be freed between images against what the two
+invented buyers (48 t a day together) could take in the same days. In the harvest rush, about
+5,900 t more is freed than they could take, in this one 5 km square. That straw would need
+storage, more buyers or a longer collection window.
 
 ## Results on simulated data
 
@@ -169,6 +228,23 @@ to train or test one. A field counts as harvested only if it is both not green a
 When the two signs disagree, or the image is hazy, the stage is unknown. The rules use no
 later images. See the hectares in each stage with `python -m app.stages`. The
 satellite cannot tell when straw is ready to collect, so the farmer has to confirm it.
+
+## Limitations
+
+- Farms in the planning days, trucks, buyers, the yard and all bookings are invented. No
+  real farmer or buyer has used this.
+- Crop stages and field outlines have not been checked on the ground. All fields are treated
+  as paddy, from the season and region.
+- One season, one 5 km square and ten images, 5 to 15 days apart. The newest image is hazy,
+  so no stage is given for it.
+- The limits in the stage rules were chosen after looking at this season, so they may not
+  suit another year or place.
+- Straw tonnes rest on assumed yield and baler figures.
+- Distances are estimated as straight-line distance times 1.3 on map locations, not real
+  road routes.
+- A pickup plan covers a single day of four time blocks, with one trip per truck per block.
+  Truck breakdown repair works on the simulated planning days only, not on pickup plans.
+- There are no logins or database. A pickup list is lost when the page is left or reloaded.
 
 ## AI contribution
 
