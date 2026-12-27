@@ -66,3 +66,8 @@ def test_unknown_fields_and_photos_give_404(path):
 def test_the_map_data_is_sent_compressed():
     reply = client.get("/api/crops", headers={"Accept-Encoding": "gzip"})
     assert reply.headers["content-encoding"] == "gzip"
+
+
+def test_the_harvest_check_is_sent_with_the_map(crops):
+    rows = crops["harvest_check"]
+    assert rows and all(0 <= row["marked_cut"] <= row["marked"] <= row["standing"] for row in rows)

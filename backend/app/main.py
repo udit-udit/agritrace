@@ -21,6 +21,7 @@ from .baseline import deadline_first, nearest_first
 from .benchmark import RESULTS
 from .buyers import buyer_results
 from .checker import find_problems, find_repair_problems
+from .harvest_check import season_check
 from .models import Place, Plan, Scenario, Trip, Truck
 from .pickup_plan import pickup_day, schedule, why_left
 from .pickups import MAX_LOADS, Refused, Request, make_lots
@@ -237,6 +238,7 @@ def crops_json() -> dict:
         "source": season.source,
         "corners": season.corners,
         "images": images,
+        "harvest_check": season_check(),
         "fields": [
             {"id": f.id, "hectares": f.hectares, "outline": f.outline, "stages": labels[f.id]}
             for f in season.fields

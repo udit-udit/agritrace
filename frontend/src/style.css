@@ -130,3 +130,6 @@ summary { cursor: pointer; }
 }
 .pickups td:nth-child(3) { white-space: nowrap; }
 @media (max-width: 40rem) { .pickups table { font-size: 0.875rem; } }
+
+.proof small { display: block; color: var(--soft); }
+@media (max-width: 40rem) { .proof th, .proof td { padding: 0.4rem 0.3rem; font-size: 0.8125rem; } }

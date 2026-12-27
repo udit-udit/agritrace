@@ -124,10 +124,12 @@ export const STAGE_KEYS = Object.keys(STAGES) as Stage[];
 
 export type CropField = { id: string; hectares: number; outline: [number, number][]; stages: Stage[] };
 export type CropImage = { date: string; photo: string; hazy: boolean; hectares: Record<Stage, number> };
+export type HarvestCheck = { date: string; days: number; marked: number; marked_cut: number; standing: number; standing_cut: number };
 export type Crops = {
   source: string;
   corners: [[number, number], [number, number]];
   images: CropImage[];
+  harvest_check: HarvestCheck[];
   fields: CropField[];
 };
 export type FieldHistory = {

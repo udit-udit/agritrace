@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { type Crops, shortDate, type Stage, STAGE_KEYS, STAGES, useApi } from "./api";
 import CropMap from "./CropMap";
 import FieldHistory from "./FieldHistory";
+import HarvestCheck from "./HarvestCheck";
 import PickupForm, { type PickupAsk } from "./PickupForm";
 import PickupPlan from "./PickupPlan";
 
@@ -134,6 +135,8 @@ function CropSeason({ crops }: { crops: Crops }) {
       </div>
 
       {list.requests.length > 0 && <PickupPlan date={list.date} requests={list.requests} onRemove={removeRequest} />}
+
+      <HarvestCheck rows={crops.harvest_check} />
 
       <h3>How to read this map</h3>
       <p>
