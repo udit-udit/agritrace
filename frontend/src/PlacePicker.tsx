@@ -12,6 +12,7 @@ type Props = { stops: Stop[]; chosen: string; onPlace: (lat: string, lon: string
 /** Click the map to put the chosen farm, buyer or yard there. */
 export default function PlacePicker({ stops, chosen, onPlace, onChoose }: Props) {
   const box = useRef<HTMLDivElement>(null);
+  const view = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
   const place = useRef(onPlace);
   place.current = onPlace;
@@ -19,6 +20,7 @@ export default function PlacePicker({ stops, chosen, onPlace, onChoose }: Props)
 
   useEffect(() => {
     const map = L.map(box.current!, { scrollWheelZoom: false });
+    view.current = map;
     const points = first.current.filter(placed).map((s): L.LatLngTuple => [Number(s.lat), Number(s.lon)]);
     map.fitBounds(L.latLngBounds(points.length ? points : [[30.05, 75.65], [30.4, 76.05]]), { padding: [30, 30], maxZoom: 13 });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -53,6 +55,13 @@ export default function PlacePicker({ stops, chosen, onPlace, onChoose }: Props)
         .addTo(layer.current!);
     }
   }, [stops, chosen, onChoose]);
+
+  // A place typed as coordinates can be off the screen, so bring it into view.
+  const spot = stops.find((stop) => stop.key === chosen);
+  const [lat, lon] = spot && placed(spot) ? [Number(spot.lat), Number(spot.lon)] : [null, null];
+  useEffect(() => {
+    if (lat !== null && lon !== null && !view.current!.getBounds().contains([lat, lon])) view.current!.setView([lat, lon]);
+  }, [lat, lon]);
 
   return <div ref={box} className="map" role="region" aria-label="Map for choosing locations" />;
 }

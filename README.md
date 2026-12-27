@@ -32,8 +32,8 @@ farmer's confirmed field into truck trips.
   then earliest finish
 - a repair engine for truck breakdowns: finished trips stay, the rest is replanned, and
   promised pickups are kept where that costs no straw or buyer orders
-- your own day: type in or upload (CSV) farms, trucks and buyers, click the map to place them,
-  and get the same three schedules, checked. Nothing is stored on the server
+- your own day: type in or upload (CSV) farms, trucks and buyers, place them by
+  clicking the map or typing coordinates, and get the same three schedules, checked. Nothing is stored on the server
 - village fairness: the share of each village's straw that each plan collects, and a fair
   plan that raises the worst share without leaving more straw. On the invented "Two trucks
   only" day the worst village goes from 0% to 54% for 18 km more. That day was chosen to
@@ -71,7 +71,8 @@ farmer's confirmed field into truck trips.
   also gives in words. If frames come late, the pictures lose detail first and then hold still
 - on the schedule page: the day played on the map, the three plans as a race, and what the
   extra straw is worth at our assumed yield and an invented INR 2,400 a tonne
-- a truck breakdown page: choose the truck and the time, see the repaired schedule, the
+- a truck breakdown page: it starts with every truck running and today's plan. Press a truck
+  that has failed and choose the time to see the repaired schedule, the
   straw saved and which farmers to call. Try hiring a spare truck, or keep every farm
   whose truck still works
 - a map of every truck trip (Leaflet, OpenStreetMap)

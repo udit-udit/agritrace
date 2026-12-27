@@ -117,7 +117,7 @@ export default function App() {
         ) : view === "support" ? (
           <SupportView dayId={dayId} />
         ) : view === "breakdown" ? (
-          <BreakdownView key={dayId} dayId={dayId} day={data.day} />
+          <BreakdownView key={dayId} dayId={dayId} day={data.day} morning={data.optimised} />
         ) : (
           <BuyerView {...data} />
         )}

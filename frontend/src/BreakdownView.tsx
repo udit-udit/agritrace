@@ -130,22 +130,22 @@ function Result({ data, keepFarms }: { data: Breakdown; keepFarms: boolean }) {
   );
 }
 
-export default function BreakdownView({ dayId, day }: { dayId: string; day: Day }) {
-  const [truck, setTruck] = useState(day.trucks[0].id);
+export default function BreakdownView({ dayId, day, morning }: { dayId: string; day: Day; morning: Plan }) {
+  const [truck, setTruck] = useState<string | null>(null); // nothing is broken until someone says so
   const [block, setBlock] = useState(day.blocks[Math.floor(day.blocks.length / 2)]);
   const [spare, setSpare] = useState(false);
   const [keepFarms, setKeepFarms] = useState(false);
   const query = new URLSearchParams({
-    truck,
+    truck: truck ?? "",
     block: String(block),
     spare: String(spare),
     keep_farms: String(keepFarms),
   });
-  const { data, error } = useApi<Breakdown>(`/api/days/${dayId}/breakdown?${query}`);
+  const { data, error } = useApi<Breakdown>(truck === null ? null : `/api/days/${dayId}/breakdown?${query}`);
 
-  const shown = data ? data.repaired : undefined;
+  const shown = truck === null ? morning : data?.repaired;
   const spareTrips = shown?.trips.filter((trip) => trip.truck === "SPARE") ?? [];
-  const crew = [...day.trucks, ...(spare ? [{ id: "SPARE", capacity_t: 6 }] : [])];
+  const crew = [...day.trucks, ...(spare && truck ? [{ id: "SPARE", capacity_t: 6 }] : [])];
   const most = Math.max(...crew.map((t) => t.capacity_t));
   const looks = crew.map((t) => ({
     colour: t.id === "SPARE" ? "#e8b56a" : truckColour(day, t.id),
@@ -156,9 +156,18 @@ export default function BreakdownView({ dayId, day }: { dayId: string; day: Day 
 
   return (
     <>
-      <Hero title="A truck breaks down. Now what?" intro={<p>Press the truck that fails. Finished trips stay as they are, and the rest of the day is planned again around it.</p>}>
-        <form className="hero-tools" onSubmit={(event) => event.preventDefault()}>
-          <Switch label="When it fails" options={day.blocks.map((b) => [b, `Fails in block ${b}`])} value={block} onChange={setBlock} />
+      <Hero
+        title={truck ? `${truck} has broken down` : "All trucks are running"}
+        intro={
+          <p>
+            {truck
+              ? `Finished trips stay as they are, and the rest of the day is planned again around it. Press ${truck} again to mark it as fixed.`
+              : "Has one broken down? Press it, and the rest of the day is planned again around it."}
+          </p>
+        }
+      >
+        {truck && <form className="hero-tools" onSubmit={(event) => event.preventDefault()}>
+          <Switch label="When it failed" options={day.blocks.map((b) => [b, `Failed in block ${b}`])} value={block} onChange={setBlock} />
           <label className="check">
             <input type="checkbox" checked={spare} onChange={(event) => setSpare(event.target.checked)} />
             Hire a spare 6 t truck
@@ -167,22 +176,29 @@ export default function BreakdownView({ dayId, day }: { dayId: string; day: Day 
             <input type="checkbox" checked={keepFarms} onChange={(event) => setKeepFarms(event.target.checked)} />
             Keep every farm whose truck still works
           </label>
-        </form>
+        </form>}
         <SceneRow
           of="trucks"
           shape={JSON.stringify(looks)}
           live={{ trucks: looks }}
           stands={crew.map((t) => {
             const trips = shown?.trips.filter((trip) => trip.truck === t.id) ?? [];
-            const words = [`carries ${t.capacity_t} t`, `${trips.length} ${trips.length === 1 ? "trip" : "trips"} in the repaired plan`];
+            const words = [`carries ${t.capacity_t} t`, `${trips.length} ${trips.length === 1 ? "trip" : "trips"} ${truck ? "in the repaired plan" : "today"}`];
             return t.id === "SPARE"
               ? { key: t.id, name: "Spare truck", big: spareTrips.length ? "Helping" : "Not needed", lines: words }
-              : { key: t.id, name: t.id, big: t.id === truck ? "Broken down" : "Running", lines: words, pressed: t.id === truck, onPress: () => setTruck(t.id) };
+              : { key: t.id, name: t.id, big: t.id === truck ? "Broken down" : "Running", lines: words, pressed: t.id === truck, onPress: () => setTruck(t.id === truck ? null : t.id) };
           })}
         />
         <p className="key">The bales inside each ring are the loads that truck collects over the whole day.</p>
       </Hero>
-      {error ? (
+      {truck === null ? (
+        <Part title="Today's plan, with nothing broken">
+          <p>
+            <b>{morning.collected_t.toFixed(1)} t</b> collected in {morning.trips.length} trips and {morning.travel_km} km of driving.
+          </p>
+          <TruckGrid day={day} plan={morning} />
+        </Part>
+      ) : error ? (
         <p role="alert">Could not repair the plan. {error}.</p>
       ) : !data ? (
         <p role="status">Repairing the plan…</p>

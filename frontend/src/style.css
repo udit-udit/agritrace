@@ -471,3 +471,11 @@ p[role="status"]:not(.told)::before { content: ""; width: 1.75rem; height: 1.75r
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Typing a place as coordinates */
+.area input, .coordinates input, .controls input[type="number"] { min-height: 2.5rem; height: auto; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; }
+.coordinates { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem; margin: 0.75rem 0; }
+.coordinates label { display: grid; gap: 0.25rem; }
+.coordinates .file input { width: 1px; }
+.own .coordinates input { width: 15rem; }
+.coordinates p { width: 100%; margin: 0; }

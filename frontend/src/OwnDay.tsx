@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { type Comparison, type Day, useApi, TRUCK_COLOURS } from "./api";
+import { post } from "./pickups";
 import PlacePicker, { type Stop } from "./PlacePicker";
 import { Hero, Part } from "./Page";
 import { SceneRow } from "./Scene";
 import ScheduleView from "./ScheduleView";
+import { Coordinates } from "./Where";
 
 // Numbers stay as typed text until the day is sent, so a half-typed value is never changed.
 type Farm = { key: string; name: string; tonnes: string; first_block: string; last_block: string; moisture_pct: string; lat: string; lon: string };
@@ -75,16 +77,6 @@ const toRequest = (form: Form) => {
     buyers: form.buyers.map((b) => ({ name: b.name.trim(), capacity_t: Number(b.capacity_t), minimum_t: Number(b.minimum_t), max_moisture_pct: Number(b.max_moisture_pct), ...spot(b) })),
   });
 };
-
-async function post<T>(path: string, body: string): Promise<T> {
-  const reply = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body });
-  const json = await reply.json().catch(() => null);
-  if (reply.ok) return json;
-  const detail = json?.detail;
-  if (typeof detail === "string") throw new Error(detail);
-  if (Array.isArray(detail)) throw new Error(`${detail[0].loc.slice(1).join(" ")}: ${detail[0].msg}`);
-  throw new Error(`The server answered ${reply.status}`);
-}
 
 export default function OwnDay() {
   const [kept] = useState(saved);
@@ -367,7 +359,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
         <Part title="Where everything is">
         <p>
           <label>
-            Click the map to place{" "}
+            Place on the map{" "}
             <select value={target} onChange={(event) => setTarget(event.target.value)}>
               {stops.map((stop) => (
                 <option key={stop.key} value={stop.key}>
@@ -376,8 +368,15 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
                 </option>
               ))}
             </select>
-          </label>
+          </label>{" "}
+          by clicking where it stands.
         </p>
+        <Coordinates
+          key={target}
+          label={`Or type the coordinates of ${stops.find((stop) => stop.key === target)?.label || "this place"}`}
+          action="Put it there"
+          onPlace={(lat, lon) => place(lat.toFixed(4), lon.toFixed(4))}
+        />
         <PlacePicker stops={stops} chosen={target} onPlace={place} onChoose={setTarget} />
 
         </Part>
