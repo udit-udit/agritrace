@@ -25,6 +25,7 @@ from .buyers import buyer_results
 from .checker import find_lock_problems, find_problems, find_repair_problems
 from .dispatch import Lock, Refused as LockRefused, plan_with
 from .fairness import fair_plan, village_service
+from .fragility import SCENARIOS as BAD_DAYS, risk
 from .harvest_check import season_check
 from .inspection import FAILED, WAITING, check
 from .models import Place, Plan, Scenario, Trip, Truck
@@ -123,6 +124,7 @@ def plan_json(day: Scenario, plan: Plan) -> dict:
         ],
         "uncollected_lots": [lot.id for lot in day.lots if lot.id not in taken],
         "villages": village_service(day, plan),
+        "risk": {"days": BAD_DAYS, **risk(day, plan)},
         "trips": [trip_json(trip) for trip in sorted(plan.trips, key=lambda t: (t.block, t.truck_id))],
     }
 

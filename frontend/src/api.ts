@@ -23,6 +23,7 @@ export type Plan = {
   buyers: BuyerResult[];
   uncollected_lots: string[];
   villages: Village[];
+  risk: { days: number; average_t: number; worst_fifth_t: number; hurt_pct: number };
   trips: Trip[];
 };
 

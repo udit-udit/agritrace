@@ -44,6 +44,10 @@ farmer's confirmed field into truck trips.
 - extra support: the day scheduled again with one more truck, one more baler or both, with
   invented hire prices. This page assumes no straw is baled yet. On the "Two trucks only" day
   a truck adds 4.1 t and a baler 4.0 t, but both together add 12.3 t
+- if things go wrong: each plan faces the same 1,000 days of truck breakdowns (10% a truck),
+  farms not ready (10%) and rain (5% a block), all assumed, with nobody replanning. On the
+  Sangrur day the optimised plan leaves 9.8 t on average against 10.2 t for deadline first;
+  on the five-farm day deadline first does better (3.8 t against 4.4 t)
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test

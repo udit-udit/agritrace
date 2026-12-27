@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { type Comparison, lotName, METHOD_KEYS, METHODS, type Method } from "./api";
 import Fairness from "./Fairness";
+import Fragility from "./Fragility";
 import RouteMap from "./RouteMap";
 import TruckGrid from "./TruckGrid";
 import Versus from "./Versus";
@@ -40,6 +41,8 @@ export default function ScheduleView({ day, fair, ...plans }: Comparison) {
       </p>
 
       <Fairness plans={plans} fair={fair} />
+
+      <Fragility plans={plans} />
 
       <div className="heading">
         <h2>Who goes where</h2>
