@@ -135,3 +135,8 @@ summary { cursor: pointer; }
 @media (max-width: 40rem) { .proof th, .proof td { padding: 0.4rem 0.3rem; font-size: 0.8125rem; } }
 .pickup input[type="number"] { width: 7rem; height: auto; min-height: 2.5rem; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 button:disabled { opacity: 0.5; cursor: default; }
+.inspections { padding: 0; list-style: none; }
+.inspections li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; padding: 0.6rem 0.75rem; border-radius: 6px; background: var(--wash); }
+.inspections small { display: block; color: var(--soft); }
+.inspections .record { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.held { display: block; color: var(--soft); }

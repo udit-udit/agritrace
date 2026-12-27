@@ -9,6 +9,7 @@ weight is split into equal truck loads.
 from dataclasses import dataclass
 from math import ceil
 
+from .inspection import PASSED, RECORDS
 from .models import Lot, Place
 from .stages import HARVESTED, MATURING, Field, Season
 from .straw import estimate, loaded_kg
@@ -35,6 +36,8 @@ class Request:
     first_block: int
     last_block: int
     hectares: float | None = None  # the farmer's own figure, when ours is wrong
+    inspection: str | None = None  # "passed" or "failed", once an inspector has looked
+    release_until: int | None = None  # last block the inspector's release is good for
 
 
 def centre(field: Field) -> Place:
@@ -48,6 +51,18 @@ def order_kg(hectares: float) -> int:
     return loaded_kg(estimate(hectares).likely_kg)
 
 
+def last_block(request: Request) -> int:
+    """A signed release runs out, so it can shorten the farmer's pickup window."""
+    if request.inspection != PASSED or request.release_until is None:
+        return request.last_block
+    if request.release_until < request.first_block:
+        raise Refused(
+            f"Field {request.field_id}: the release ends at block {request.release_until}, "
+            f"before the pickup window starts. Inspect again or change the window"
+        )
+    return min(request.last_block, request.release_until)
+
+
 def loads(request: Request, field: Field) -> list[Lot]:
     total = order_kg(request.hectares or field.hectares)
     count = ceil(total / MAX_LOAD_KG)
@@ -58,7 +73,7 @@ def loads(request: Request, field: Field) -> list[Lot]:
             f"Field {field.id}",
             share + (n < extra),
             request.first_block,
-            request.last_block,
+            last_block(request),
             centre(field),
         )
         for n in range(count)
@@ -89,6 +104,8 @@ def make_lots(requests: list[Request], season: Season, stage_of: dict[str, list[
             raise Refused(f"Field {field.id} looks {stage} on {date}, so no pickup can be requested")
         if not (request.first_block in BLOCKS and request.last_block in BLOCKS and request.first_block <= request.last_block):
             raise Refused(f"Field {field.id}: choose a pickup window between blocks {BLOCKS[0]} and {BLOCKS[-1]}")
+        if request.inspection not in RECORDS:
+            raise Refused(f"Field {field.id}: an inspection is passed or failed")
         if request.hectares is not None:
             least, most = (field.hectares * share for share in AREA_LIMITS)
             if not least <= request.hectares <= most:

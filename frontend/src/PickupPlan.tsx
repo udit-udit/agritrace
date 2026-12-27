@@ -1,17 +1,24 @@
 import { useEffect, useState } from "react";
 import { type Day, shortDate, type Trip } from "./api";
+import Inspections, { type Inspection } from "./Inspections";
 import type { PickupAsk } from "./PickupForm";
 
 type Result = {
   day: Day;
-  plan: { trips: Trip[]; collected_t: number; uncollected_t: number; travel_km: number };
+  plan: { trips: (Trip & { held: boolean })[]; collected_t: number; held_t: number; uncollected_t: number; travel_km: number };
+  inspections: Inspection[];
   left: { lot: string; tonnes: number; reason: string }[];
 };
 
-type Props = { date: string; requests: PickupAsk[]; onRemove: (field: string) => void };
+type Props = {
+  date: string;
+  requests: PickupAsk[];
+  onRemove: (field: string) => void;
+  onRecord: (field: string, record: Partial<PickupAsk>) => void;
+};
 
 /** The dispatcher's side: which truck collects each confirmed field, and what is left. */
-export default function PickupPlan({ date, requests, onRemove }: Props) {
+export default function PickupPlan({ date, requests, onRemove, onRecord }: Props) {
   const body = JSON.stringify({ date, requests });
   const [answer, setAnswer] = useState<{ body: string; result?: Result; error?: string }>({ body: "" });
 
@@ -71,8 +78,10 @@ export default function PickupPlan({ date, requests, onRemove }: Props) {
               {result.plan.collected_t.toFixed(1)} t scheduled, {result.plan.uncollected_t.toFixed(1)} t left
             </b>
             , {result.plan.travel_km} km of driving.
+            {result.plan.held_t > 0 && <> Of the scheduled straw, <b>{result.plan.held_t.toFixed(1)} t is held</b> for inspection.</>}
           </p>
-          {result.plan.trips.length > 0 && (
+          <Inspections orders={result.inspections} requests={requests} onRecord={onRecord} />
+          {result.plan.trips.some((trip) => !trip.held) && (
             <p>
               <button className="download" onClick={download}>
                 Download trip sheet (CSV)
@@ -97,7 +106,10 @@ export default function PickupPlan({ date, requests, onRemove }: Props) {
                   <tr key={trip.lot}>
                     <td>{trip.block}</td>
                     <td>{trip.truck}</td>
-                    <td>{trip.lot}</td>
+                    <td>
+                      {trip.lot}
+                      {trip.held && <small className="held">held</small>}
+                    </td>
                     <td>{trip.tonnes.toFixed(1)}</td>
                     <td>{result.day.buyers.find((buyer) => buyer.id === trip.buyer)!.name}</td>
                     <td>{trip.km}</td>

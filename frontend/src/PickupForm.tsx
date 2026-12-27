@@ -2,7 +2,15 @@ import { useState } from "react";
 import { type CropField, type PickupLimits, shortDate, type Stage, STAGES } from "./api";
 
 export const BLOCKS = [1, 2, 3, 4];
-export type PickupAsk = { field: string; confirmed: boolean; first_block: number; last_block: number; hectares: number };
+export type PickupAsk = {
+  field: string;
+  confirmed: boolean;
+  first_block: number;
+  last_block: number;
+  hectares: number;
+  inspection?: "passed" | "failed";
+  release_until?: number;
+};
 
 /** Truck loads needed for a field of this size, the same sum the server does. */
 export const loadsFor = (hectares: number, limits: PickupLimits) =>

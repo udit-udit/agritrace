@@ -52,6 +52,8 @@ function CropSeason({ crops }: { crops: Crops }) {
   const room = crops.pickup_limits.max_loads - listed.reduce((sum, ask) => sum + loadsFor(ask.hectares, crops.pickup_limits), 0);
   const addRequest = (ask: PickupAsk) =>
     setList((old) => ({ date, requests: old.date === date ? [...old.requests, ask] : [ask] }));
+  const recordInspection = (id: string, record: Partial<PickupAsk>) =>
+    setList((old) => ({ ...old, requests: old.requests.map((r) => (r.field === id ? { ...r, ...record } : r)) }));
   const removeRequest = (id: string) => setList((old) => ({ ...old, requests: old.requests.filter((r) => r.field !== id) }));
 
   const pick = (n: number) => {
@@ -151,7 +153,7 @@ function CropSeason({ crops }: { crops: Crops }) {
         </aside>
       </div>
 
-      {list.requests.length > 0 && <PickupPlan date={list.date} requests={list.requests} onRemove={removeRequest} />}
+      {list.requests.length > 0 && <PickupPlan date={list.date} requests={list.requests} onRemove={removeRequest} onRecord={recordInspection} />}
 
       <SupplyView rows={crops.supply} perDay={crops.buyer_t_per_day} />
 

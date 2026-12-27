@@ -65,8 +65,11 @@ On the **Crop map** tab:
    loads. One plan holds at most 20 loads.
 4. The optimiser gives each load a truck, block and buyer, and the independent checker
    verifies the plan. A load left out is listed with a reason.
-5. **Download trip sheet** gives drivers a CSV of block, truck, load, estimated tonnes,
-   location, buyer and trip distance.
+5. An order of 10 t or INR 25,000 or more, or one whose area is over 20% off the outline, is
+   **held** until an inspection result is recorded. A pass releases it up to a chosen block
+   and a fail removes it. The price (INR 2,400 a tonne) and limits are demo values.
+6. **Download trip sheet** gives drivers a CSV of block, truck, load, estimated tonnes,
+   location, buyer and trip distance. Held loads are left off.
 
 It is a practice flow: nothing is saved, booked or paid.
 

@@ -22,6 +22,7 @@ from .benchmark import RESULTS
 from .buyers import buyer_results
 from .checker import find_problems, find_repair_problems
 from .harvest_check import season_check
+from .inspection import FAILED, WAITING, check
 from .models import Place, Plan, Scenario, Trip, Truck
 from .pickup_plan import pickup_day, schedule, why_left
 from .pickups import AREA_LIMITS, MAX_LOAD_KG, MAX_LOADS, Refused, Request, make_lots, order_kg
@@ -322,6 +323,8 @@ class PickupAsk(BaseModel):
     first_block: int
     last_block: int
     hectares: float | None = Limit(default=None, gt=0, le=1000)
+    inspection: str | None = Limit(default=None, max_length=6)
+    release_until: int | None = None
 
 
 class PickupAsks(BaseModel):
@@ -329,26 +332,60 @@ class PickupAsks(BaseModel):
     requests: list[PickupAsk] = Limit(max_length=MAX_LOADS)
 
 
+def inspections(requests: tuple[Request, ...]) -> dict[str, dict]:
+    """The inspection position of every order, judged on the whole field, not on one load."""
+    outlines = {field.id: field.hectares for field in load_season().fields}
+    result = {}
+    for request in requests:
+        outline = outlines[request.field_id]
+        farmer = request.hectares or outline
+        found = check(order_kg(farmer), outline, farmer, request.inspection)
+        result[request.field_id] = {
+            "field": request.field_id,
+            "status": found.status,
+            "reasons": found.reasons,
+            "tonnes": order_kg(farmer) / 1000,
+            "value_inr": found.value_inr,
+        }
+    return result
+
+
+def field_of(lot_id: str) -> str:
+    return lot_id.split("-")[0]  # load "F0012-2" belongs to field F0012
+
+
 @lru_cache(maxsize=100)
 def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
     lots = make_lots(list(requests), load_season(), season_stages(), date)
-    day = pickup_day(lots)
+    checks = inspections(requests)
+    allowed = tuple(lot for lot in lots if checks[field_of(lot.id)]["status"] != FAILED)
+    day = pickup_day(allowed)
     plan = schedule(day)
     taken = {trip.lot_id for trip in plan.trips}
+    answer = plan_json(day, plan)  # plan_json runs the independent checker
+    for trip in answer["trips"]:
+        trip["held"] = checks[field_of(trip["lot"])]["status"] == WAITING
+    answer["held_t"] = round(sum(trip["tonnes"] for trip in answer["trips"] if trip["held"]), 3)
     return {
         "date": date,
         "day": day_json(day),
-        "plan": plan_json(day, plan),  # plan_json runs the independent checker
+        "plan": answer,
+        "inspections": list(checks.values()),
         "left": [
             {"lot": lot.id, "tonnes": lot.mass_kg / 1000, "reason": why_left(day, plan, lot)}
-            for lot in lots
+            for lot in allowed
             if lot.id not in taken
+        ]
+        + [
+            {"lot": lot.id, "tonnes": lot.mass_kg / 1000, "reason": "it failed inspection"}
+            for lot in lots
+            if lot not in allowed
         ],
     }
 
 
 def planned_pickups(body: PickupAsks) -> dict:
-    requests = tuple(Request(a.field, a.confirmed, a.first_block, a.last_block, a.hectares) for a in body.requests)
+    requests = tuple(Request(a.field, a.confirmed, a.first_block, a.last_block, a.hectares, a.inspection, a.release_until) for a in body.requests)
     try:
         return pickups_json(body.date, requests)
     except Refused as reason:
@@ -366,12 +403,14 @@ TRIP_SHEET_COLUMNS = ("block", "truck", "load", "tonnes_estimated", "latitude", 
 
 @app.post("/api/pickups/tripsheet")
 def trip_sheet(body: PickupAsks) -> Response:
-    """The same pickup plan as a CSV file for drivers, with where each field is."""
+    """The same pickup plan as a CSV file for drivers. Loads held for inspection are left off."""
     result = planned_pickups(body)
     places = {lot["id"]: lot["place"] for lot in result["day"]["lots"]}
     buyers = {buyer["id"]: buyer["name"] for buyer in result["day"]["buyers"]}
     rows = []
     for trip in result["plan"]["trips"]:  # already in block and truck order
+        if trip["held"]:
+            continue
         place = places[trip["lot"]]
         rows.append([
             trip["block"], trip["truck"], trip["lot"], trip["tonnes"],
