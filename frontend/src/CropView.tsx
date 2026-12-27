@@ -5,6 +5,7 @@ import FieldHistory from "./FieldHistory";
 import HarvestCheck from "./HarvestCheck";
 import PickupForm, { type PickupAsk } from "./PickupForm";
 import PickupPlan from "./PickupPlan";
+import SupplyView from "./SupplyView";
 
 const SECONDS_PER_IMAGE = 1.5;
 const whole = (hectares: number) => Math.round(hectares).toLocaleString("en-IN");
@@ -135,6 +136,8 @@ function CropSeason({ crops }: { crops: Crops }) {
       </div>
 
       {list.requests.length > 0 && <PickupPlan date={list.date} requests={list.requests} onRemove={removeRequest} />}
+
+      <SupplyView rows={crops.supply} perDay={crops.buyer_t_per_day} />
 
       <HarvestCheck rows={crops.harvest_check} />
 

@@ -71,3 +71,9 @@ def test_the_map_data_is_sent_compressed():
 def test_the_harvest_check_is_sent_with_the_map(crops):
     rows = crops["harvest_check"]
     assert rows and all(0 <= row["marked_cut"] <= row["marked"] <= row["standing"] for row in rows)
+
+
+def test_supply_and_buyer_room_are_sent_with_the_map(crops):
+    assert crops["buyer_t_per_day"] == 48
+    assert all(row["low_t"] <= row["likely_t"] <= row["high_t"] for row in crops["supply"])
+    assert all(row["capacity_t"] == 48 * row["days"] for row in crops["supply"])

@@ -30,6 +30,7 @@ from .repair import Breakdown, repair
 from .report import km_per_tonne
 from .scenarios import SCENARIOS
 from .straw import as_json as straw_json
+from .supply import daily_capacity_kg, supply
 from .stages import FOLDER as PHOTOS
 from .stages import MAX_HAZE, STAGES, load_season, season_stages
 
@@ -239,6 +240,8 @@ def crops_json() -> dict:
         "corners": season.corners,
         "images": images,
         "harvest_check": season_check(),
+        "supply": supply(season.dates, season.haze, season.fields, labels, daily_capacity_kg()),
+        "buyer_t_per_day": daily_capacity_kg() / 1000,
         "fields": [
             {"id": f.id, "hectares": f.hectares, "outline": f.outline, "stages": labels[f.id]}
             for f in season.fields
