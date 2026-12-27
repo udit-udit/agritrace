@@ -63,8 +63,8 @@ farmer's confirmed field into truck trips.
   so the optimiser must also match straw to a plant that will take it. The "Four plants,
   moisture limits" day has a pellet plant (12%), board mill (15%), power plant (20%) and
   biogas plant (35%). These limits are invented for the demo
-- buyer results: how much arrives in each block, share of capacity used, and a warning
-  when a minimum order will not be met
+- buyer results: how much arrives in each block, played as silos filling up, which farms
+  supply each plant, share of capacity used, and a warning when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test. The
   tabs slide in from the left edge
 - 3D pictures ([Three.js](https://threejs.org)) drawn from the same figures, which the page
