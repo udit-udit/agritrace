@@ -1,4 +1,5 @@
 import { type BreakdownTest, type RepairRule, useApi } from "./api";
+import { Part } from "./Page";
 import Versus from "./Versus";
 
 const COLUMNS = { nothing: "Do nothing", most_straw: "Most straw", keep_farms: "Keep farms" };
@@ -23,8 +24,8 @@ export default function BreakdownTestSection() {
   const { most_straw: most, keep_farms: kinder } = data;
 
   return (
-    <>
-      <h2>When a truck breaks down, the repair wins back {most.recovery_pct.toFixed(0)}% of the straw it would cost</h2>
+    <Part title="What if a truck breaks down on every one of those days?">
+      <p className="result">The repair wins back {most.recovery_pct.toFixed(0)}% of the straw a breakdown would cost.</p>
       <p>
         We broke one random truck at a random time on each of the {data.days} days. Without a breakdown, our plan leaves{" "}
         {data.morning_mean_missed_t.toFixed(1)} t on an average day.
@@ -63,6 +64,6 @@ export default function BreakdownTestSection() {
         On {data.days_proven_best} days the plan and both repairs are proven best for our model. The rest are the best found in
         the time limit.
       </p>
-    </>
+    </Part>
   );
 }

@@ -38,6 +38,9 @@ def test_saved_benchmark_is_served():
         gain["days_less_missed"] + gain["days_equal_missed"] + gain["days_more_missed"] == body["days"]
         for gain in (body["gain_over_manual"], body["gain_over_deadline"])
     )
+    # the single days drawn on the page add up to the same summary
+    assert len(body["per_day"]) == body["days"]
+    assert sum(day["optimised_t"] < day["manual_t"] for day in body["per_day"]) == body["gain_over_manual"]["days_less_missed"]
 
 
 def test_breakdown_returns_the_repair_and_who_is_affected():

@@ -342,10 +342,23 @@ def saved_result(name: str) -> dict:
     return json.loads(file.read_text())
 
 
+@lru_cache
+def tested_days() -> list[dict]:
+    """The straw left on each tested day, from the saved rows."""
+    file = RESULTS / "benchmark.csv"
+    if not file.exists():
+        return []
+    with file.open() as rows:
+        return [
+            {"seed": int(row["seed"]), "manual_t": int(row["manual_missed_kg"]) / 1000, "optimised_t": int(row["optimised_missed_kg"]) / 1000}
+            for row in csv.DictReader(rows)
+        ]
+
+
 @app.get("/api/benchmark")
 def benchmark() -> dict:
     """Saved summary of every schedule on many random simulated days."""
-    return saved_result("benchmark")
+    return {**saved_result("benchmark"), "per_day": tested_days()}
 
 
 @app.get("/api/large-day")

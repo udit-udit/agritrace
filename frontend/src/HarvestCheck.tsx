@@ -10,7 +10,6 @@ const share = (part: number, all: number) => (
 export default function HarvestCheck({ rows }: { rows: Row[] }) {
   return (
     <>
-      <h3>Does "maturing" mean a harvest is coming?</h3>
       <p>
         For each image date we looked at the following images, about two weeks on, to see which fields were cut. A calendar cannot tell
         fields apart, so its guess covers every field still standing.

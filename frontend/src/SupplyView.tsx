@@ -7,7 +7,6 @@ export default function SupplyView({ rows, perDay }: { rows: Supply[]; perDay: n
   const over = rows.reduce((sum, row) => sum + Math.max(0, row.likely_t - row.capacity_t), 0);
   return (
     <>
-      <h3>Straw coming in against buyer capacity</h3>
       <p>
         Our invented buyers can take {perDay} t a day. In the harvest rush, about <b>{tonnes(over)} t</b> more straw is freed than they
         could take in the same days, so it needs storage, more buyers or a longer collection window.

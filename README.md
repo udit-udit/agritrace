@@ -231,7 +231,7 @@ distance is estimated as straight-line distance times 1.3 on the Sangrur day.
 ### 500 random days
 
 One good example proves little, so all three schedules also ran on 500 random simulated
-days (7,109 lots). Every seed from 1 to 500 is included.
+days (7,109 lots). Every seed from 1 to 500 is included, and the page draws each day as one bar.
 
 | Measure | Manual | Deadline first | Optimised |
 |---|---|---|---|

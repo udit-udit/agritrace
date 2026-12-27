@@ -92,6 +92,7 @@ export type Benchmark = Record<Method, BenchmarkMethod> & {
   gain_over_manual: Gain;
   gain_over_deadline: Gain;
   days_proven_best: number;
+  per_day: { seed: number; manual_t: number; optimised_t: number }[];
 };
 
 export type RepairRule = {

@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { type Breakdown, type Day, lotName, type Plan, type Trip, useApi } from "./api";
+import { type Breakdown, buyerName, type Day, lotName, type Plan, type Trip, truckColour, useApi } from "./api";
+import { Hero, Part, Switch } from "./Page";
+import { SceneRow } from "./Scene";
 import TruckGrid from "./TruckGrid";
 import Versus from "./Versus";
 
@@ -10,20 +12,20 @@ function headline({ morning, do_nothing, repaired, truck, trips_lost }: Breakdow
   const lost = repaired.uncollected_t - morning.uncollected_t;
   if (trips_lost === 0) return `${truck} had no trips left, so the plan still works`;
   if (saved < 0.05 && keepFarms)
-    return `The ${lost.toFixed(1)} t lost with ${truck} cannot be saved without dropping another farm`;
-  if (saved < 0.05) return `No remaining truck can save the ${lost.toFixed(1)} t lost with ${truck}`;
-  if (lost < 0.05) return `The repair saves all ${saved.toFixed(1)} t that ${truck} would have collected`;
-  return `The repair saves ${saved.toFixed(1)} t, but ${lost.toFixed(1)} t is still lost`;
+    return `The ${lost.toFixed(1)}\u00a0t lost with ${truck} cannot be saved without dropping another farm`;
+  if (saved < 0.05) return `No remaining truck can save the ${lost.toFixed(1)}\u00a0t lost with ${truck}`;
+  if (lost < 0.05) return `The repair saves all ${saved.toFixed(1)}\u00a0t that ${truck} would have collected`;
+  return `The repair saves ${saved.toFixed(1)}\u00a0t, but ${lost.toFixed(1)}\u00a0t is still lost`;
 }
 
-const describe = (trip: Trip | null) =>
-  trip ? `Block ${trip.block}, ${trip.truck} to ${trip.buyer}` : "Not collected";
+const describe = (day: Day, trip: Trip | null) =>
+  trip ? `Block ${trip.block}, ${trip.truck} to ${buyerName(day, trip.buyer)}` : "Not collected";
 
-function message(before: Trip | null, after: Trip | null) {
+function message(day: Day, before: Trip | null, after: Trip | null) {
   if (!after) return "Pickup cancelled";
   if (!before) return `New pickup in block ${after.block}`;
   if (before.block !== after.block) return `Pickup moves to block ${after.block}`;
-  return before.truck !== after.truck ? `Same time, ${after.truck} will come` : `Same time, straw goes to ${after.buyer}`;
+  return before.truck !== after.truck ? `Same time, ${after.truck} will come` : `Same time, straw goes to ${buyerName(day, after.buyer)}`;
 }
 
 function Result({ data, keepFarms }: { data: Breakdown; keepFarms: boolean }) {
@@ -35,7 +37,10 @@ function Result({ data, keepFarms }: { data: Breakdown; keepFarms: boolean }) {
 
   return (
     <>
-      <h2 aria-live="polite">{headline(data, keepFarms)}</h2>
+      <Part title="How much does the repair save?">
+      <p className="result" aria-live="polite">
+        {headline(data, keepFarms)}.
+      </p>
       <Versus<keyof typeof COLUMNS, Plan>
         columns={COLUMNS}
         ours="repaired"
@@ -60,11 +65,12 @@ function Result({ data, keepFarms }: { data: Breakdown; keepFarms: boolean }) {
       )}
       {shortBuyers.map((buyer) => (
         <p role="alert" key={buyer.id}>
-          Warning: {buyer.id} will be {buyer.short_t.toFixed(1)} t below its minimum order.
+          Warning: {buyerName(day, buyer.id)} will be {buyer.short_t.toFixed(1)} t below its minimum order.
         </p>
       ))}
 
-      <h2>Repaired schedule</h2>
+      </Part>
+      <Part title="Who drives where now">
       <TruckGrid
         day={day}
         plan={repaired}
@@ -76,7 +82,8 @@ function Result({ data, keepFarms }: { data: Breakdown; keepFarms: boolean }) {
         }}
       />
 
-      <h2>Farmers to call</h2>
+      </Part>
+      <Part title="Which farmers to call">
       {changes.length === 0 ? (
         <p>Nobody. No pickup has changed.</p>
       ) : (
@@ -98,10 +105,10 @@ function Result({ data, keepFarms }: { data: Breakdown; keepFarms: boolean }) {
                     <small>{lots.get(lot)!.tonnes} t</small>
                   </th>
                   <td>
-                    <b>{message(before, after)}</b>
+                    <b>{message(day, before, after)}</b>
                   </td>
-                  <td>{describe(before)}</td>
-                  <td>{describe(after)}</td>
+                  <td>{describe(day, before)}</td>
+                  <td>{describe(day, after)}</td>
                 </tr>
               ))}
             </tbody>
@@ -118,6 +125,7 @@ function Result({ data, keepFarms }: { data: Breakdown; keepFarms: boolean }) {
           .
         </p>
       )}
+      </Part>
     </>
   );
 }
@@ -135,38 +143,45 @@ export default function BreakdownView({ dayId, day }: { dayId: string; day: Day 
   });
   const { data, error } = useApi<Breakdown>(`/api/days/${dayId}/breakdown?${query}`);
 
+  const shown = data ? data.repaired : undefined;
+  const spareTrips = shown?.trips.filter((trip) => trip.truck === "SPARE") ?? [];
+  const crew = [...day.trucks, ...(spare ? [{ id: "SPARE", capacity_t: 6 }] : [])];
+  const most = Math.max(...crew.map((t) => t.capacity_t));
+  const looks = crew.map((t) => ({
+    colour: t.id === "SPARE" ? "#e8b56a" : truckColour(day, t.id),
+    size: 0.75 + 0.45 * Math.sqrt(t.capacity_t / most),
+    loads: shown?.trips.filter((trip) => trip.truck === t.id).length ?? 0,
+    broken: t.id === truck,
+  }));
+
   return (
     <>
-      <form className="controls" onSubmit={(event) => event.preventDefault()}>
-        <label>
-          Truck that breaks down
-          <select value={truck} onChange={(event) => setTruck(event.target.value)}>
-            {day.trucks.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.id}, carries {t.capacity_t} t
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          When it fails
-          <select value={block} onChange={(event) => setBlock(Number(event.target.value))}>
-            {day.blocks.map((b) => (
-              <option key={b} value={b}>
-                Start of block {b}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="check">
-          <input type="checkbox" checked={spare} onChange={(event) => setSpare(event.target.checked)} />
-          Hire a spare 6 t truck
-        </label>
-        <label className="check">
-          <input type="checkbox" checked={keepFarms} onChange={(event) => setKeepFarms(event.target.checked)} />
-          Keep every farm whose truck still works
-        </label>
-      </form>
+      <Hero title="A truck breaks down. Now what?" intro={<p>Press the truck that fails. Finished trips stay as they are, and the rest of the day is planned again around it.</p>}>
+        <form className="hero-tools" onSubmit={(event) => event.preventDefault()}>
+          <Switch label="When it fails" options={day.blocks.map((b) => [b, `Fails in block ${b}`])} value={block} onChange={setBlock} />
+          <label className="check">
+            <input type="checkbox" checked={spare} onChange={(event) => setSpare(event.target.checked)} />
+            Hire a spare 6 t truck
+          </label>
+          <label className="check">
+            <input type="checkbox" checked={keepFarms} onChange={(event) => setKeepFarms(event.target.checked)} />
+            Keep every farm whose truck still works
+          </label>
+        </form>
+        <SceneRow
+          of="trucks"
+          shape={JSON.stringify(looks)}
+          live={{ trucks: looks }}
+          stands={crew.map((t) => {
+            const trips = shown?.trips.filter((trip) => trip.truck === t.id) ?? [];
+            const words = [`carries ${t.capacity_t} t`, `${trips.length} ${trips.length === 1 ? "trip" : "trips"} in the repaired plan`];
+            return t.id === "SPARE"
+              ? { key: t.id, name: "Spare truck", big: spareTrips.length ? "Helping" : "Not needed", lines: words }
+              : { key: t.id, name: t.id, big: t.id === truck ? "Broken down" : "Running", lines: words, pressed: t.id === truck, onPress: () => setTruck(t.id) };
+          })}
+        />
+        <p className="key">The bales inside each ring are the loads that truck collects over the whole day.</p>
+      </Hero>
       {error ? (
         <p role="alert">Could not repair the plan. {error}.</p>
       ) : !data ? (

@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { shortDate } from "./api";
 import { BALERS, type Busy, keepBusy, savedBusy } from "./balers";
+import { Hero, Part } from "./Page";
 import { BLOCKS } from "./PickupForm";
+import { SceneRow } from "./Scene";
 import { type PickupList, rawList } from "./savedList";
 
 type Booking = { field: string; baler: number; blocks: number[]; past_day: boolean };
@@ -43,13 +45,29 @@ export default function BalersView() {
   const fields = (baler: number, block: number) => bookings.filter((b) => b.baler === baler && b.blocks.includes(block)).map((b) => b.field);
   const hired = BALERS.flatMap((baler) => BLOCKS.filter((block) => fields(baler, block).length > 0)).length;
 
+  const blocks = BALERS.map((baler) => BLOCKS.map((block) => (kept(baler, block) ? "own" : fields(baler, block).length ? "booked" : "free") as "own" | "booked" | "free"));
+  const tally = (day: string[], state: string) => day.filter((one) => one === state).length;
+
   return (
     <>
-      <h2>Baler owner's calendar</h2>
-      <p>
+      <Hero title="The baler owner's day" intro={<p>
         Press a block to keep the baler for your own fields, and press again to release it. Farmers' baling is booked only into free
         blocks, and their pickups move to match.
-      </p>
+      </p>}>
+        <SceneRow
+          of="balers"
+          shape={String(BALERS.length)}
+          live={{ blocks }}
+          stands={BALERS.map((baler, n) => ({
+            key: String(baler),
+            name: `Baler ${baler}`,
+            big: tally(blocks[n], "booked") ? `INR ${(tally(blocks[n], "booked") * INR_PER_BLOCK).toLocaleString("en-IN")}` : "No hire yet",
+            lines: [`${tally(blocks[n], "booked")} hired, ${tally(blocks[n], "own")} for your own use, ${tally(blocks[n], "free")} free`],
+          }))}
+        />
+        <p className="key">The four spots before each baler are its blocks: a bale is a hired block, a flag is one you keep.</p>
+      </Hero>
+      <Part title="Your calendar">
       <div className="scroll">
         <table className="grid">
           <thead>
@@ -114,6 +132,7 @@ export default function BalersView() {
         Two invented balers, hired at an invented INR {INR_PER_BLOCK.toLocaleString("en-IN")} a block. Travel and baling both use the
         baler's time. Kept blocks are saved in this browser only.
       </p>
+      </Part>
     </>
   );
 }

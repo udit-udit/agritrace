@@ -1,6 +1,8 @@
 import { type Benchmark, type BenchmarkMethod, type Gain, type Method, METHODS, useApi } from "./api";
+import BenchmarkHero from "./BenchmarkHero";
 import BreakdownTestSection from "./BreakdownTestSection";
 import LargeDays from "./LargeDays";
+import { Part } from "./Page";
 import Versus from "./Versus";
 
 function GainRow({ rule, gain }: { rule: string; gain: Gain }) {
@@ -25,10 +27,8 @@ export default function BenchmarkView() {
 
   return (
     <>
-      <h2>Our plan leaves the least straw behind over {data.days} simulated days</h2>
-      <p>
-        All three schedules ran on the same {data.days} random days with {data.lots.toLocaleString("en-IN")} lots.
-      </p>
+      <BenchmarkHero data={data} />
+      <Part title="Which plan leaves the least straw over all the days?">
       <Versus<Method, BenchmarkMethod>
         columns={METHODS}
         ours="optimised"
@@ -41,7 +41,8 @@ export default function BenchmarkView() {
           { label: "Travel per tonne", value: (m) => m.km_per_tonne, unit: " km", places: 2 },
         ]}
       />
-      <h3>Our plan against each rule, day by day</h3>
+      </Part>
+      <Part title="Our plan against each simple rule, day by day">
       <div className="scroll">
         <table className="versus">
           <thead>
@@ -64,6 +65,7 @@ export default function BenchmarkView() {
         the best found in the time limit. These days are randomly generated, so the figures do not describe real farms. The two
         simple rules do not look at minimum orders.
       </p>
+      </Part>
       <LargeDays />
       <BreakdownTestSection />
     </>

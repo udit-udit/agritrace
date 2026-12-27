@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { type Comparison, type Day, useApi } from "./api";
+import { type Comparison, type Day, useApi, TRUCK_COLOURS } from "./api";
 import PlacePicker, { type Stop } from "./PlacePicker";
+import { Hero, Part } from "./Page";
+import { SceneRow } from "./Scene";
 import ScheduleView from "./ScheduleView";
 
 // Numbers stay as typed text until the day is sent, so a half-typed value is never changed.
@@ -197,13 +199,23 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
     </>
   );
 
+  const largest = Math.max(...form.trucks.map((truck) => Number(truck.capacity_t) || 0), 1);
+  const looks = form.trucks.map((truck, n) => ({ colour: TRUCK_COLOURS[n % TRUCK_COLOURS.length], size: 0.6 + 0.6 * Math.sqrt((Number(truck.capacity_t) || 0) / largest), loads: 1 }));
+
   return (
     <>
-      <h2>Plan your own day</h2>
-      <p>
+      <Hero title="Plan your own day" intro={<p>
         Enter your farms, trucks and buyers, then compare a manual schedule with the optimised one. The form starts with the Sangrur
         example, so you can change a few numbers and plan straight away.
-      </p>
+      </p>}>
+        <SceneRow
+          of="trucks"
+          shape={JSON.stringify(looks)}
+          live={{ trucks: looks }}
+          stands={form.trucks.map((truck, n) => ({ key: truck.key, name: `T${n + 1}`, big: `${truck.capacity_t || 0} t`, lines: ["a trip"] }))}
+        />
+        <p className="key">These are your trucks. Change one below and it changes here.</p>
+      </Hero>
       <form
         className="own"
         onSubmit={(event) => {
@@ -211,8 +223,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
           plan();
         }}
       >
-        <div className="heading">
-          <h3>Farms</h3>
+        <Part title="Farms with straw to clear" side={
           <div role="group" aria-label="Farm list">
             <label className="file">
               Upload CSV
@@ -230,7 +241,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
               Download CSV
             </button>
           </div>
-        </div>
+        }>
         {fileProblem && <p role="alert">The file was not used. {fileProblem}.</p>}
         <div className="scroll">
           <table>
@@ -293,7 +304,8 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
           Add a farm
         </button>
 
-        <h3>Buyers</h3>
+        </Part>
+        <Part title="Buyers for the straw">
         <div className="scroll">
           <table>
             <thead>
@@ -331,7 +343,8 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
           Add a buyer
         </button>
 
-        <h3>Trucks</h3>
+        </Part>
+        <Part title="Trucks you can send">
         <ul className="trucks">
           {form.trucks.map((truck, n) => (
             <li key={truck.key}>
@@ -350,7 +363,8 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
           Add a truck
         </button>
 
-        <h3>Locations</h3>
+        </Part>
+        <Part title="Where everything is">
         <p>
           <label>
             Click the map to place{" "}
@@ -366,6 +380,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
         </p>
         <PlacePicker stops={stops} chosen={target} onPlace={place} onChoose={setTarget} />
 
+        </Part>
         <p className="go">
           <button type="submit" className="main" disabled={busy}>
             {busy ? "Planning…" : "Plan this day"}
@@ -393,9 +408,9 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
       <div aria-live="polite">
         {problem && <p role="alert">This day could not be planned. {problem}.</p>}
         {busy && <p role="status">Planning the trucks…</p>}
-        {!busy && answer && answer.body !== body && <p role="status">You changed the day. Plan it again to see new schedules.</p>}
+        {!busy && answer && answer.body !== body && <p role="status" className="told">You changed the day. Plan it again to see new schedules.</p>}
       </div>
-      {!busy && answer?.body === body && <ScheduleView {...answer.plans} />}
+      {!busy && answer?.body === body && <ScheduleView title="Your day, planned three ways" {...answer.plans} />}
     </>
   );
 }

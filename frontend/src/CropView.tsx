@@ -4,9 +4,11 @@ import { type Crops, shortDate, type Stage, STAGE_KEYS, STAGES, useApi } from ".
 import CropMap from "./CropMap";
 import FieldHistory from "./FieldHistory";
 import HarvestCheck from "./HarvestCheck";
+import { Hero, Part } from "./Page";
 import PickupForm, { loadsFor, type PickupAsk } from "./PickupForm";
 import PickupPlan from "./PickupPlan";
 import { keepList, savedList } from "./savedList";
+import { Scene } from "./Scene";
 import SupplyView from "./SupplyView";
 
 const SECONDS_PER_IMAGE = 1.5;
@@ -74,17 +76,26 @@ function CropSeason({ crops }: { crops: Crops }) {
   };
 
   return (
-    <>
-      <h2>
-        {hazy
-          ? `${shortDate(date)}: too hazy to judge any field`
-          : `${shortDate(date)}: ${whole(hectares.maturing)} ha close to harvest, ${whole(hectares.harvested)} ha already cut`}
-      </h2>
-      <p className="note">
-        {crops.fields.length.toLocaleString("en-IN")} fields in a 5 km square near Sangrur, from real satellite images. Click a field to
-        see its season.
-      </p>
+    <div className="crop-page">
+      <Hero
+        title="The harvest, seen from space"
+        intro={
+          <p>
+            {crops.fields.length.toLocaleString("en-IN")} real fields in a 5 km square near Sangrur, watched by satellite from September to
+            December.
+          </p>
+        }
+      >
+        <p className="result">
+          {hazy
+            ? `${shortDate(date)}: too hazy to judge any field.`
+            : `${shortDate(date)}: ${whole(hectares.maturing)} ha close to harvest, ${whole(hectares.harvested)} ha already cut.`}
+        </p>
+        <Scene of="slab" live={{ photo: crops.images[image].photo }} />
+        <p className="key">The real image of {shortDate(date)}. It changes as you move through the season below.</p>
+      </Hero>
 
+      <Part title="Watch the season pass">
       <div className="season">
         <button onClick={play}>{playing ? "Pause" : "Play season"}</button>
         <div>
@@ -139,6 +150,10 @@ function CropSeason({ crops }: { crops: Crops }) {
         </p>
       )}
 
+      </Part>
+
+      <Part title="Choose a field">
+      <p>Press a field to see its season, then ask for a pickup beside the map.</p>
       <div className="crops">
         <CropMap crops={crops} image={image} only={only} colours={colours} chosen={chosen} onChoose={setChosen} />
         <aside aria-live="polite">
@@ -160,22 +175,30 @@ function CropSeason({ crops }: { crops: Crops }) {
           )}
         </aside>
       </div>
+      </Part>
 
-      {list.requests.length > 0 && <PickupPlan date={list.date} requests={list.requests} onRemove={removeRequest} onRecord={recordInspection} onClear={() => setList({ date: "", requests: [] })} />}
+      {list.requests.length > 0 && <Part title="Your pickup plan"><PickupPlan date={list.date} requests={list.requests} onRemove={removeRequest} onRecord={recordInspection} onClear={() => setList({ date: "", requests: [] })} /></Part>}
 
-      <SupplyView rows={crops.supply} perDay={crops.buyer_t_per_day} />
+      <Part title="Can the buyers take all this straw?">
+        <SupplyView rows={crops.supply} perDay={crops.buyer_t_per_day} />
+      </Part>
 
-      <Alerts date={date} />
+      <Part title="Will the buyers have enough next week?">
+        <Alerts date={date} />
+      </Part>
 
-      <HarvestCheck rows={crops.harvest_check} />
+      <Part title="Can we trust the word &quot;maturing&quot;?">
+        <HarvestCheck rows={crops.harvest_check} />
+      </Part>
 
-      <h3>How to read this map</h3>
+      <Part title="How to read this map">
       <p>
         Field borders are worked out from the images and are not surveyed. Stages come from simple rules on how green and how moist a
         field looks, and have not been checked on the ground. Each date uses only images taken up to that day. A satellite cannot tell
         that straw is ready to collect, so a farmer must confirm before a truck is booked.
       </p>
       <p className="note">Images: {crops.source}. Contains modified Copernicus Sentinel data 2026.</p>
-    </>
+      </Part>
+    </div>
   );
 }

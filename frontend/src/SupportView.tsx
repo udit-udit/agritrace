@@ -1,4 +1,7 @@
 import { useApi } from "./api";
+import { baleKey, tonnesPerBale } from "./Compare";
+import { Hero, Part } from "./Page";
+import { SceneRow } from "./Scene";
 
 type Row = {
   option: string;
@@ -21,9 +24,16 @@ export default function SupportView({ dayId }: { dayId: string }) {
   const [, truck, baler, both] = data;
   const best = Math.max(...data.map((row) => row.extra_t));
 
+  const each = tonnesPerBale(Math.max(...data.map((row) => row.left_t)));
+  const bales = data.map((row) => row.left_t / each);
+
   return (
     <>
-      <h2>
+      <Hero
+        title="Would one more truck or baler help?"
+        intro={<p>For a district team with money for one more machine. Here none of the straw is baled yet, so both trucks and balers can be the shortage.</p>}
+      >
+      <p className="result">
         {best <= 0
           ? "No extra truck or baler would clear more straw on this day"
           : both.extra_t > truck.extra_t + baler.extra_t
@@ -31,7 +41,22 @@ export default function SupportView({ dayId }: { dayId: string }) {
             : truck.extra_t >= baler.extra_t
               ? "Trucks are the shortage on this day"
               : "Balers are the shortage on this day"}
-      </h2>
+        .
+      </p>
+      <SceneRow
+        of="fields"
+        shape={bales.join()}
+        live={{ bales }}
+        stands={data.map((row) => ({
+          key: row.option,
+          name: row.name,
+          big: `${row.left_t.toFixed(1)} t`,
+          lines: ["still left", row.option === "today" ? "no hire cost" : `${row.extra_t.toFixed(1)} t more cleared for INR ${rupees(row.hire_inr)}`],
+        }))}
+      />
+      <p className="key">{baleKey(each)}</p>
+      </Hero>
+      <Part title="What does each option cost?">
       <div className="scroll">
         <table className="versus">
           <thead>
@@ -63,6 +88,7 @@ export default function SupportView({ dayId }: { dayId: string }) {
         before the first truck and take farms by deadline. A block is 3 hours. Hire prices are invented.
         {data.some((row) => !row.proven_best) && " Some plans are the best found in the time limit, not proven best."}
       </p>
+      </Part>
     </>
   );
 }

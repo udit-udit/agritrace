@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { type Day, lotName, type Plan } from "./api";
+import { type Day, lotName, type Plan, truckColour } from "./api";
+import { Hero, Part } from "./Page";
+import { SceneRow } from "./Scene";
 import TruckGrid from "./TruckGrid";
 
 type Choice = { priority: boolean; truck: string; block: string; reason: string };
@@ -41,13 +43,30 @@ export default function DispatcherView({ dayId, day }: { dayId: string; day: Day
   const dropped = result ? result.controlled.uncollected_lots.filter((id) => !result.free.uncollected_lots.includes(id)) : [];
   const gained = result ? result.free.uncollected_lots.filter((id) => !result.controlled.uncollected_lots.includes(id)) : [];
 
+  const locked = (id: string) => day.lots.filter((lot) => of(lot.id).truck === id);
+  const most = Math.max(...day.trucks.map((truck) => truck.capacity_t));
+  const looks = day.trucks.map((truck) => ({ colour: truckColour(day, truck.id), size: 0.75 + 0.45 * Math.sqrt(truck.capacity_t / most), loads: locked(truck.id).length }));
+
   return (
     <>
-      <h2>Dispatcher controls</h2>
-      <p>
+      <Hero title="The dispatcher has the last word" intro={<p>
         Tick a farm to collect it first, or lock it to a truck and time, with the reason. Limits on windows, trucks and buyers still
         apply, so an impossible lock is refused.
-      </p>
+      </p>}>
+        <SceneRow
+          of="trucks"
+          shape={JSON.stringify(looks)}
+          live={{ trucks: looks }}
+          stands={day.trucks.map((truck) => ({
+            key: truck.id,
+            name: truck.id,
+            big: locked(truck.id).length ? `${locked(truck.id).length} locked` : "Free to plan",
+            lines: [`carries ${truck.capacity_t} t`, locked(truck.id).map((lot) => `${lotName(lot)} in block ${of(lot.id).block}`).join(", ") || "lock a farm to it below"],
+          }))}
+        />
+        <p className="key">Lock a farm to a truck in the table and its bale appears inside that truck's ring.</p>
+      </Hero>
+      <Part title="Which farms come first?">
       <form
         onSubmit={(event) => {
           event.preventDefault();
@@ -111,7 +130,7 @@ export default function DispatcherView({ dayId, day }: { dayId: string; day: Day
           </table>
         </div>
         <p className="go">
-          <button type="submit" disabled={busy}>
+          <button type="submit" className="main" disabled={busy}>
             {busy ? "Planning…" : "Replan with these"}
           </button>
           <button type="button" onClick={() => setChoices({})}>
@@ -119,11 +138,11 @@ export default function DispatcherView({ dayId, day }: { dayId: string; day: Day
           </button>
         </p>
       </form>
+      </Part>
       <div aria-live="polite">
         {current?.error && <p role="alert">Not saved. {current.error}.</p>}
         {result && (
-          <>
-            <h3>What your choices change</h3>
+          <Part title="What your choices change">
             <p>
               <b>
                 {result.controlled.uncollected_t} t left
@@ -134,7 +153,7 @@ export default function DispatcherView({ dayId, day }: { dayId: string; day: Day
             </p>
             {!result.controlled.proven_best && <p className="note">This is the best plan found in the time limit, not proven best.</p>}
             <TruckGrid day={day} plan={result.controlled} />
-          </>
+          </Part>
         )}
       </div>
     </>

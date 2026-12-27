@@ -1,3 +1,4 @@
+import { Part } from "./Page";
 import { type Method, METHOD_KEYS, METHODS, useApi } from "./api";
 
 type Row = Record<Method, { left_t: number; km: number }> & { day: number; asked_t: number; seconds: number; proven_best: boolean };
@@ -12,10 +13,7 @@ export default function LargeDays() {
   const proven = data.days.filter((row) => row.proven_best).length;
 
   return (
-    <>
-      <h3>
-        {data.farms} farms and {data.trucks} trucks
-      </h3>
+    <Part title={`Does it still work with ${data.farms} farms and ${data.trucks} trucks?`}>
       <div className="scroll">
         <table className="versus">
           <thead>
@@ -46,6 +44,6 @@ export default function LargeDays() {
         Five invented days, planned beforehand and saved: planning took up to {longest} seconds a day on a laptop. Plans proven best:{" "}
         {proven} of {data.days.length}; the others are the best found in the time limit.
       </p>
-    </>
+    </Part>
   );
 }

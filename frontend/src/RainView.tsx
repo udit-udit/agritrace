@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { shortDate, useApi } from "./api";
+import { baleKey, tonnesPerBale } from "./Compare";
+import { Hero, Part } from "./Page";
+import { Scene, SceneRow } from "./Scene";
 
 type Forecast = {
   days: Day[] | null;
@@ -56,41 +59,79 @@ export default function RainView({ dayId }: { dayId: string }) {
   const wet = data.days?.find((day) => day.wet);
   const name = (n: number) => (n === 0 ? "today" : "tomorrow");
 
+  const title = wet
+    ? `Rain is forecast ${name(data.days!.indexOf(wet))}: get bales under cover`
+    : pretend
+      ? "Pretend rain: get bales under cover"
+      : data.days
+        ? "No rain to worry about today or tomorrow"
+        : "The forecast is not available right now";
+
   return (
     <>
-      <h2>
-        {wet
-          ? `Rain is forecast ${name(data.days!.indexOf(wet))}: get bales under cover`
-          : pretend
-            ? "Pretend rain: get bales under cover"
-            : data.days
-              ? "No rain to worry about today or tomorrow"
-              : "The forecast is not available right now"}
-      </h2>
-      {data.days ? (
-        <ul>
-          {data.days.map((day, n) => (
-            <li key={day.date}>
-              {name(n)[0].toUpperCase() + name(n).slice(1)}, {shortDate(day.date)}: <b>{day.chance_pct}% chance</b>, {day.mm} mm
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>The weather service did not answer. You can still see the advice with the switch below.</p>
-      )}
-      <p className="note">
-        Real forecast for the Sangrur area by{" "}
-        <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
-          Open-Meteo
-        </a>{" "}
-        (CC BY 4.0). We call it rain from a {data.limits.chance_pct}% chance and {data.limits.mm} mm.
-      </p>
-      {!wet && (
-        <label>
-          <input type="checkbox" checked={pretend} onChange={(event) => setPretend(event.target.checked)} /> Pretend rain is forecast
-        </label>
-      )}
+      <Hero
+        title={title}
+        intro={
+          <>
+            {data.days ? (
+              <ul className="forecast">
+                {data.days.map((day, n) => (
+                  <li key={day.date}>
+                    <i className={day.wet ? "drop" : "sun"} aria-hidden="true" />
+                    <span>
+                      <b>
+                        {name(n)[0].toUpperCase() + name(n).slice(1)}, {shortDate(day.date)}
+                      </b>
+                      {day.chance_pct}% chance, {day.mm} mm
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>The weather service did not answer. You can still see the advice with the switch below.</p>
+            )}
+            <p>
+              Real forecast for the Sangrur area by{" "}
+              <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
+                Open-Meteo
+              </a>{" "}
+              (CC BY 4.0). We call it rain from a {data.limits.chance_pct}% chance and {data.limits.mm} mm.
+            </p>
+            {!wet && (
+              <label className="check">
+                <input type="checkbox" checked={pretend} onChange={(event) => setPretend(event.target.checked)} /> Pretend rain is forecast
+              </label>
+            )}
+          </>
+        }
+      >
+        {wet || pretend ? <Storm dayId={dayId} /> : <div className="calm"><Scene of="fields" shape="calm" live={{ bales: [7] }} /></div>}
+      </Hero>
       {(wet || pretend) && <Advice dayId={dayId} />}
+    </>
+  );
+}
+
+/** The options as fields in the rain, each with the bales it leaves outside. */
+function Storm({ dayId }: { dayId: string }) {
+  const { data } = useApi<Row[]>(`/api/days/${dayId}/shelter`);
+  if (!data) return null; // Advice says why
+  const each = tonnesPerBale(Math.max(...data.map((row) => total(row.outside))));
+  const bales = data.map((row) => total(row.outside) / each);
+  return (
+    <>
+      <SceneRow
+        of="storm"
+        shape={bales.join()}
+        live={{ bales }}
+        stands={data.map((row, n) => ({
+          key: row.name,
+          name: n === 0 ? "Do nothing" : row.name,
+          big: `${total(row.outside).toFixed(1)} t`,
+          lines: ["left in the rain", row.hire_inr ? `${rupees(row.hire_inr)} of truck hire` : "no truck to hire"],
+        }))}
+      />
+      <p className="key">{baleKey(each)}</p>
     </>
   );
 }
@@ -136,15 +177,14 @@ function Compare({ nothing, advice }: { nothing: Row; advice: Row }) {
       <p className="note">
         "At risk" counts the whole load at an invented INR 2,400 a tonne. We do not model how much of a wet bale is really lost.
       </p>
-      <h3>How to act</h3>
     </>
   );
 }
 
 function Advice({ dayId }: { dayId: string }) {
   const { data, error } = useApi<Row[]>(`/api/days/${dayId}/shelter`);
-  if (error) return <p role="alert">This day has no map locations, so trips to the store cannot be planned. Choose another day above.</p>;
-  if (!data) return <p role="status">Planning trips to the store…</p>;
+  if (error) return <p role="alert" className="below">This day has no map locations, so trips to the store cannot be planned. Choose another day above.</p>;
+  if (!data) return <p role="status" className="below">Planning trips to the store…</p>;
   const [today] = data;
   // The first option that leaves the least outside, so no truck is hired for nothing.
   const best = data.reduce((a, b) => (total(b.outside) < total(a.outside) - 0.001 ? b : a));
@@ -152,8 +192,12 @@ function Advice({ dayId }: { dayId: string }) {
 
   return (
     <>
-      <h3>What to do on this simulated day</h3>
-      {best !== today && <Compare nothing={today} advice={best} />}
+      {best !== today && (
+        <Part title="What do we save by acting?">
+          <Compare nothing={today} advice={best} />
+        </Part>
+      )}
+      <Part title="How to act">
       {today.outside.length === 0 ? (
         <p>Today's plan already leaves no bales outside.</p>
       ) : (
@@ -216,6 +260,7 @@ function Advice({ dayId }: { dayId: string }) {
         Advice only. The forecast is for the area, not one field, and can be wrong. Farms, trucks and the store are invented. The store
         holds 60 t and starts with 48 t. Straw a plant can take is still sold; the store gets only the rest.
       </p>
+      </Part>
     </>
   );
 }
