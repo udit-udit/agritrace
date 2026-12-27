@@ -75,3 +75,11 @@ def test_the_page_is_told_where_to_ask_when_our_server_is_refused(monkeypatch):
     body = client.get("/api/forecast").json()
     assert body["days"] is None
     assert body["source"].startswith("https://api.open-meteo.com/v1/forecast?latitude=30.25&longitude=75.85")
+
+
+def test_advice_is_set_against_doing_nothing_in_money():
+    nothing, store, truck = client.get("/api/days/two-trucks/shelter").json()
+    for row in (nothing, store, truck):
+        assert row["at_risk_inr"] == round(sum(load["tonnes"] for load in row["outside"]) * 2400)
+    assert (nothing["hire_inr"], store["hire_inr"], truck["hire_inr"]) == (0, 0, 4000)
+    assert truck["at_risk_inr"] < nothing["at_risk_inr"]

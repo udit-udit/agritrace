@@ -29,7 +29,7 @@ from .fragility import SCENARIOS as BAD_DAYS, risk
 from .harvest_check import season_check
 from .inspection import FAILED, WAITING, check
 from .models import Place, Plan, Scenario, Trip, Truck
-from .offers import BANK, DIRECT, LOCAL, compare
+from .offers import BANK, DIRECT, LOCAL, OFFERS, compare
 from .own_day import BadDay, OwnDay, build, plans, read_farms
 from .pickup_plan import pickup_day, schedule, why_left
 from .pickups import AREA_LIMITS, MAX_LOAD_KG, MAX_LOADS, Refused, Request, baler_calendar, busy_blocks, make_lots, order_kg
@@ -40,7 +40,7 @@ from .report import km_per_tonne
 from .scenarios import SCENARIOS
 from .straw import as_json as straw_json
 from .supply import daily_capacity_kg, supply
-from .support import results as support_results
+from .support import TRUCK_INR, results as support_results
 from .weather import RAIN_CHANCE, RAIN_MM, URL, forecast, is_wet
 from .visits import COLUMNS as VISIT_COLUMNS
 from .visits import visit_rows
@@ -199,13 +199,17 @@ def shelter_json(day_id: str) -> list[dict]:
     rows = []
     for name, changed, plan in shelter_plans(day, optimise(day)):
         answer = plan_json(changed, plan)
+        left = outside(changed, plan)
         rows.append({
             "name": name,
+            # What the straw still in the field would sell for: the money the rain puts at risk.
+            "at_risk_inr": round(sum(lot.mass_kg for lot in left) * OFFERS[DIRECT].price / 1000),
+            "hire_inr": TRUCK_INR * (len(changed.trucks) - len(day.trucks)),
             "under_cover_t": answer["collected_t"],
             "stored_t": sum(t["tonnes"] for t in answer["trips"] if t["buyer"] == STORE.id),
             "travel_km": answer["travel_km"],
             "trips": answer["trips"],
-            "outside": [{"lot": lot.id, "village": lot.village, "tonnes": lot.mass_kg / 1000} for lot in outside(changed, plan)],
+            "outside": [{"lot": lot.id, "village": lot.village, "tonnes": lot.mass_kg / 1000} for lot in left],
         })
     return rows
 

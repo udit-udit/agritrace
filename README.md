@@ -54,7 +54,8 @@ farmer's confirmed field into truck trips.
 - rain advice: the real two-day forecast for Sangrur, which loads would be left in the open
   (heaviest first), and the day planned again with a covered store and one hired truck. Straw
   a plant can take is still sold; the store gets only the rest. On the "Two trucks only" day
-  this takes the straw left outside from 9.9 t to none, all from the extra truck
+  this takes the straw left outside from 9.9 t to none, all from the extra truck. The page sets
+  this beside doing nothing, with the sale value of the straw at risk and the hire cost
 - a calendar for the baler owner: keep a block for your own fields, and farmers' baling and
   pickups move to match. It shows blocks hired out and the income, at an invented INR 1,500
   a block

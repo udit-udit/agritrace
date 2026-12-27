@@ -13,10 +13,13 @@ type Row = {
   under_cover_t: number;
   stored_t: number;
   travel_km: number;
+  at_risk_inr: number;
+  hire_inr: number;
   trips: { lot: string; truck: string; block: number; buyer: string; tonnes: number }[];
   outside: Outside[];
 };
 
+const rupees = (n: number) => `INR ${n.toLocaleString("en-IN")}`;
 const total = (loads: Outside[]) => loads.reduce((sum, load) => sum + load.tonnes, 0);
 
 /** The weather service can refuse a shared server, so then the visitor's browser asks it directly. */
@@ -92,6 +95,52 @@ export default function RainView({ dayId }: { dayId: string }) {
   );
 }
 
+/** The same rainy day twice: today's plan left alone, and with the best option. */
+function Compare({ nothing, advice }: { nothing: Row; advice: Row }) {
+  const saved = total(nothing.outside) - total(advice.outside);
+  const lines: [string, (row: Row) => string][] = [
+    ["Bales left in the rain", (row) => `${total(row.outside).toFixed(1)} t`],
+    ["Fields with bales outside", (row) => `${row.outside.length}`],
+    ["Straw sold or under cover", (row) => `${row.under_cover_t.toFixed(1)} t`],
+    ["Straw at risk, at sale price", (row) => rupees(row.at_risk_inr)],
+    ["Extra truck hire", (row) => rupees(row.hire_inr)],
+    ["Driving", (row) => `${row.travel_km} km`],
+  ];
+  return (
+    <>
+      <p>
+        Acting keeps <b>{saved.toFixed(1)} t</b> more straw out of the rain, worth about{" "}
+        <b>{rupees(nothing.at_risk_inr - advice.at_risk_inr)}</b>
+        {advice.hire_inr > 0 ? ` for ${rupees(advice.hire_inr)} of truck hire` : " with no truck to hire"}.
+      </p>
+      <div className="scroll">
+        <table className="versus">
+          <thead>
+            <tr>
+              <th></th>
+              <th>If we do nothing</th>
+              <th>If we act</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lines.map(([name, value]) => (
+              <tr key={name}>
+                <th>{name}</th>
+                <td>{value(nothing)}</td>
+                <td className="ours">{value(advice)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">
+        "At risk" counts the whole load at an invented INR 2,400 a tonne. We do not model how much of a wet bale is really lost.
+      </p>
+      <h3>How to act</h3>
+    </>
+  );
+}
+
 function Advice({ dayId }: { dayId: string }) {
   const { data, error } = useApi<Row[]>(`/api/days/${dayId}/shelter`);
   if (error) return <p role="alert">This day has no map locations, so trips to the store cannot be planned. Choose another day above.</p>;
@@ -104,6 +153,7 @@ function Advice({ dayId }: { dayId: string }) {
   return (
     <>
       <h3>What to do on this simulated day</h3>
+      {best !== today && <Compare nothing={today} advice={best} />}
       {today.outside.length === 0 ? (
         <p>Today's plan already leaves no bales outside.</p>
       ) : (
@@ -152,7 +202,7 @@ function Advice({ dayId }: { dayId: string }) {
           <tbody>
             {data.map((row) => (
               <tr key={row.name}>
-                <th>{row.name}</th>
+                <th>{row === today ? "Do nothing" : row.name}</th>
                 <td>{(row.under_cover_t - row.stored_t).toFixed(1)} t</td>
                 <td>{row.stored_t.toFixed(1)} t</td>
                 <td className={row === best ? "ours" : ""}>{total(row.outside).toFixed(1)} t</td>
