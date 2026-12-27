@@ -81,7 +81,8 @@ farmer's confirmed field into truck trips.
   [Bricolage Grotesque](https://fontsource.org/fonts/bricolage-grotesque) (OFL)
 - 3D pictures ([Three.js](https://threejs.org)) drawn from the same figures, which the page
   also gives in words. If frames come late, the pictures lose detail first and then hold still
-- on the schedule page: the day played on the map, the three plans as a race, and what the
+- on the schedule page, which opens on the four-plant day: the time of each block (assumed to
+  start at 6 am), the day played on the map, the three plans as a race, and what the
   extra straw is worth at our assumed yield and an invented INR 2,400 a tonne
 - a truck breakdown page: it starts with every truck running and today's plan. Press a truck
   that has failed and choose the time to see the repaired schedule, the

@@ -5,6 +5,7 @@ import Fairness from "./Fairness";
 import Fragility from "./Fragility";
 import Moisture from "./Moisture";
 import { Hero, Part, Switch } from "./Page";
+import { when } from "./pickups";
 import Race from "./Race";
 import RouteMap from "./RouteMap";
 import TruckGrid from "./TruckGrid";
@@ -82,6 +83,25 @@ export default function ScheduleView({ day, fair, title = "Today's collection sc
           </button>
         ))}
       </div>
+
+      <table className="block-key">
+        <tbody>
+          <tr>
+            <th scope="row">Block</th>
+            {day.blocks.map((block) => (
+              <th scope="col" key={block}>
+                {block}
+              </th>
+            ))}
+          </tr>
+          <tr>
+            <th scope="row">Time</th>
+            {day.blocks.map((block) => (
+              <td key={block}>{when(block)}</td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
 
       {day.yard && (
         <Part name="map" title="Where the trucks go" side={switcher}>

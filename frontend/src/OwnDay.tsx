@@ -80,7 +80,7 @@ const toRequest = (form: Form) => {
 
 export default function OwnDay() {
   const [kept] = useState(saved);
-  const { data, error } = useApi<Comparison>("/api/days/sangrur/comparison");
+  const { data, error } = useApi<Comparison>("/api/days/moisture/comparison");
   if (error && !kept) return <p role="alert">Could not load the starting example. {error}.</p>;
   if (!data && !kept) return <p role="status">Loading…</p>;
   return <DayForm start={kept ?? fromSample(data!.day)} sample={data?.day} />;
@@ -197,7 +197,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
   return (
     <>
       <Hero title="Plan your own day" intro={<p>
-        Enter your farms, trucks and buyers, then compare a manual schedule with the optimised one. The form starts with the Sangrur
+        Enter your farms, trucks and buyers, then compare a manual schedule with the optimised one. The form starts with the four-plant
         example, so you can change a few numbers and plan straight away.
       </p>}>
         <SceneRow

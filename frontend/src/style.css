@@ -601,3 +601,10 @@ a.main { display: inline-block; padding: 0.5rem 1.1rem; text-decoration: none; }
   .road button { font-size: 0.875rem; }
   .step .crop-map { height: 20rem; }
 }
+
+/* What a block is, in small above the map */
+.block-key { width: fit-content; max-width: 100%; margin: 0.75rem 0 -0.75rem; border-radius: 0.4rem 1.2rem; overflow: hidden; background: var(--wash); font-size: 0.875rem; line-height: 1.3; }
+.block-key th, .block-key td { padding: 0.3rem 0.9rem; border: 0; text-align: center; }
+.block-key tr:first-child th { background: var(--green); color: #fff; }
+.block-key tr:last-child th { color: var(--green); }
+@media (max-width: 40rem) { .block-key { width: 100%; font-size: 0.75rem; } .block-key th, .block-key td { padding: 0.3rem 0.35rem; } }

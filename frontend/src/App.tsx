@@ -51,6 +51,8 @@ const fromAddress = (): View => {
   return NAMES.has(name) ? (name as View) : "schedule";
 };
 
+const FIRST_DAY = "moisture"; // four plants with different limits, the fullest example
+
 export default function App() {
   const [view, setView] = useState<View>(fromAddress);
   useEffect(() => {
@@ -62,7 +64,7 @@ export default function App() {
     window.addEventListener("hashchange", follow);
     return () => window.removeEventListener("hashchange", follow);
   }, []);
-  const [dayId, setDayId] = useState("sangrur");
+  const [dayId, setDayId] = useState(FIRST_DAY);
   const days = useApi<{ id: string; name: string }[]>("/api/days");
   const { data, error } = useApi<Comparison>(`/api/days/${dayId}/comparison`);
 
@@ -75,7 +77,7 @@ export default function App() {
             href="#schedule"
             aria-label="AgriTrace, first page"
             onClick={() => {
-              setDayId("sangrur");
+              setDayId(FIRST_DAY);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
@@ -91,7 +93,7 @@ export default function App() {
           <label className="day">
             <span>Example day</span>
             <select value={dayId} onChange={(event) => setDayId(event.target.value)}>
-              {(days.data ?? [{ id: "sangrur", name: "Sangrur day" }]).map((day) => (
+              {(days.data ?? [{ id: FIRST_DAY, name: "Four plants, moisture limits" }]).map((day) => (
                 <option key={day.id} value={day.id}>
                   {day.name}
                 </option>
