@@ -3,6 +3,7 @@ export const SIZES = {
   fields: { gap: 3.7, need: 2.75, look: 0.05 },
   storm: { gap: 3.7, need: 4.4, look: 1 },
   silos: { gap: 2.7, need: 3.05, look: 0.5 },
+  sky: { gap: 2.7, need: 3.7, look: 0.85 },
   huts: { gap: 2.7, need: 3.05, look: 0.5 },
   trucks: { gap: 3.7, need: 2.9, look: 0.2 },
   balers: { gap: 6.4, need: 3.5, look: 0.1 },
@@ -17,6 +18,8 @@ export type Live = {
   chosen?: number;
   pointed?: number | null;
   bales?: number[]; // fields and storm: bales on each field
+  weather?: ("sun" | "cloud" | "rain" | "storm")[]; // sky: one for each day
+  roofs?: boolean[]; // sky: straw has been ordered into the store that day
   levels?: number[]; // silos and huts: 0 to 1
   marks?: (number | null)[]; // silos: the minimum order, 0 to 1
   trucks?: { colour: string; size: number; loads: number; broken?: boolean }[];

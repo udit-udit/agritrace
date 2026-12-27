@@ -215,6 +215,91 @@ const fields =
       });
   };
 
+/** A week of fields, each under its own sky, with the bales the rain would find outside. */
+const sky: Build = (root, kit, { weather = [], bales = [], roofs = [] }) => {
+  const top = kit.keep(cropRows());
+  const ray = kit.keep(new THREE.ConeGeometry(0.06, 0.2, 8).translate(0, 0.5, 0));
+  const glow = kit.keep(new THREE.MeshStandardMaterial({ color: "#f0b84a", emissive: "#d98f1f", emissiveIntensity: 0.55, roughness: 0.6 }));
+  const water = kit.keep(new THREE.LineBasicMaterial({ color: "#a9d6ee", transparent: true, opacity: 0.85 }));
+  const all = weather.map((kind, n) => {
+    const stand = new THREE.Group();
+    stand.position.x = column(n, weather.length, SIZES.sky.gap);
+    const turning = new THREE.Group();
+    turning.add(kit.land(1.15, top));
+    const dropped = scatter(kit, turning, bales[n] ?? 0, 0.85);
+    stand.add(turning);
+    if (roofs[n]) {
+      // a small barn: this farmer's straw has a dry place
+      stand.add(kit.mesh(kit.keep(new THREE.CylinderGeometry(0.42, 0.42, 0.75, 24, 1, true, -Math.PI / 2, Math.PI)), kit.keep(new THREE.MeshStandardMaterial({ color: "#e8b56a", roughness: 0.7, side: THREE.DoubleSide })), 0, 0.02, 0.1));
+      stand.children.at(-1)!.rotation.set(0, 0.5, Math.PI / 2, "YXZ");
+    }
+    const sun = new THREE.Group();
+    if (kind === "sun" || kind === "cloud") {
+      sun.add(Object.assign(kit.mesh(kit.ball, glow), { castShadow: false }));
+      sun.children[0].scale.setScalar(kind === "sun" ? 0.36 : 0.28);
+      for (let k = 0; k < 10; k++) {
+        const one = kit.mesh(ray, glow);
+        one.castShadow = false;
+        one.rotation.z = (k * Math.PI) / 5;
+        sun.add(one);
+      }
+      sun.position.set(kind === "sun" ? 0 : 0.42, kind === "sun" ? 1.95 : 2.2, -0.2);
+    }
+    const cloud = new THREE.Group();
+    if (kind !== "sun") {
+      const colour = { cloud: "#d5e0db", rain: "#8fa39b", storm: "#53645e" }[kind];
+      const size = { cloud: 0.7, rain: 0.85, storm: 1.1 }[kind];
+      for (const [x, y, z, big] of [[-0.42, 0, 0, 0.32], [0, 0.12, 0, 0.42], [0.44, 0, 0, 0.33], [0.1, -0.05, 0.22, 0.3]]) {
+        const puff = kit.mesh(kit.ball, kit.paint(colour), x * size, y * size, z);
+        puff.castShadow = false;
+        puff.scale.setScalar(big * size);
+        cloud.add(puff);
+      }
+      cloud.position.y = 1.95;
+    }
+    const count = kind === "storm" ? 90 : kind === "rain" ? 34 : 0;
+    const lean = kind === "storm" ? 0.14 : 0.03; // a storm drives the rain sideways
+    const spots = new Float32Array(count * 6);
+    if (count) {
+      const rain = new THREE.LineSegments(kit.keep(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(spots, 3))), water);
+      rain.frustumCulled = false;
+      stand.add(rain);
+    }
+    const bolt = new THREE.Group();
+    if (kind === "storm") {
+      for (const [x, y, turn] of [[0.05, 1.45, 0.5], [0.02, 1.2, -0.6], [0.06, 0.95, 0.5]]) {
+        const piece = kit.mesh(kit.keep(new THREE.BoxGeometry(0.07, 0.34, 0.05)), glow, x, y, 0.35);
+        piece.rotation.z = turn;
+        piece.castShadow = false;
+        bolt.add(piece);
+      }
+    }
+    stand.add(sun, cloud, bolt);
+    root.add(stand);
+    return { stand, turning, dropped, sun, cloud, bolt, count, lean, spots, rain: count ? (stand.children.find((one) => one instanceof THREE.LineSegments) as THREE.LineSegments) : undefined, lift: 0 };
+  });
+  return (live, seconds, still) =>
+    all.forEach((item, n) => {
+      const own = n * 1.3; // so no two days move together
+      item.lift = near(item.lift, raised(live, n), still);
+      item.stand.position.y = item.lift + (still ? 0 : Math.sin(seconds * 0.9 + own) * 0.03);
+      item.turning.rotation.y = still ? 0.4 : seconds / 10 + own;
+      item.dropped.forEach(({ bale, rest }, k) => (bale.position.y = rest + (still ? 0 : drop(seconds - 0.2 - n * 0.1 - k * 0.04) * 1.2)));
+      item.sun.rotation.z = still ? 0 : seconds * 0.35 + own;
+      item.cloud.position.x = still ? 0 : Math.sin(seconds * 0.5 + own) * 0.16;
+      item.bolt.visible = still || (seconds + own) % 5 < 0.5; // one slow flash every five seconds
+      if (!item.rain) return;
+      const fast = item.lean > 0.1 ? 3.1 : 1.5;
+      for (let k = 0; k < item.count; k++) {
+        const far = 0.8 * Math.sqrt((k + 0.5) / item.count);
+        const y = 1.75 - (((still ? 0 : seconds * fast) + k * 0.37) % 1.75);
+        const [x, z] = [far * Math.cos(k * SEED) - y * item.lean, far * Math.sin(k * SEED)];
+        item.spots.set([x, y, z, x - 0.14 * item.lean, y + 0.14, z], k * 6);
+      }
+      item.rain.geometry.attributes.position.needsUpdate = true;
+    });
+};
+
 /** Glass silos that fill with straw, each beside a plant with a chimney or a village hut. */
 const silos =
   (huts: boolean): Build =>
@@ -459,7 +544,7 @@ const menu: Build = (root, kit) => {
   };
 };
 
-const SCENES: Record<SceneName, Build> = { fields: fields(false), storm: fields(true), silos: silos(false), huts: silos(true), trucks, balers, days, slab, menu };
+const SCENES: Record<SceneName, Build> = { fields: fields(false), storm: fields(true), sky, silos: silos(false), huts: silos(true), trucks, balers, days, slab, menu };
 
 /** From best looking to fastest. A computer that cannot draw 60 pictures a second moves down a step; all scenes share the step. */
 const QUALITY = [

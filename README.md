@@ -51,7 +51,12 @@ farmer's confirmed field into truck trips.
 - 100 farms: on five invented days with 100 farms and 20 trucks the optimised plan leaves
   68 t on average, deadline first 80 t and manual 102 t. These are saved results, up to 35
   seconds of planning a day (`python -m app.large_day`)
-- rain advice: the real two-day forecast for Sangrur, which loads would be left in the open
+- rain week: the real seven-day forecast for Sangrur, and for each day the straw, bales (300 kg
+  each) and truck trips its rain could hit, if that day had the chosen day's work. An invented
+  rainy week, labelled as such, shows the page when the real one is dry
+- storage orders: a farmer can order room in a covered store or cover sheets for the wet days,
+  at invented prices. An order that does not fit is refused with the first full day named
+- rain advice for the dispatcher: which loads would be left in the open
   (heaviest first), and the day planned again with a covered store and one hired truck. Straw
   a plant can take is still sold; the store gets only the rest. On the "Two trucks only" day
   this takes the straw left outside from 9.9 t to none, all from the extra truck. The page sets
@@ -93,8 +98,8 @@ farmer's confirmed field into truck trips.
 
 ## From field to truck
 
-1. On the **Crop map** tab, choose an image date. For fields marked maturing, **Download farmer visit list** gives a
-   CSV of them, largest first, with location and straw estimate.
+1. On the **Crop map** tab, choose an image date. For fields marked maturing,
+   **Download farmer visit list** gives a CSV of them, largest first, with location and straw estimate.
 2. On the **Request a pickup** tab, the farmer presses the field on the map or types its
    coordinates, then says whether the straw is baled, cut or still standing. A field that is
    not cut cannot ask.
@@ -114,7 +119,7 @@ farmer's confirmed field into truck trips.
    | Local pickup | 1,800 | 1,150 | day 2 | day 3 |
 
    An offer that clears the field too late cannot be picked. The others are sorted by the
-   farmer's own weights for money, clearing sooner and being paid sooner. The farmer's
+   what matters most to the farmer: money, clearing sooner or being paid sooner. The farmer's
    choice is what gets planned: straw goes only to that kind of buyer, and local pickup
    uses none of our trucks. The invented straw bank holds 60 t, starts the day with 48 t
    and sends 6 t out after each of blocks 1 to 3. A truck tips there only if the straw fits
@@ -339,8 +344,8 @@ satellite cannot tell when straw is ready to collect, so the farmer has to confi
 
 The rain forecast comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), which needs no
 key. Only the coordinates of the Sangrur area are sent. If the service refuses our server, the
-visitor's browser asks it directly. We call it rain from a 50% chance and
-2 mm, limits we chose ourselves.
+visitor's browser asks it directly. We call a part of the day wet from a 50% chance and
+0.5 mm, limits we chose ourselves.
 
 ## Limitations
 
@@ -360,7 +365,7 @@ visitor's browser asks it directly. We call it rain from a 50% chance and
 - A pickup plan covers a single day of four time blocks, with one trip per truck per block.
   Truck breakdown repair works on the simulated planning days only, not on pickup plans.
 - The rain forecast is for the area, not one field. Rain advice changes no plan by itself.
-- There are no logins or database. The pickup list and the baler
+- There are no logins or database. The pickup list, storage orders and the baler
   calendar are kept only in one browser, so a farmer and a baler owner do not share them yet.
 
 ## AI contribution

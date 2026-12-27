@@ -544,6 +544,23 @@ p[role="status"]:not(.told)::before { content: ""; width: 1.75rem; height: 1.75r
 .ticket .result { margin: 0.25rem 0; color: var(--green); }
 a.main { display: inline-block; padding: 0.5rem 1.1rem; text-decoration: none; }
 
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.5rem 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.facts li { padding-left: 0.9rem; border-left: 4px solid var(--straw); }
+.facts.tall { grid-template-columns: 1fr; margin-top: 0.5rem; }
+.facts.tall b { font-size: 1.25rem; }
+.missed li:has(button) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+
+/* The week's rain */
+.hours { display: grid; grid-template-columns: repeat(6, minmax(6rem, 1fr)); gap: 0.6rem; margin: 1rem 0; padding: 0; list-style: none; }
+.hours li { display: grid; justify-items: center; align-content: start; text-align: center; line-height: 1.35; }
+.tube { position: relative; width: 3rem; height: 7rem; margin-bottom: 0.4rem; border-radius: 0.4rem 0.4rem 1.5rem 1.5rem; background: #edf2f0; overflow: hidden; }
+.tube i { position: absolute; inset: 0; background: #b7cfd9; transform-origin: 50% 100%; transition: transform 0.6s cubic-bezier(0.3, 0, 0.2, 1); }
+.wet .tube i { background: #3f86ab; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.5rem 2.5rem; }
+.room { margin: 0; padding: 0; list-style: none; }
+.room li { display: grid; grid-template-columns: 5.25rem 1fr 5.75rem; align-items: center; gap: 0.5rem; padding: 0.2rem 0; font-size: 0.9375rem; }
+.room .bar { height: 0.75rem; background: #fff; }
+.room b { font-weight: 500; text-align: right; }
 @media (max-width: 60rem) {
   .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .request .so-far { order: -1; margin-top: 1rem; }

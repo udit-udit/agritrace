@@ -8,6 +8,7 @@ import csv
 import io
 import json
 from collections import Counter
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field as Limit
+from typing import Literal
 
 from .bank import CAPACITY_KG as BANK_KG, ledger
 from .alerts import maturing_kg, weekly_need_kg, weeks
@@ -34,14 +36,15 @@ from .own_day import BadDay, OwnDay, build, plans, read_farms
 from .pickup_plan import pickup_day, schedule, why_left
 from .pickups import AREA_LIMITS, MAX_LOAD_KG, MAX_LOADS, Refused, Request, baler_calendar, busy_blocks, make_lots, order_kg
 from .planner import optimise
-from .rain import STORE, outside, shelter_plans
+from .rain import BALE_KG, STORE, hit_by_rain, outside, shelter_plans
 from .repair import Breakdown, repair
 from .report import km_per_tonne
 from .scenarios import SCENARIOS
+from .storage import COVER_INR_PER_T, KEEP_INR_PER_T_DAY, MOVE_INR_PER_T, Order, answer as storage_answer
 from .straw import as_json as straw_json
 from .supply import daily_capacity_kg, supply
 from .support import TRUCK_INR, results as support_results
-from .weather import RAIN_CHANCE, RAIN_MM, URL, forecast, is_wet
+from .weather import EVENING, RAIN_CHANCE, RAIN_MM, URL, forecast, read
 from .visits import COLUMNS as VISIT_COLUMNS
 from .visits import visit_rows
 from .stages import FOLDER as PHOTOS
@@ -134,9 +137,14 @@ def plan_json(day: Scenario, plan: Plan) -> dict:
 
 
 @lru_cache  # the days never change, so each one is solved once
+def best_plan(day_id: str) -> Plan:
+    return optimise(SCENARIOS[day_id]())
+
+
+@lru_cache
 def comparison_json(day_id: str) -> dict:
     day = SCENARIOS[day_id]()
-    best = optimise(day)
+    best = best_plan(day_id)
     return {
         "day": day_json(day),
         "manual": plan_json(day, nearest_first(day)),
@@ -197,7 +205,7 @@ def support(day_id: str) -> list[dict]:
 def shelter_json(day_id: str) -> list[dict]:
     day = SCENARIOS[day_id]()
     rows = []
-    for name, changed, plan in shelter_plans(day, optimise(day)):
+    for name, changed, plan in shelter_plans(day, best_plan(day_id)):
         answer = plan_json(changed, plan)
         left = outside(changed, plan)
         rows.append({
@@ -216,13 +224,75 @@ def shelter_json(day_id: str) -> list[dict]:
 
 @app.get("/api/forecast")
 def rain_forecast() -> dict:
-    """Real forecast for today and tomorrow. days is null when the service refuses our server;
+    """Real forecast for the next seven days. days is null when the service refuses our server;
     the page then asks the service itself, at source."""
-    days = forecast()
     return {
-        "days": None if days is None else [{**day, "wet": is_wet(day)} for day in days],
+        "days": forecast(),
         "limits": {"chance_pct": RAIN_CHANCE, "mm": RAIN_MM},
         "source": URL,
+    }
+
+
+class Hourly(BaseModel):
+    time: list[str] = Limit(max_length=400)
+    precipitation_probability: list[int | None] = Limit(max_length=400)
+    precipitation: list[float | None] = Limit(max_length=400)
+
+
+class ForecastReply(BaseModel):
+    hourly: Hourly
+
+
+@app.post("/api/forecast/read")
+def read_forecast(body: ForecastReply) -> list[dict]:
+    """The same days from the service's own answer, when a browser had to fetch it for us."""
+    try:
+        return read(body.model_dump())
+    except ValueError:
+        raise HTTPException(422, "These are not hourly times")
+
+
+class WetDays(BaseModel):
+    # For each day, the parts of it with rain: 0 before work, 1 to 4 the blocks, 5 the evening
+    days: list[list[int]] = Limit(max_length=16)
+
+
+@app.post("/api/days/{day_id}/rain")
+def rain_effect(day_id: str, body: WetDays) -> dict:
+    """What rain on each day could spoil if that day's work is this day's plan."""
+    check_day(day_id)
+    if any(part not in range(EVENING + 1) for parts in body.days for part in parts):
+        raise HTTPException(422, f"The parts of a day are 0 to {EVENING}")
+    day, plan = SCENARIOS[day_id](), best_plan(day_id)
+    price = OFFERS[DIRECT].price
+    hits = [hit_by_rain(day, plan, parts) for parts in body.days]
+    return {
+        "bale_kg": BALE_KG,
+        "loads": len(day.lots),
+        "trips": len(plan.trips),
+        "days": [{**hit, "at_risk_inr": round(hit["outside_t"] * price)} for hit in hits],
+    }
+
+
+class StorageAsk(BaseModel):
+    kind: Literal["store", "cover"]
+    tonnes: float = Limit(gt=0, le=30)
+    start: date
+    days: int = Limit(ge=1, le=14)
+
+
+class StorageAsks(BaseModel):
+    orders: list[StorageAsk] = Limit(max_length=30)
+
+
+@app.post("/api/storage")
+def storage(body: StorageAsks) -> dict:
+    """Prices for orders of covered storage, and whether each fits. Nothing is stored or booked."""
+    orders = [Order(ask.kind, round(ask.tonnes * 1000), ask.start, ask.days) for ask in body.orders]
+    return {
+        **storage_answer(orders),
+        "prices": {"move_per_t": MOVE_INR_PER_T, "keep_per_t_day": KEEP_INR_PER_T_DAY, "cover_per_t": COVER_INR_PER_T},
+        "sale_per_t": OFFERS[DIRECT].price,
     }
 
 

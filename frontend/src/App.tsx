@@ -27,7 +27,7 @@ const MENU = [
     title: "When the day changes",
     items: [
       { key: "breakdown", name: "Truck breakdown", hint: "Repair a broken plan" },
-      { key: "rain", name: "Rain", hint: "Get bales under cover" },
+      { key: "rain", name: "Rain", hint: "The week ahead, and storage" },
       { key: "dispatcher", name: "Dispatcher", hint: "Put a farm first or lock it" },
       { key: "support", name: "Extra support", hint: "One more truck or baler" },
     ],
@@ -117,7 +117,7 @@ export default function App() {
         ) : view === "dispatcher" ? (
           <DispatcherView key={dayId} dayId={dayId} day={data.day} />
         ) : view === "rain" ? (
-          <RainView key={dayId} dayId={dayId} />
+          <RainView key={dayId} dayId={dayId} day={data.day} />
         ) : view === "support" ? (
           <SupportView dayId={dayId} />
         ) : view === "breakdown" ? (
