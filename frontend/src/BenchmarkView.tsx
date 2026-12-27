@@ -1,5 +1,6 @@
 import { type Benchmark, type BenchmarkMethod, type Gain, type Method, METHODS, useApi } from "./api";
 import BreakdownTestSection from "./BreakdownTestSection";
+import LargeDays from "./LargeDays";
 import Versus from "./Versus";
 
 function GainRow({ rule, gain }: { rule: string; gain: Gain }) {
@@ -63,6 +64,7 @@ export default function BenchmarkView() {
         the best found in the time limit. These days are randomly generated, so the figures do not describe real farms. The two
         simple rules do not look at minimum orders.
       </p>
+      <LargeDays />
       <BreakdownTestSection />
     </>
   );

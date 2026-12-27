@@ -302,6 +302,12 @@ def benchmark() -> dict:
     return saved_result("benchmark")
 
 
+@app.get("/api/large-day")
+def large_days() -> dict:
+    """Saved results on five invented days with 100 farms and 20 trucks."""
+    return saved_result("large_day")
+
+
 @app.get("/api/breakdowns")
 def breakdowns() -> dict:
     """Saved summary of one random truck breakdown on each of the same days."""

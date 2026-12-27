@@ -1,0 +1,97 @@
+{
+ "simulated": true,
+ "farms": 100,
+ "trucks": 20,
+ "days": [
+  {
+   "day": 1,
+   "asked_t": 396.5,
+   "seconds": 35,
+   "proven_best": false,
+   "manual": {
+    "left_t": 75.3,
+    "km": 4847
+   },
+   "deadline": {
+    "left_t": 64.4,
+    "km": 5279
+   },
+   "optimised": {
+    "left_t": 57.6,
+    "km": 4851
+   }
+  },
+  {
+   "day": 2,
+   "asked_t": 399.7,
+   "seconds": 35,
+   "proven_best": false,
+   "manual": {
+    "left_t": 103.7,
+    "km": 4927
+   },
+   "deadline": {
+    "left_t": 68.3,
+    "km": 5605
+   },
+   "optimised": {
+    "left_t": 53.4,
+    "km": 5552
+   }
+  },
+  {
+   "day": 3,
+   "asked_t": 405.8,
+   "seconds": 35,
+   "proven_best": false,
+   "manual": {
+    "left_t": 99.4,
+    "km": 5058
+   },
+   "deadline": {
+    "left_t": 69.9,
+    "km": 5457
+   },
+   "optimised": {
+    "left_t": 53.6,
+    "km": 5451
+   }
+  },
+  {
+   "day": 4,
+   "asked_t": 413.3,
+   "seconds": 34,
+   "proven_best": false,
+   "manual": {
+    "left_t": 96.7,
+    "km": 4769
+   },
+   "deadline": {
+    "left_t": 75.3,
+    "km": 5192
+   },
+   "optimised": {
+    "left_t": 66.6,
+    "km": 4914
+   }
+  },
+  {
+   "day": 5,
+   "asked_t": 411.0,
+   "seconds": 19,
+   "proven_best": true,
+   "manual": {
+    "left_t": 137.6,
+    "km": 3702
+   },
+   "deadline": {
+    "left_t": 124.2,
+    "km": 4206
+   },
+   "optimised": {
+    "left_t": 109.3,
+    "km": 4138
+   }
+  }
+ ]
+}

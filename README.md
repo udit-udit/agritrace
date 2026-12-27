@@ -48,6 +48,9 @@ farmer's confirmed field into truck trips.
   farms not ready (10%) and rain (5% a block), all assumed, with nobody replanning. On the
   Sangrur day the optimised plan leaves 9.8 t on average against 10.2 t for deadline first;
   on the five-farm day deadline first does better (3.8 t against 4.4 t)
+- 100 farms: on five invented days with 100 farms and 20 trucks the optimised plan leaves
+  68 t on average, deadline first 80 t and manual 102 t. These are saved results, up to 35
+  seconds of planning a day (`python -m app.large_day`)
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test
