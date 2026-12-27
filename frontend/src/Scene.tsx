@@ -4,7 +4,7 @@ import { type Live, type SceneName, SIZES } from "./sceneSizes";
 const Stage3D = lazy(() => import("./Stage3D")); // loaded after the page, because 3D is the heaviest part
 
 /** If the 3D picture cannot load or fails, leave it out: the words around it say the same. */
-class WithoutIfBroken extends Component<{ children: ReactNode }, { broken: boolean }> {
+export class WithoutIfBroken extends Component<{ children: ReactNode }, { broken: boolean }> {
   state = { broken: false };
   static getDerivedStateFromError() {
     return { broken: true };

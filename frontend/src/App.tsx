@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { type Comparison, useApi } from "./api";
 import BalersView from "./BalersView";
 import BenchmarkView from "./BenchmarkView";
@@ -9,9 +9,13 @@ import DispatcherView from "./DispatcherView";
 import OwnDay from "./OwnDay";
 import RainView from "./RainView";
 import RequestView from "./RequestView";
+import { WithoutIfBroken } from "./Scene";
 import ScheduleView from "./ScheduleView";
 import SideMenu, { type MenuGroup } from "./SideMenu";
 import SupportView from "./SupportView";
+
+const Stairs = lazy(() => import("./Stairs"));
+const ROOM_FOR_STAIRS = "(min-width: 80rem)"; // the same width as .pole in style.css
 
 // In the order of the story: the plan and its proof, what can change, the field side, then your own numbers.
 const MENU = [
@@ -65,6 +69,13 @@ export default function App() {
     return () => window.removeEventListener("hashchange", follow);
   }, []);
   const [dayId, setDayId] = useState(FIRST_DAY);
+  const [roomy, setRoomy] = useState(() => window.matchMedia(ROOM_FOR_STAIRS).matches);
+  useEffect(() => {
+    const wide = window.matchMedia(ROOM_FOR_STAIRS);
+    const follow = () => setRoomy(wide.matches);
+    wide.addEventListener("change", follow);
+    return () => wide.removeEventListener("change", follow);
+  }, []);
   const days = useApi<{ id: string; name: string }[]>("/api/days");
   const { data, error } = useApi<Comparison>(`/api/days/${dayId}/comparison`);
 
@@ -132,6 +143,15 @@ export default function App() {
           <BuyerView {...data} />
         )}
       </main>
+      {roomy && (
+        <div className="pole" aria-hidden="true">
+          <WithoutIfBroken>
+            <Suspense fallback={null}>
+              <Stairs />
+            </Suspense>
+          </WithoutIfBroken>
+        </div>
+      )}
     </>
   );
 }

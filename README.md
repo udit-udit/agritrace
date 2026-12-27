@@ -81,6 +81,8 @@ farmer's confirmed field into truck trips.
   [Bricolage Grotesque](https://fontsource.org/fonts/bricolage-grotesque) (OFL)
 - 3D pictures ([Three.js](https://threejs.org)) drawn from the same figures, which the page
   also gives in words. If frames come late, the pictures lose detail first and then hold still
+- on wide screens, a quartz staircase beside the page, where a straw bale topples down one step
+  at a time as you scroll. It is decoration only, and phones and small windows leave it out
 - on the schedule page, which opens on the four-plant day: the time of each block (assumed to
   start at 6 am), the day played on the map, the three plans as a race, and what the
   extra straw is worth at our assumed yield and an invented INR 2,400 a tonne
