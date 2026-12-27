@@ -26,6 +26,8 @@ def find_problems(day: Scenario, plan: Plan) -> list[str]:
             continue
         delivered_kg[buyer.id] += lot.mass_kg
 
+        if lot.channel != buyer.channel:
+            problems.append(f"{name}: the farmer chose {lot.channel}, but {buyer.id} takes {buyer.channel}")
         if trip.block not in day.blocks:
             problems.append(f"{name}: block is not part of this day")
         if not lot.first_block <= trip.block <= lot.last_block:

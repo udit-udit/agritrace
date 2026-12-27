@@ -7,16 +7,21 @@ no minimum order here, because a few farmers' requests are not a day's supply.
 from dataclasses import replace
 
 from .geo import trip_table
-from .models import Lot, Plan, Scenario
+from .models import Buyer, Lot, Place, Plan, Scenario
+from .offers import BANK
 from .planner import optimise
 from .scenarios import sangrur_day
 
 SECONDS_PER_GOAL = 3
+# Invented, like the two plants. How full it gets over many days is not modelled yet.
+STRAW_BANK = Buyer("BANK", "Straw bank (simulated)", 12_000, Place(30.270, 75.830), channel=BANK)
 
 
 def pickup_day(lots: tuple[Lot, ...]) -> Scenario:
     base = sangrur_day()
     buyers = tuple(replace(buyer, minimum_kg=0) for buyer in base.buyers)
+    if any(lot.channel == BANK for lot in lots):
+        buyers += (STRAW_BANK,)
     return Scenario(
         name="Field pickups",
         blocks=base.blocks,
@@ -45,6 +50,7 @@ def why_left(day: Scenario, plan: Plan, lot: Lot) -> str:
         return "no truck big enough is free in its pickup window"
     space = max(
         buyer.capacity_kg - sum(t.mass_kg for t in plan.trips if t.buyer_id == buyer.id) for buyer in day.buyers
+        if buyer.channel == lot.channel
     )
     if lot.mass_kg > space:
         return "no buyer has room left for it"

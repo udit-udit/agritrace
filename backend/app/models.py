@@ -23,6 +23,8 @@ class Lot:
     first_block: int
     last_block: int
     place: Place | None = None
+    # How the farmer chose to sell it. Only a buyer of the same kind may receive it.
+    channel: str = "direct"
 
     def __post_init__(self):
         if self.mass_kg <= 0:
@@ -53,6 +55,7 @@ class Buyer:
     place: Place | None = None
     # The least this buyer needs today. A target for the optimiser, not a hard limit.
     minimum_kg: int = 0
+    channel: str = "direct"
 
     def __post_init__(self):
         if self.capacity_kg < 0:

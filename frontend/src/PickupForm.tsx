@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { type CropField, type PickupLimits, shortDate, type Stage, STAGES } from "./api";
+import Offers, { type OfferKey } from "./Offers";
 
 export const BLOCKS = [1, 2, 3, 4];
 export type PickupAsk = {
@@ -10,6 +11,8 @@ export type PickupAsk = {
   hectares: number;
   inspection?: "passed" | "failed";
   release_until?: number;
+  offer: OfferKey;
+  clear_by: number;
 };
 
 /** Truck loads needed for a field of this size, the same sum the server does. */
@@ -32,6 +35,8 @@ export default function PickupForm({ field, stage, date, asked, room, limits, on
   const [first, setFirst] = useState(1);
   const [last, setLast] = useState(4);
   const [area, setArea] = useState(String(field.hectares));
+  const [clearBy, setClearBy] = useState(7);
+  const [offer, setOffer] = useState<OfferKey | null>(null);
   const loads = loadsFor(Number(area) || field.hectares, limits);
 
   if (stage !== "maturing" && stage !== "harvested") {
@@ -48,7 +53,8 @@ export default function PickupForm({ field, stage, date, asked, room, limits, on
       className="pickup"
       onSubmit={(event) => {
         event.preventDefault();
-        onAsk({ field: field.id, confirmed, first_block: first, last_block: last, hectares: Number(area) });
+        if (offer)
+          onAsk({ field: field.id, confirmed, first_block: first, last_block: last, hectares: Number(area), offer, clear_by: clearBy });
       }}
     >
       <h4>Request a pickup</h4>
@@ -92,10 +98,11 @@ export default function PickupForm({ field, stage, date, asked, room, limits, on
             ))}
           </select>
         </label>
-        <button type="submit" disabled={loads > room}>
-          Add pickup request
-        </button>
       </div>
+      <Offers hectares={Number(area) > 0 ? Number(area) : field.hectares} clearBy={clearBy} onClearBy={setClearBy} chosen={offer} onChoose={setOffer} />
+      <button type="submit" disabled={loads > room}>
+        Add pickup request
+      </button>
       {loads > room && (
         <p role="alert">
           The pickup list is too full for this field. It needs {loads} truck {loads === 1 ? "load" : "loads"} and there is room for{" "}

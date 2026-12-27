@@ -11,7 +11,7 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -24,6 +24,7 @@ from .checker import find_problems, find_repair_problems
 from .harvest_check import season_check
 from .inspection import FAILED, WAITING, check
 from .models import Place, Plan, Scenario, Trip, Truck
+from .offers import DIRECT, LOCAL, compare
 from .pickup_plan import pickup_day, schedule, why_left
 from .pickups import AREA_LIMITS, MAX_LOAD_KG, MAX_LOADS, Refused, Request, make_lots, order_kg
 from .planner import optimise
@@ -325,6 +326,8 @@ class PickupAsk(BaseModel):
     hectares: float | None = Limit(default=None, gt=0, le=1000)
     inspection: str | None = Limit(default=None, max_length=6)
     release_until: int | None = None
+    offer: str = Limit(default=DIRECT, max_length=6)
+    clear_by: int | None = Limit(default=None, ge=1, le=60)
 
 
 class PickupAsks(BaseModel):
@@ -359,7 +362,8 @@ def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
     lots = make_lots(list(requests), load_season(), season_stages(), date)
     checks = inspections(requests)
     allowed = tuple(lot for lot in lots if checks[field_of(lot.id)]["status"] != FAILED)
-    day = pickup_day(allowed)
+    ours = tuple(lot for lot in allowed if lot.channel != LOCAL)  # a local buyer brings their own transport
+    day = pickup_day(ours)
     plan = schedule(day)
     taken = {trip.lot_id for trip in plan.trips}
     answer = plan_json(day, plan)  # plan_json runs the independent checker
@@ -371,9 +375,14 @@ def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
         "day": day_json(day),
         "plan": answer,
         "inspections": list(checks.values()),
+        "local": [
+            {"lot": lot.id, "tonnes": lot.mass_kg / 1000, "held": checks[field_of(lot.id)]["status"] == WAITING}
+            for lot in allowed
+            if lot.channel == LOCAL
+        ],
         "left": [
             {"lot": lot.id, "tonnes": lot.mass_kg / 1000, "reason": why_left(day, plan, lot)}
-            for lot in allowed
+            for lot in ours
             if lot.id not in taken
         ]
         + [
@@ -385,11 +394,23 @@ def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
 
 
 def planned_pickups(body: PickupAsks) -> dict:
-    requests = tuple(Request(a.field, a.confirmed, a.first_block, a.last_block, a.hectares, a.inspection, a.release_until) for a in body.requests)
+    requests = tuple(Request(a.field, a.confirmed, a.first_block, a.last_block, a.hectares, a.inspection, a.release_until, a.offer, a.clear_by) for a in body.requests)
     try:
         return pickups_json(body.date, requests)
     except Refused as reason:
         raise HTTPException(422, str(reason))
+
+
+@app.get("/api/pickups/offers")
+def offers(
+    hectares: float = Query(gt=0, le=1000),
+    clear_by: int = Query(ge=1, le=60),
+    money: int = Query(1, ge=0, le=5),
+    clear: int = Query(1, ge=0, le=5),
+    paid: int = Query(1, ge=0, le=5),
+) -> list[dict]:
+    """Every way to sell one field's straw, sorted by what the farmer says matters. Mock prices."""
+    return compare(order_kg(hectares) / 1000, clear_by, {"money": money, "clear": clear, "paid": paid})
 
 
 @app.post("/api/pickups/plan")

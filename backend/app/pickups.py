@@ -11,6 +11,7 @@ from math import ceil
 
 from .inspection import PASSED, RECORDS
 from .models import Lot, Place
+from .offers import DIRECT, OFFERS
 from .stages import HARVESTED, MATURING, Field, Season
 from .straw import estimate, loaded_kg
 
@@ -38,6 +39,8 @@ class Request:
     hectares: float | None = None  # the farmer's own figure, when ours is wrong
     inspection: str | None = None  # "passed" or "failed", once an inspector has looked
     release_until: int | None = None  # last block the inspector's release is good for
+    offer: str = DIRECT  # the farmer's choice; planning never changes it
+    clear_by: int | None = None  # days the farmer has to empty the field
 
 
 def centre(field: Field) -> Place:
@@ -75,6 +78,7 @@ def loads(request: Request, field: Field) -> list[Lot]:
             request.first_block,
             last_block(request),
             centre(field),
+            request.offer,
         )
         for n in range(count)
     ]
@@ -106,6 +110,14 @@ def make_lots(requests: list[Request], season: Season, stage_of: dict[str, list[
             raise Refused(f"Field {field.id}: choose a pickup window between blocks {BLOCKS[0]} and {BLOCKS[-1]}")
         if request.inspection not in RECORDS:
             raise Refused(f"Field {field.id}: an inspection is passed or failed")
+        terms = OFFERS.get(request.offer)
+        if terms is None:
+            raise Refused(f"Field {field.id}: choose one of the offers")
+        if request.clear_by is not None and terms.cleared_day > request.clear_by:
+            raise Refused(
+                f"Field {field.id}: {terms.name.lower()} clears the field on day {terms.cleared_day}, "
+                f"after day {request.clear_by}"
+            )
         if request.hectares is not None:
             least, most = (field.hectares * share for share in AREA_LIMITS)
             if not least <= request.hectares <= most:

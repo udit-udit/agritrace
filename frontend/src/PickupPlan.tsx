@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { type Day, shortDate, type Trip } from "./api";
 import Inspections, { type Inspection } from "./Inspections";
+import { OFFER_NAMES } from "./Offers";
 import type { PickupAsk } from "./PickupForm";
 
 type Result = {
@@ -8,6 +9,7 @@ type Result = {
   plan: { trips: (Trip & { held: boolean })[]; collected_t: number; held_t: number; uncollected_t: number; travel_km: number };
   inspections: Inspection[];
   left: { lot: string; tonnes: number; reason: string }[];
+  local: { lot: string; tonnes: number; held: boolean }[];
 };
 
 type Props = {
@@ -60,7 +62,7 @@ export default function PickupPlan({ date, requests, onRemove, onRecord }: Props
       <ul className="asked">
         {requests.map((ask) => (
           <li key={ask.field}>
-            Field {ask.field}, {ask.hectares} ha, blocks {ask.first_block} to {ask.last_block}{" "}
+            Field {ask.field}, {ask.hectares} ha, blocks {ask.first_block} to {ask.last_block}, {OFFER_NAMES[ask.offer].toLowerCase()}{" "}
             <button onClick={() => onRemove(ask.field)} aria-label={`Remove field ${ask.field}`}>
               Remove
             </button>
@@ -73,13 +75,19 @@ export default function PickupPlan({ date, requests, onRemove, onRecord }: Props
         <p role="status">Planning the trucks…</p>
       ) : (
         <>
-          <p>
-            <b>
-              {result.plan.collected_t.toFixed(1)} t scheduled, {result.plan.uncollected_t.toFixed(1)} t left
-            </b>
-            , {result.plan.travel_km} km of driving.
-            {result.plan.held_t > 0 && <> Of the scheduled straw, <b>{result.plan.held_t.toFixed(1)} t is held</b> for inspection.</>}
-          </p>
+          {result.day.lots.length === 0 ? (
+            <p>
+              <b>None of our trucks is needed for this list.</b>
+            </p>
+          ) : (
+            <p>
+              <b>
+                {result.plan.collected_t.toFixed(1)} t scheduled, {result.plan.uncollected_t.toFixed(1)} t left
+              </b>
+              , {result.plan.travel_km} km of driving.
+              {result.plan.held_t > 0 && <> Of the scheduled straw, <b>{result.plan.held_t.toFixed(1)} t is held</b> for inspection.</>}
+            </p>
+          )}
           <Inspections orders={result.inspections} requests={requests} onRecord={onRecord} />
           {result.plan.trips.some((trip) => !trip.held) && (
             <p>
@@ -89,35 +97,47 @@ export default function PickupPlan({ date, requests, onRemove, onRecord }: Props
             </p>
           )}
           {problem && <p role="alert">{problem}</p>}
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Block</th>
-                  <th>Truck</th>
-                  <th>Load</th>
-                  <th>Tonnes</th>
-                  <th>Buyer</th>
-                  <th>km</th>
-                </tr>
-              </thead>
-              <tbody>
-                {result.plan.trips.map((trip) => (
-                  <tr key={trip.lot}>
-                    <td>{trip.block}</td>
-                    <td>{trip.truck}</td>
-                    <td>
-                      {trip.lot}
-                      {trip.held && <small className="held">held</small>}
-                    </td>
-                    <td>{trip.tonnes.toFixed(1)}</td>
-                    <td>{result.day.buyers.find((buyer) => buyer.id === trip.buyer)!.name}</td>
-                    <td>{trip.km}</td>
+          {result.plan.trips.length > 0 && (
+            <div className="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Block</th>
+                    <th>Truck</th>
+                    <th>Load</th>
+                    <th>Tonnes</th>
+                    <th>Buyer</th>
+                    <th>km</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {result.plan.trips.map((trip) => (
+                    <tr key={trip.lot}>
+                      <td>{trip.block}</td>
+                      <td>{trip.truck}</td>
+                      <td>
+                        {trip.lot}
+                        {trip.held && <small className="held">held</small>}
+                      </td>
+                      <td>{trip.tonnes.toFixed(1)}</td>
+                      <td>{result.day.buyers.find((buyer) => buyer.id === trip.buyer)!.name}</td>
+                      <td>{trip.km}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {result.local.length > 0 && (
+            <ul className="local">
+              {result.local.map((load) => (
+                <li key={load.lot}>
+                  <b>Load {load.lot}</b> ({load.tonnes.toFixed(1)} t) goes to the local buyer, who brings their own transport
+                  {load.held && ", after it passes inspection"}.
+                </li>
+              ))}
+            </ul>
+          )}
           {result.left.length > 0 && (
             <ul className="missed">
               {result.left.map((load) => (

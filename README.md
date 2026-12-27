@@ -63,12 +63,26 @@ On the **Crop map** tab:
 3. Correct the area if the outline is wrong, and choose the time blocks (1 to 4) in which a
    truck may come. A field with more than 6 t of loaded straw is split into several truck
    loads. One plan holds at most 20 loads.
-4. The optimiser gives each load a truck, block and buyer, and the independent checker
+4. Choose how to sell it. Three mock offers show what is left per field after preparation,
+   transport and handling:
+
+   | Offer | Price per t | Net per t | Field clear | Money |
+   |---|---|---|---|---|
+   | Direct to a plant | 2,400 | 1,100 | day 4 | day 6 |
+   | Through the straw bank | 2,700 | 1,000 | day 1 | day 12 |
+   | Local pickup | 1,800 | 1,150 | day 2 | day 3 |
+
+   An offer that clears the field too late cannot be picked. The others are sorted by the
+   farmer's own weights for money, clearing sooner and being paid sooner. The farmer's
+   choice is what gets planned: straw goes only to that kind of buyer, and local pickup
+   uses none of our trucks. The straw bank takes 12 t a day; stock over several days is not
+   modelled.
+5. The optimiser gives each load a truck, block and buyer, and the independent checker
    verifies the plan. A load left out is listed with a reason.
-5. An order of 10 t or INR 25,000 or more, or one whose area is over 20% off the outline, is
+6. An order of 10 t or INR 25,000 or more, or one whose area is over 20% off the outline, is
    **held** until an inspection result is recorded. A pass releases it up to a chosen block
-   and a fail removes it. The price (INR 2,400 a tonne) and limits are demo values.
-6. **Download trip sheet** gives drivers a CSV of block, truck, load, estimated tonnes,
+   and a fail removes it. The price used for this limit (INR 2,400 a tonne) is a demo value.
+7. **Download trip sheet** gives drivers a CSV of block, truck, load, estimated tonnes,
    location, buyer and trip distance. Held loads are left off.
 
 It is a practice flow: nothing is saved, booked or paid.

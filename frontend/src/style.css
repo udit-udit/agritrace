@@ -140,3 +140,9 @@ button:disabled { opacity: 0.5; cursor: default; }
 .inspections small { display: block; color: var(--soft); }
 .inspections .record { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .held { display: block; color: var(--soft); }
+.offers { margin: 0.75rem 0; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.offers legend { font-weight: 600; padding: 0 0.25rem; }
+.offers ul { list-style: none; margin: 0.5rem 0; padding: 0; }
+.offers li { padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
+.offers small { display: block; color: var(--soft); }
+.offers .late { color: inherit; font-weight: 600; }
