@@ -146,3 +146,18 @@ button:disabled { opacity: 0.5; cursor: default; }
 .offers li { padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
 .offers small { display: block; color: var(--soft); }
 .offers .late { color: inherit; font-weight: 600; }
+.own input:not([type="file"]) { width: 100%; min-width: 5.5rem; min-height: 2.5rem; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.own td { padding: 0.25rem 0.35rem 0.25rem 0; border: 0; }
+.own th { padding-left: 0; }
+.own td:first-child input { min-width: 11rem; }
+.own select { max-width: 100%; }
+.own .target input { border-color: var(--straw); }
+.trucks { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; padding: 0; list-style: none; }
+.trucks li { display: flex; align-items: center; gap: 0.5rem; }
+.own .trucks input { width: 5.5rem; }
+.file { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.file:hover { background: var(--wash); }
+.file:focus-within { outline: 3px solid var(--straw); outline-offset: 2px; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.go .main { border-color: var(--green); background: var(--green); color: #fff; font-weight: 600; }

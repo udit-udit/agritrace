@@ -3,7 +3,7 @@ import "leaflet/dist/leaflet.css";
 import { useEffect, useRef } from "react";
 import { type Day, lotName, type Place, type Plan } from "./api";
 
-const TRUCK_COLOURS = ["#1f6fb2", "#b3541e", "#7a3e9d", "#2b7a4b"];
+const TRUCK_COLOURS = ["#1f6fb2", "#b3541e", "#7a3e9d", "#2b7a4b", "#6b6b00"];
 const at = (place: Place): L.LatLngTuple => [place.lat, place.lon];
 
 /** Names are added as text, never as HTML. */

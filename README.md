@@ -32,6 +32,8 @@ farmer's confirmed field into truck trips.
   then earliest finish
 - a repair engine for truck breakdowns: finished trips stay, the rest is replanned, and
   promised pickups are kept where that costs no straw or buyer orders
+- your own day: type in or upload (CSV) farms, trucks and buyers, click the map to place them,
+  and get the same three schedules, checked. Nothing is stored on the server
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test

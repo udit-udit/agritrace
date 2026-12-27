@@ -52,11 +52,13 @@ def optimise(
     seed: int = 7,
     promised: tuple[Trip, ...] = (),
     keep_farms: bool = False,
+    start: tuple[Trip, ...] = (),
 ) -> Plan:
     """Find the best plan. Promised trips must be possible together, as in a repair.
 
     With keep_farms, every farm with a promised trip must still be collected, though
     its truck, time or buyer may change.
+    A start is any legal plan to improve on. It is kept if time runs out.
     """
     trips = possible_trips(day)
     model = cp_model.CpModel()
@@ -100,8 +102,8 @@ def optimise(
     solver.parameters.num_workers = 1  # one worker and a fixed seed keep runs repeatable
     solver.parameters.random_seed = seed
 
-    # The promised trips alone are a legal plan, so there is always something to fall back on.
-    picked = [int(trip in promised) for trip in trips]
+    # The start, or the promised trips alone, is a legal plan, so there is always a fallback.
+    picked = [int(trip in (start or promised)) for trip in trips]
     proven = True
     goals = [day.requested_kg - collected]
     if shortfalls:

@@ -4,9 +4,10 @@ import BenchmarkView from "./BenchmarkView";
 import BreakdownView from "./BreakdownView";
 import BuyerView from "./BuyerView";
 import CropView from "./CropView";
+import OwnDay from "./OwnDay";
 import ScheduleView from "./ScheduleView";
 
-const VIEWS = { schedule: "Schedule", breakdown: "Truck breakdown", buyers: "Buyers", crops: "Crop map", benchmark: "500-day test" };
+const VIEWS = { schedule: "Schedule", own: "Your own day", breakdown: "Truck breakdown", buyers: "Buyers", crops: "Crop map", benchmark: "500-day test" };
 type View = keyof typeof VIEWS;
 
 export default function App() {
@@ -22,7 +23,7 @@ export default function App() {
           <h1>AgriTrace</h1>
           <p>Get straw off the field before the farmer's deadline.</p>
         </div>
-        <span className="tag">{view === "crops" ? "Real satellite images" : "Simulated data"}</span>
+        <span className="tag">{view === "crops" ? "Real satellite images" : view === "own" ? "Your numbers" : "Simulated data"}</span>
       </header>
       <nav aria-label="Views">
         {(Object.keys(VIEWS) as View[]).map((key) => (
@@ -30,7 +31,7 @@ export default function App() {
             {VIEWS[key]}
           </button>
         ))}
-        {view !== "benchmark" && view !== "crops" && (
+        {view !== "benchmark" && view !== "crops" && view !== "own" && (
           <label>
             Day{" "}
             <select value={dayId} onChange={(event) => setDayId(event.target.value)}>
@@ -48,6 +49,8 @@ export default function App() {
           <BenchmarkView />
         ) : view === "crops" ? (
           <CropView />
+        ) : view === "own" ? (
+          <OwnDay />
         ) : error ? (
           <p role="alert">Could not load this day. {error}. Is the Python server running?</p>
         ) : !data ? (

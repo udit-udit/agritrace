@@ -27,6 +27,7 @@ from .harvest_check import season_check
 from .inspection import FAILED, WAITING, check
 from .models import Place, Plan, Scenario, Trip, Truck
 from .offers import BANK, DIRECT, LOCAL, compare
+from .own_day import BadDay, OwnDay, build, plans, read_farms
 from .pickup_plan import pickup_day, schedule, why_left
 from .pickups import AREA_LIMITS, MAX_LOAD_KG, MAX_LOADS, Refused, Request, make_lots, order_kg
 from .planner import optimise
@@ -205,6 +206,32 @@ def breakdown(
     if block not in day.blocks:
         raise HTTPException(422, f"No block {block}. Try: {', '.join(map(str, day.blocks))}")
     return breakdown_json(day_id, truck, block, spare, keep_farms)
+
+
+@app.post("/api/own-day/plan")
+def own_day(body: OwnDay) -> dict:
+    """The same three checked schedules for a day the user entered. Nothing is stored."""
+    try:
+        day = build(body)
+    except BadDay as reason:
+        raise HTTPException(422, str(reason))
+    return {
+        "day": {**day_json(day), "simulated": False},
+        **{method: plan_json(day, plan) for method, plan in plans(day).items()},
+    }
+
+
+class FarmFile(BaseModel):
+    text: str = Limit(max_length=20_000)
+
+
+@app.post("/api/own-day/farms")
+def own_farms(body: FarmFile) -> list[dict]:
+    """Read farms from the text of a CSV file and return them for the form."""
+    try:
+        return [farm.model_dump() for farm in read_farms(body.text)]
+    except BadDay as reason:
+        raise HTTPException(422, str(reason))
 
 
 def saved_result(name: str) -> dict:

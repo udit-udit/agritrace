@@ -16,8 +16,9 @@ export default function ScheduleView({ day, ...plans }: Comparison) {
   return (
     <>
       <h2>
-        Our plan collects {saved.toFixed(1)} t more straw than the manual one
-        {extraKm > 0 && ` for ${extraKm.toFixed(0)} km more driving`}
+        {saved > 0 ? `Our plan collects ${saved.toFixed(1)} t more straw than the manual one` : "Our plan collects as much straw as the manual one"}
+        {extraKm >= 0.5 && ` for ${extraKm.toFixed(0)} km more driving`}
+        {extraKm <= -0.5 && ` with ${(-extraKm).toFixed(0)} km less driving`}
       </h2>
       <Versus
         columns={METHODS}
