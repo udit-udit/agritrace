@@ -62,8 +62,8 @@ export default function CropMap({ crops, image, only, colours, chosen, focus = 0
 
   useEffect(() => {
     const found = shapes.current.find(({ field }) => field.id === chosen);
-    if (focus && found) view.current!.fitBounds(found.shape.getBounds(), { maxZoom: 15.5 });
-    // only when asked, not each time another field is pressed
+    if (focus && found) view.current!.fitBounds(found.shape.getBounds(), { maxZoom: 15.5, animate: false });
+    // only when asked, not each time another field is pressed. No zoom film: the next step can remove the map before it ends
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus]);
 

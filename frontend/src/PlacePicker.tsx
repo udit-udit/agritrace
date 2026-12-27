@@ -60,7 +60,7 @@ export default function PlacePicker({ stops, chosen, onPlace, onChoose }: Props)
   const spot = stops.find((stop) => stop.key === chosen);
   const [lat, lon] = spot && placed(spot) ? [Number(spot.lat), Number(spot.lon)] : [null, null];
   useEffect(() => {
-    if (lat !== null && lon !== null && !view.current!.getBounds().contains([lat, lon])) view.current!.setView([lat, lon]);
+    if (lat !== null && lon !== null && !view.current!.getBounds().contains([lat, lon])) view.current!.setView([lat, lon], undefined, { animate: false });
   }, [lat, lon]);
 
   return <div ref={box} className="map" role="region" aria-label="Map for choosing locations" />;
