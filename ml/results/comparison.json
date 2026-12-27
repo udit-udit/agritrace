@@ -1,0 +1,72 @@
+{
+ "bright": 3000.0,
+ "min_hectares": 0.2,
+ "pixel_hectares": 0.01,
+ "methods": {
+  "greenness watershed": {
+   "setting": 0.08,
+   "val_mean_iou": {
+    "0.04": 0.41,
+    "0.08": 0.411,
+    "0.16": 0.344,
+    "0.32": 0.165,
+    "0.64": 0.023
+   },
+   "test": {
+    "mean_iou": 0.413,
+    "found_share": 0.332,
+    "median_area_error": 0.516
+   }
+  },
+  "U-Net watershed": {
+   "setting": 0.05,
+   "val_mean_iou": {
+    "0.02": 0.498,
+    "0.05": 0.515,
+    "0.1": 0.513,
+    "0.2": 0.471,
+    "0.35": 0.377
+   },
+   "test": {
+    "mean_iou": 0.532,
+    "found_share": 0.509,
+    "median_area_error": 0.38
+   }
+  },
+  "square grid": {
+   "setting": 10,
+   "val_mean_iou": {
+    "5": 0.271,
+    "7": 0.349,
+    "10": 0.365,
+    "14": 0.3,
+    "20": 0.21
+   },
+   "test": {
+    "mean_iou": 0.342,
+    "found_share": 0.138,
+    "median_area_error": 0.571
+   }
+  }
+ },
+ "test_chips": 399,
+ "test_fields": 1518,
+ "unet_gain_mean_iou_95": [
+  0.102,
+  0.136
+ ],
+ "punjab": {
+  "unet": {
+   "spread_left_fields": 0.351,
+   "spread_left_grid": 0.467,
+   "fields": 2727,
+   "hectares": 2182
+  },
+  "current": {
+   "spread_left_fields": 0.318,
+   "spread_left_grid": 0.485,
+   "fields": 2126,
+   "hectares": 2108
+  }
+ }
+}

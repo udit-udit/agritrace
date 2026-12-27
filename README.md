@@ -105,6 +105,40 @@ The label helps before the harvest peak. At the peak it adds nothing, because ne
 field is cut anyway. This is not an accuracy figure: "cut" is judged by the same satellite
 rules. Repeat it with `python -m app.harvest_check` from `backend`.
 
+## Can a neural network find the fields better?
+
+We trained a small U-Net from scratch (1.9 million weights, 40 rounds) to find field
+boundaries, on the India part of [Fields of The World](https://source.coop/kerner-lab/fields-of-the-world)
+(Kerner Lab, CC-BY-4.0): Sentinel-2 chips from 2016. We compared it with our watershed on
+399 test chips that played no part in training or tuning, using one image per chip:
+
+| Method | Mean overlap (IoU) | Fields found (IoU 0.5 or more) | Middle area error |
+|---|---|---|---|
+| U-Net, then watershed | 0.532 | 51% | 38% |
+| Greenness watershed | 0.413 | 33% | 52% |
+| Square grid, ignores the image | 0.342 | 14% | 57% |
+
+Only the 1,518 labelled fields are scored; most pixels in these chips are unlabelled.
+
+We then ran it on our own Punjab images with the hidden-date test described under Data
+(lower is better). It did not hold up: **the live map still uses the watershed.**
+
+| Outlines | Greenness spread left inside | Same number of square pieces | Ratio |
+|---|---|---|---|
+| Watershed over all dates (in use) | 0.318 | 0.485 | 0.66 |
+| U-Net | 0.351 | 0.467 | 0.75 |
+
+The test is measured in greenness, which the watershed is built from, so it favours the
+watershed somewhat. Without surveyed borders near Sangrur we cannot settle it further.
+
+```
+pip install -r ml/requirements.txt
+python -m ml.fetch_data   # about 1.1 GB
+python -m ml.train        # about an hour on an Apple M4
+python -m ml.compare
+python -m ml.punjab
+```
+
 ## Straw against buyer capacity
 
 The crop map page sets the straw estimated to be freed between images against what the two
