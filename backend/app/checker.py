@@ -61,6 +61,16 @@ def find_problems(day: Scenario, plan: Plan) -> list[str]:
     return problems
 
 
+def find_lock_problems(plan: Plan, locks: tuple[tuple[str, str, int], ...]) -> list[str]:
+    """Every locked (lot, truck, block) must be in the plan."""
+    made = {(trip.lot_id, trip.truck_id, trip.block) for trip in plan.trips}
+    return [
+        f"Lot {lot}: locked to truck {truck} in block {block}, but the plan does not do that"
+        for lot, truck, block in locks
+        if (lot, truck, block) not in made
+    ]
+
+
 def find_repair_problems(
     day: Scenario,
     plan: Plan,

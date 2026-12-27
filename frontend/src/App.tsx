@@ -4,10 +4,11 @@ import BenchmarkView from "./BenchmarkView";
 import BreakdownView from "./BreakdownView";
 import BuyerView from "./BuyerView";
 import CropView from "./CropView";
+import DispatcherView from "./DispatcherView";
 import OwnDay from "./OwnDay";
 import ScheduleView from "./ScheduleView";
 
-const VIEWS = { schedule: "Schedule", own: "Your own day", breakdown: "Truck breakdown", buyers: "Buyers", crops: "Crop map", benchmark: "500-day test" };
+const VIEWS = { schedule: "Schedule", own: "Your own day", dispatcher: "Dispatcher", breakdown: "Truck breakdown", buyers: "Buyers", crops: "Crop map", benchmark: "500-day test" };
 type View = keyof typeof VIEWS;
 
 /** The tab named in the address, as in /#crops, so each one can be linked and survives a refresh. */
@@ -68,6 +69,8 @@ export default function App() {
           <p role="status">Planning the day…</p>
         ) : view === "schedule" ? (
           <ScheduleView key={dayId} {...data} />
+        ) : view === "dispatcher" ? (
+          <DispatcherView key={dayId} dayId={dayId} day={data.day} />
         ) : view === "breakdown" ? (
           <BreakdownView key={dayId} dayId={dayId} day={data.day} />
         ) : (

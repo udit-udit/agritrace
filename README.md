@@ -38,6 +38,9 @@ farmer's confirmed field into truck trips.
   plan that raises the worst share without leaving more straw. On the invented "Two trucks
   only" day the worst village goes from 0% to 54% for 18 km more. That day was chosen to
   show the effect: it appeared on 3 of 60 randomly varied days
+- dispatcher controls: put a farm first, or lock it to a truck and time with a reason. An
+  impossible lock is refused with why, and the page shows what the choice costs in straw and
+  distance
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test

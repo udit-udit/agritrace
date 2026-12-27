@@ -22,7 +22,8 @@ from .alerts import maturing_kg, weekly_need_kg, weeks
 from .baseline import deadline_first, nearest_first
 from .benchmark import RESULTS
 from .buyers import buyer_results
-from .checker import find_problems, find_repair_problems
+from .checker import find_lock_problems, find_problems, find_repair_problems
+from .dispatch import Lock, Refused as LockRefused, plan_with
 from .fairness import fair_plan, village_service
 from .harvest_check import season_check
 from .inspection import FAILED, WAITING, check
@@ -136,6 +137,34 @@ def comparison_json(day_id: str) -> dict:
         "optimised": plan_json(day, best),
         "fair": plan_json(day, fair_plan(day, best)),
     }
+
+
+class LockAsk(BaseModel):
+    lot: str = Limit(max_length=10)
+    truck: str = Limit(max_length=10)
+    block: int
+    reason: str = Limit(max_length=80)
+
+
+class DispatchAsk(BaseModel):
+    priority: list[str] = Limit(default=[], max_length=MAX_LOADS)
+    locks: list[LockAsk] = Limit(default=[], max_length=MAX_LOADS)
+
+
+@app.post("/api/days/{day_id}/dispatch")
+def dispatch(day_id: str, body: DispatchAsk) -> dict:
+    """Replan a day with the dispatcher's priorities and locks, next to the plan without them."""
+    check_day(day_id)
+    day = SCENARIOS[day_id]()
+    locks = tuple(Lock(a.lot, a.truck, a.block, a.reason) for a in body.locks)
+    try:
+        plan = plan_with(day, frozenset(body.priority), locks)
+    except LockRefused as reason:
+        raise HTTPException(422, str(reason))
+    broken = find_lock_problems(plan, tuple((l.lot_id, l.truck_id, l.block) for l in locks))
+    if broken:
+        raise HTTPException(500, f"The plan failed the checker: {'; '.join(broken)}")
+    return {"free": comparison_json(day_id)["optimised"], "controlled": plan_json(day, plan)}
 
 
 # A 6 t truck the dispatcher could hire when one breaks down.

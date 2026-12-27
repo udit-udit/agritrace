@@ -19,6 +19,10 @@ from ortools.sat.python import cp_model
 from .models import Plan, Scenario, Trip
 
 
+class CannotPlan(Exception):
+    """No plan honours the locked trips."""
+
+
 def possible_trips(day: Scenario) -> list[Trip]:
     """Every trip that is legal by itself: window open, truck free, load fits."""
     return [
@@ -54,6 +58,8 @@ def optimise(
     keep_farms: bool = False,
     start: tuple[Trip, ...] = (),
     fair: bool = False,
+    priority: frozenset[str] = frozenset(),
+    locks: tuple[tuple[str, str, int], ...] = (),
 ) -> Plan:
     """Find the best plan. Promised trips must be possible together, as in a repair.
 
@@ -61,6 +67,8 @@ def optimise(
     its truck, time or buyer may change.
     A start is any legal plan to improve on. It is kept if time runs out.
     With fair, the worst served village comes before distance.
+    Priority lots are collected before anything else is counted. A lock is (lot, truck,
+    block) and must happen; the buyer is still chosen here.
     """
     trips = possible_trips(day)
     model = cp_model.CpModel()
@@ -81,6 +89,8 @@ def optimise(
     for truck in day.trucks:
         for block in day.blocks:
             model.add_at_most_one(chosen(lambda t: (t.truck_id, t.block) == (truck.id, block)))
+    for lot_id, truck_id, block in locks:
+        model.add_exactly_one(chosen(lambda t: (t.lot_id, t.truck_id, t.block) == (lot_id, truck_id, block)))
     shortfalls = []
     for buyer in day.buyers:
         load = sum(v * t.mass_kg for v, t in zip(use, trips) if t.buyer_id == buyer.id)
@@ -107,7 +117,11 @@ def optimise(
     # The start, or the promised trips alone, is a legal plan, so there is always a fallback.
     picked = [int(trip in (start or promised)) for trip in trips]
     proven = True
-    goals = [day.requested_kg - collected]
+    goals = []
+    if priority:
+        wanted = sum(lot.mass_kg for lot in day.lots if lot.id in priority)
+        goals.append(wanted - sum(v * t.mass_kg for v, t in zip(use, trips) if t.lot_id in priority))
+    goals.append(day.requested_kg - collected)
     if shortfalls:
         goals.append(sum(shortfalls))
     if promised:
@@ -134,6 +148,9 @@ def optimise(
             model.add_hint(var, value)
         status = solver.solve(model)
         if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            # Without any solution yet, the empty fallback would ignore the locks.
+            if locks and (status == cp_model.INFEASIBLE or goal is goals[0]):
+                raise CannotPlan()
             if status != cp_model.UNKNOWN:
                 raise RuntimeError(f"Solver failed: {solver.status_name(status)}")
             proven = proven and goal is tie_break  # out of time: keep the previous plan
