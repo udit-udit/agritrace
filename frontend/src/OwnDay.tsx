@@ -372,7 +372,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
       </form>
       <p className="note">
         Up to {MOST.farms} truck loads, {MOST.trucks} trucks and {MOST.buyers} buyers. A farm with more straw than the largest truck
-        carries is split into loads. The largest days take up to 15 seconds or so. Your day is kept only in this browser; the server
+        carries is split into loads. The largest days take about 20 seconds. Your day is kept only in this browser; the server
         plans it and forgets it.
       </p>
       <div aria-live="polite">

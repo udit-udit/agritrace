@@ -11,6 +11,7 @@ from math import ceil
 from pydantic import BaseModel, Field, ValidationError
 
 from .baseline import deadline_first, nearest_first
+from .fairness import fair_plan
 from .geo import straight_line_m, trip_table
 from .models import Buyer, Lot, Place, Plan, Scenario, Truck
 from .planner import optimise
@@ -20,6 +21,7 @@ BLOCKS = (1, 2, 3, 4)
 MAX_LOADS, MAX_TRUCKS, MAX_BUYERS = 20, 5, 3
 MAX_KM = 200  # further than this from the yard is almost surely a typing mistake
 SECONDS_PER_GOAL = 3
+FAIR_SECONDS_PER_GOAL = 1  # it starts from the optimised plan, so it needs less
 COLUMNS = ("name", "tonnes", "first_block", "last_block", "latitude", "longitude")
 
 
@@ -96,13 +98,15 @@ def build(day: OwnDay) -> Scenario:
 
 
 def plans(day: Scenario) -> dict[str, Plan]:
-    """All three schedules. The optimiser starts from the better simple one, so it never does worse."""
+    """The three schedules and the fair one. The optimiser starts from the better simple one, so it never does worse."""
     manual, deadline = nearest_first(day), deadline_first(day)
     start = min(manual, deadline, key=lambda plan: plan.missed_kg)
+    best = optimise(day, seconds_per_goal=SECONDS_PER_GOAL, start=start.trips)
     return {
         "manual": manual,
         "deadline": deadline,
-        "optimised": optimise(day, seconds_per_goal=SECONDS_PER_GOAL, start=start.trips),
+        "optimised": best,
+        "fair": fair_plan(day, best, FAIR_SECONDS_PER_GOAL),
     }
 
 

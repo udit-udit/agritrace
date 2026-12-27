@@ -22,8 +22,11 @@ export type Plan = {
   km_per_tonne: number | null;
   buyers: BuyerResult[];
   uncollected_lots: string[];
+  villages: Village[];
   trips: Trip[];
 };
+
+export type Village = { village: string; asked_t: number; served_t: number; share_pct: number };
 
 export type Lot = {
   id: string;
@@ -48,7 +51,7 @@ export const METHODS = { manual: "Manual", deadline: "Deadline first", optimised
 export type Method = keyof typeof METHODS;
 export const METHOD_KEYS = Object.keys(METHODS) as Method[];
 
-export type Comparison = { day: Day } & Record<Method, Plan>;
+export type Comparison = { day: Day; fair: Plan } & Record<Method, Plan>;
 
 export type Breakdown = {
   truck: string;

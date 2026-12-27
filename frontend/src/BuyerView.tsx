@@ -15,7 +15,7 @@ function Fill({ label, result, capacity, minimum }: { label: string; result: Buy
   );
 }
 
-export default function BuyerView({ day, ...plans }: Comparison) {
+export default function BuyerView({ day, fair: _fair, ...plans }: Comparison) {
   return (
     <>
       <h2>What each buyer receives</h2>

@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { type Comparison, lotName, METHOD_KEYS, METHODS, type Method } from "./api";
+import Fairness from "./Fairness";
 import RouteMap from "./RouteMap";
 import TruckGrid from "./TruckGrid";
 import Versus from "./Versus";
 
-export default function ScheduleView({ day, ...plans }: Comparison) {
+export default function ScheduleView({ day, fair, ...plans }: Comparison) {
   const { manual, optimised } = plans;
   const [method, setMethod] = useState<Method>("optimised");
   const [block, setBlock] = useState<number | null>(null);
@@ -37,6 +38,8 @@ export default function ScheduleView({ day, ...plans }: Comparison) {
           ? "The optimised plan is proven best for this model."
           : "The optimised plan is the best found in the time limit."}
       </p>
+
+      <Fairness plans={plans} fair={fair} />
 
       <div className="heading">
         <h2>Who goes where</h2>

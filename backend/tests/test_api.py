@@ -7,7 +7,7 @@ client = TestClient(app)
 
 def test_days_are_listed():
     ids = [day["id"] for day in client.get("/api/days").json()]
-    assert ids == ["five-farms", "sangrur"]
+    assert ids == ["five-farms", "sangrur", "two-trucks"]
 
 
 def test_comparison_reports_uncollected_tonnes_and_travel():

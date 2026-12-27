@@ -1,5 +1,7 @@
 """Simulated planning days. No real farm, buyer or booking is represented."""
 
+from dataclasses import replace
+
 from .geo import trip_table
 from .models import Buyer, Lot, Place, Scenario, Truck
 
@@ -59,4 +61,19 @@ def sangrur_day() -> Scenario:
     )
 
 
-SCENARIOS = {"five-farms": five_farms, "sangrur": sangrur_day}
+def short_of_trucks() -> Scenario:
+    """The Sangrur villages with two trucks, where the fairest plan and the shortest differ.
+
+    Chosen from 60 randomly varied days to show the effect: on 3 of them a fairer plan
+    existed that left no more straw behind.
+    """
+    rows = [(2500, 2, 2), (3900, 3, 4), (5300, 2, 3), (3200, 1, 3), (2000, 2, 2), (4900, 3, 3),
+            (2500, 1, 4), (2100, 2, 4), (4700, 3, 4), (3300, 1, 1), (4300, 3, 3), (3300, 3, 4)]
+    base = sangrur_day()
+    lots = tuple(
+        replace(lot, mass_kg=kg, first_block=first, last_block=last) for lot, (kg, first, last) in zip(base.lots, rows)
+    )
+    return replace(base, name="Two trucks only", lots=lots, trucks=base.trucks[:2])
+
+
+SCENARIOS = {"five-farms": five_farms, "sangrur": sangrur_day, "two-trucks": short_of_trucks}

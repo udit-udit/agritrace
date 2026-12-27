@@ -34,6 +34,10 @@ farmer's confirmed field into truck trips.
   promised pickups are kept where that costs no straw or buyer orders
 - your own day: type in or upload (CSV) farms, trucks and buyers, click the map to place them,
   and get the same three schedules, checked. Nothing is stored on the server
+- village fairness: the share of each village's straw that each plan collects, and a fair
+  plan that raises the worst share without leaving more straw. On the invented "Two trucks
+  only" day the worst village goes from 0% to 54% for 18 km more. That day was chosen to
+  show the effect: it appeared on 3 of 60 randomly varied days
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test

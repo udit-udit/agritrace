@@ -53,12 +53,14 @@ def optimise(
     promised: tuple[Trip, ...] = (),
     keep_farms: bool = False,
     start: tuple[Trip, ...] = (),
+    fair: bool = False,
 ) -> Plan:
     """Find the best plan. Promised trips must be possible together, as in a repair.
 
     With keep_farms, every farm with a promised trip must still be collected, though
     its truck, time or buyer may change.
     A start is any legal plan to improve on. It is kept if time runs out.
+    With fair, the worst served village comes before distance.
     """
     trips = possible_trips(day)
     model = cp_model.CpModel()
@@ -111,6 +113,14 @@ def optimise(
     if promised:
         # Each promised trip that disappears or changes counts as one broken promise.
         goals.append(len(promised) - sum(chosen(lambda t: t in promised)))
+    if fair:
+        # worst is the smallest share, in thousandths, that any village gets.
+        worst = model.new_int_var(0, 1000, "worst_village_share")
+        for village in dict.fromkeys(lot.village for lot in day.lots):
+            lots = {lot.id: lot.mass_kg for lot in day.lots if lot.village == village}
+            served = sum(v * t.mass_kg for v, t in zip(use, trips) if t.lot_id in lots)
+            model.add(1000 * served >= worst * sum(lots.values()))
+        goals.append(1000 - worst)
     goals += [distance, lateness]
     # Give every trip a fixed random number and prefer the lowest total. It has no
     # meaning for the farm, so it comes last and does not affect "proven best".

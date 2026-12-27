@@ -23,6 +23,7 @@ from .baseline import deadline_first, nearest_first
 from .benchmark import RESULTS
 from .buyers import buyer_results
 from .checker import find_problems, find_repair_problems
+from .fairness import fair_plan, village_service
 from .harvest_check import season_check
 from .inspection import FAILED, WAITING, check
 from .models import Place, Plan, Scenario, Trip, Truck
@@ -119,6 +120,7 @@ def plan_json(day: Scenario, plan: Plan) -> dict:
             for buyer in buyer_results(day, plan)
         ],
         "uncollected_lots": [lot.id for lot in day.lots if lot.id not in taken],
+        "villages": village_service(day, plan),
         "trips": [trip_json(trip) for trip in sorted(plan.trips, key=lambda t: (t.block, t.truck_id))],
     }
 
@@ -126,11 +128,13 @@ def plan_json(day: Scenario, plan: Plan) -> dict:
 @lru_cache  # the days never change, so each one is solved once
 def comparison_json(day_id: str) -> dict:
     day = SCENARIOS[day_id]()
+    best = optimise(day)
     return {
         "day": day_json(day),
         "manual": plan_json(day, nearest_first(day)),
         "deadline": plan_json(day, deadline_first(day)),
-        "optimised": plan_json(day, optimise(day)),
+        "optimised": plan_json(day, best),
+        "fair": plan_json(day, fair_plan(day, best)),
     }
 
 
