@@ -41,7 +41,7 @@ from .scenarios import SCENARIOS
 from .straw import as_json as straw_json
 from .supply import daily_capacity_kg, supply
 from .support import results as support_results
-from .weather import RAIN_CHANCE, RAIN_MM, forecast, is_wet
+from .weather import RAIN_CHANCE, RAIN_MM, URL, forecast, is_wet
 from .visits import COLUMNS as VISIT_COLUMNS
 from .visits import visit_rows
 from .stages import FOLDER as PHOTOS
@@ -212,11 +212,13 @@ def shelter_json(day_id: str) -> list[dict]:
 
 @app.get("/api/forecast")
 def rain_forecast() -> dict:
-    """Real forecast for today and tomorrow. days is null when the service cannot be reached."""
+    """Real forecast for today and tomorrow. days is null when the service refuses our server;
+    the page then asks the service itself, at source."""
     days = forecast()
     return {
         "days": None if days is None else [{**day, "wet": is_wet(day)} for day in days],
         "limits": {"chance_pct": RAIN_CHANCE, "mm": RAIN_MM},
+        "source": URL,
     }
 
 

@@ -65,3 +65,13 @@ def test_straw_a_plant_can_take_is_sold_not_stored():
 def test_a_day_without_locations_is_refused():
     assert client.get("/api/days/five-farms/shelter").status_code == 422
     assert len(client.get("/api/days/two-trucks/shelter").json()) == 3
+
+
+def test_the_page_is_told_where_to_ask_when_our_server_is_refused(monkeypatch):
+    def refused():
+        raise OSError("429 Too Many Requests")
+
+    monkeypatch.setattr(weather, "download", refused)
+    body = client.get("/api/forecast").json()
+    assert body["days"] is None
+    assert body["source"].startswith("https://api.open-meteo.com/v1/forecast?latitude=30.25&longitude=75.85")

@@ -330,7 +330,8 @@ later images. See the hectares in each stage with `python -m app.stages`. The
 satellite cannot tell when straw is ready to collect, so the farmer has to confirm it.
 
 The rain forecast comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), which needs no
-key. Only the coordinates of the Sangrur area are sent. We call it rain from a 50% chance and
+key. Only the coordinates of the Sangrur area are sent. If the service refuses our server, the
+visitor's browser asks it directly. We call it rain from a 50% chance and
 2 mm, limits we chose ourselves.
 
 ## Limitations

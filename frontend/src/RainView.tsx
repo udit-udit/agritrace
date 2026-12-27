@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { shortDate, useApi } from "./api";
 
 type Forecast = {
-  days: { date: string; chance_pct: number; mm: number; wet: boolean }[] | null;
+  days: Day[] | null;
   limits: { chance_pct: number; mm: number };
+  source: string;
 };
+type Day = { date: string; chance_pct: number; mm: number; wet: boolean };
 type Outside = { lot: string; village: string; tonnes: number };
 type Row = {
   name: string;
@@ -17,9 +19,34 @@ type Row = {
 
 const total = (loads: Outside[]) => loads.reduce((sum, load) => sum + load.tonnes, 0);
 
+/** The weather service can refuse a shared server, so then the visitor's browser asks it directly. */
+async function askDirectly({ source, limits }: Forecast): Promise<Day[] | null> {
+  try {
+    const reply = await fetch(source, { signal: AbortSignal.timeout(8000) });
+    if (!reply.ok) return null;
+    const { time, precipitation_probability_max: chance, precipitation_sum: mm } = (await reply.json()).daily;
+    const days = (time as string[])
+      .map((date, n) => ({ date, chance_pct: chance[n], mm: mm[n], wet: chance[n] >= limits.chance_pct && mm[n] >= limits.mm }))
+      .filter((day) => day.chance_pct !== null && day.mm !== null);
+    return days.length ? days : null;
+  } catch {
+    return null;
+  }
+}
+
 /** A real forecast, and what to get under cover today if it is going to rain. */
 export default function RainView({ dayId }: { dayId: string }) {
-  const { data, error } = useApi<Forecast>("/api/forecast");
+  const { data: served, error } = useApi<Forecast>("/api/forecast");
+  const [data, setData] = useState<Forecast | null>(null);
+  useEffect(() => {
+    if (!served) return;
+    if (served.days) return setData(served);
+    let left = false;
+    askDirectly(served).then((days) => !left && setData({ ...served, days }));
+    return () => {
+      left = true;
+    };
+  }, [served]);
   const [pretend, setPretend] = useState(false);
   if (error) return <p role="alert">Could not load the forecast. {error}.</p>;
   if (!data) return <p role="status">Asking for the forecast…</p>;
