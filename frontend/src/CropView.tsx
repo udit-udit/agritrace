@@ -6,6 +6,7 @@ import FieldHistory from "./FieldHistory";
 import HarvestCheck from "./HarvestCheck";
 import PickupForm, { loadsFor, type PickupAsk } from "./PickupForm";
 import PickupPlan from "./PickupPlan";
+import { keepList, savedList } from "./savedList";
 import SupplyView from "./SupplyView";
 
 const SECONDS_PER_IMAGE = 1.5;
@@ -31,13 +32,17 @@ export default function CropView() {
 }
 
 function CropSeason({ crops }: { crops: Crops }) {
-  const [image, setImage] = useState(() => busiest(crops));
+  // The list belongs to one image date, because each request is checked against that image.
+  const [list, setList] = useState(() => savedList(crops));
+  // Come back to the date of a saved list, so its fields and plan match the map.
+  const [image, setImage] = useState(() => {
+    const at = crops.images.findIndex((shot) => shot.date === list.date);
+    return list.requests.length && at >= 0 ? at : busiest(crops);
+  });
   const [chosen, setChosen] = useState(() => example(crops));
   const [only, setOnly] = useState<Stage | null>(null);
   const [colours, setColours] = useState(true);
   const [playing, setPlaying] = useState(false);
-  // The list belongs to one image date, because each request is checked against that image.
-  const [list, setList] = useState<{ date: string; requests: PickupAsk[] }>({ date: "", requests: [] });
   const lastImage = crops.images.length - 1;
   const { date, hazy, hectares } = crops.images[image];
 
@@ -47,6 +52,8 @@ function CropSeason({ crops }: { crops: Crops }) {
     const timer = setTimeout(() => setImage(image + 1), SECONDS_PER_IMAGE * 1000);
     return () => clearTimeout(timer);
   }, [playing, image, lastImage]);
+
+  useEffect(() => keepList(list), [list]);
 
   const field = crops.fields.find((f) => f.id === chosen)!;
   const listed = list.date === date ? list.requests : [];
@@ -154,7 +161,7 @@ function CropSeason({ crops }: { crops: Crops }) {
         </aside>
       </div>
 
-      {list.requests.length > 0 && <PickupPlan date={list.date} requests={list.requests} onRemove={removeRequest} onRecord={recordInspection} />}
+      {list.requests.length > 0 && <PickupPlan date={list.date} requests={list.requests} onRemove={removeRequest} onRecord={recordInspection} onClear={() => setList({ date: "", requests: [] })} />}
 
       <SupplyView rows={crops.supply} perDay={crops.buyer_t_per_day} />
 

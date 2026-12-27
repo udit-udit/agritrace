@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { type Comparison, useApi } from "./api";
 import BenchmarkView from "./BenchmarkView";
 import BreakdownView from "./BreakdownView";
@@ -10,8 +10,19 @@ import ScheduleView from "./ScheduleView";
 const VIEWS = { schedule: "Schedule", own: "Your own day", breakdown: "Truck breakdown", buyers: "Buyers", crops: "Crop map", benchmark: "500-day test" };
 type View = keyof typeof VIEWS;
 
+/** The tab named in the address, as in /#crops, so each one can be linked and survives a refresh. */
+const fromAddress = (): View => {
+  const name = window.location.hash.slice(1);
+  return Object.hasOwn(VIEWS, name) ? (name as View) : "schedule";
+};
+
 export default function App() {
-  const [view, setView] = useState<View>("schedule");
+  const [view, setView] = useState<View>(fromAddress);
+  useEffect(() => {
+    const follow = () => setView(fromAddress()); // the Back and Forward buttons
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
   const [dayId, setDayId] = useState("sangrur");
   const days = useApi<{ id: string; name: string }[]>("/api/days");
   const { data, error } = useApi<Comparison>(`/api/days/${dayId}/comparison`);
@@ -27,7 +38,7 @@ export default function App() {
       </header>
       <nav aria-label="Views">
         {(Object.keys(VIEWS) as View[]).map((key) => (
-          <button key={key} aria-pressed={view === key} onClick={() => setView(key)}>
+          <button key={key} aria-pressed={view === key} onClick={() => (window.location.hash = key)}>
             {VIEWS[key]}
           </button>
         ))}

@@ -18,10 +18,11 @@ type Props = {
   requests: PickupAsk[];
   onRemove: (field: string) => void;
   onRecord: (field: string, record: Partial<PickupAsk>) => void;
+  onClear: () => void;
 };
 
 /** The dispatcher's side: which truck collects each confirmed field, and what is left. */
-export default function PickupPlan({ date, requests, onRemove, onRecord }: Props) {
+export default function PickupPlan({ date, requests, onRemove, onRecord, onClear }: Props) {
   const body = JSON.stringify({ date, requests });
   const [answer, setAnswer] = useState<{ body: string; result?: Result; error?: string }>({ body: "" });
 
@@ -70,7 +71,13 @@ export default function PickupPlan({ date, requests, onRemove, onRecord }: Props
             </button>
           </li>
         ))}
+        {requests.length > 1 && (
+          <li>
+            <button onClick={onClear}>Clear the list</button>
+          </li>
+        )}
       </ul>
+      <p className="note">The list is kept in this browser, so it is still here after a refresh.</p>
       {error ? (
         <p role="alert">{error}.</p>
       ) : !result ? (

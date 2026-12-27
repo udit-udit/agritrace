@@ -46,6 +46,7 @@ farmer's confirmed field into truck trips.
 - a web API (FastAPI) that returns all three schedules for a day as JSON, and the crop
   stages, field histories and satellite photos
 - pickup requests from the crop map, with a truck plan and a trip sheet for drivers
+- each tab has its own link, and the pickup list is kept in the browser across a refresh
 - a list of farmers to visit, a view of straw against buyer capacity, and a check of how
   often "maturing" fields were soon cut
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
