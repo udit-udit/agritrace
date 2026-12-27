@@ -31,6 +31,8 @@ from .report import km_per_tonne
 from .scenarios import SCENARIOS
 from .straw import as_json as straw_json
 from .supply import daily_capacity_kg, supply
+from .visits import COLUMNS as VISIT_COLUMNS
+from .visits import visit_rows
 from .stages import FOLDER as PHOTOS
 from .stages import MAX_HAZE, STAGES, load_season, season_stages
 
@@ -289,6 +291,25 @@ def crop_photo(day: str) -> FileResponse:
     return FileResponse(PHOTOS / f"{day}.jpg", headers={"Cache-Control": "public, max-age=86400"})
 
 
+def csv_file(name: str, columns, rows) -> Response:
+    sheet = io.StringIO()
+    writer = csv.writer(sheet)
+    writer.writerow(columns)
+    writer.writerows(rows)
+    return Response(
+        sheet.getvalue(), media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="{name}"'}
+    )
+
+
+@app.get("/api/crops/visits/{day}.csv")
+def visit_list(day: str) -> Response:
+    """Fields marked maturing on an image date, largest first: farmers to ask."""
+    season = load_season()
+    if day not in season.dates:
+        raise HTTPException(404, f"No satellite image for {day}")
+    return csv_file(f"farmer-visits-{day}.csv", VISIT_COLUMNS, visit_rows(season, season_stages(), day))
+
+
 class PickupAsk(BaseModel):
     field: str = Limit(max_length=10)
     confirmed: bool = False
@@ -342,20 +363,14 @@ def trip_sheet(body: PickupAsks) -> Response:
     result = planned_pickups(body)
     places = {lot["id"]: lot["place"] for lot in result["day"]["lots"]}
     buyers = {buyer["id"]: buyer["name"] for buyer in result["day"]["buyers"]}
-    sheet = io.StringIO()
-    rows = csv.writer(sheet)
-    rows.writerow(TRIP_SHEET_COLUMNS)
+    rows = []
     for trip in result["plan"]["trips"]:  # already in block and truck order
         place = places[trip["lot"]]
-        rows.writerow([
+        rows.append([
             trip["block"], trip["truck"], trip["lot"], trip["tonnes"],
             round(place["lat"], 5), round(place["lon"], 5), buyers[trip["buyer"]], trip["km"],
         ])
-    return Response(
-        sheet.getvalue(),
-        media_type="text/csv",
-        headers={"Content-Disposition": f'attachment; filename="trip-sheet-{body.date}.csv"'},
-    )
+    return csv_file(f"trip-sheet-{body.date}.csv", TRIP_SHEET_COLUMNS, rows)
 
 
 # Serve the built web page too, so one server and one link are enough.

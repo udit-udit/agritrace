@@ -115,6 +115,18 @@ function CropSeason({ crops }: { crops: Crops }) {
         </label>
       </div>
 
+      {hectares.maturing > 0 && (
+        <p className="visits">
+          <a className="download" href={`/api/crops/visits/${date}.csv`} download>
+            Download farmer visit list (CSV)
+          </a>{" "}
+          <small>
+            {crops.fields.filter((f) => f.stages[image] === "maturing").length.toLocaleString("en-IN")} maturing fields, largest first.
+            A satellite sign only: ask the farmer.
+          </small>
+        </p>
+      )}
+
       <div className="crops">
         <CropMap crops={crops} image={image} only={only} colours={colours} chosen={chosen} onChoose={setChosen} />
         <aside aria-live="polite">
