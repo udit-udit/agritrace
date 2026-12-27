@@ -100,6 +100,10 @@ farmer's confirmed field into truck trips.
 - each tab has its own link, and the pickup list is kept in the browser across a refresh
 - a list of farmers to visit, a view of straw against buyer capacity, and a check of how
   often "maturing" fields were soon cut
+- the whole site in English, Hindi or Punjabi, switched in the top bar and remembered for the
+  next visit. The translations are in one file,
+  [words.txt](frontend/src/words.txt), one line per sentence. A sentence without a
+  translation stays in English, and so do the CSV files
 - an independent checker that rejects any schedule breaking a window, truck or buyer limit
 - ten real satellite images of farmland near Sangrur, September to December 2026, and
   2,126 field outlines found in them with a watershed
@@ -359,6 +363,7 @@ visitor's browser asks it directly. We call a part of the day wet from a 50% cha
 
 ## Limitations
 
+- The Hindi and Punjabi were written with AI help and have not been checked by a native speaker.
 - Farms in the planning days, trucks, buyers, the yard and all bookings are invented. No
   real farmer or buyer has used this.
 - Crop stages and field outlines have not been checked on the ground. All fields are treated

@@ -13,6 +13,7 @@ import { WithoutIfBroken } from "./Scene";
 import ScheduleView from "./ScheduleView";
 import SideMenu, { type MenuGroup } from "./SideMenu";
 import SupportView from "./SupportView";
+import { type Language, LANGUAGES, savedLanguage, speak } from "./translate";
 
 const Stairs = lazy(() => import("./Stairs"));
 const ROOM_FOR_STAIRS = "(min-width: 80rem)"; // the same width as .pole in style.css
@@ -76,6 +77,8 @@ export default function App() {
     wide.addEventListener("change", follow);
     return () => wide.removeEventListener("change", follow);
   }, []);
+  const [language, setLanguage] = useState<Language>(savedLanguage);
+  useEffect(() => void speak(language), [language]);
   const days = useApi<{ id: string; name: string }[]>("/api/days");
   const { data, error } = useApi<Comparison>(`/api/days/${dayId}/comparison`);
 
@@ -112,6 +115,16 @@ export default function App() {
             </select>
           </label>
         )}
+        <label className="day language">
+          <span>Language</span>
+          <select value={language} translate="no" onChange={(event) => setLanguage(event.target.value as Language)}>
+            {Object.entries(LANGUAGES).map(([key, name]) => (
+              <option key={key} value={key} lang={key}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
         <span className="tag">{view === "crops" ? "Real satellite images" : view === "own" ? "Your numbers" : "Simulated data"}</span>
       </header>
       <main key={view}>

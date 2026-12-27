@@ -1,0 +1,989 @@
+@ = Sunam | सुनाम | ਸੁਨਾਮ
+@ = Longowal | लोंगोवाल | ਲੌਂਗੋਵਾਲ
+@ = Dhuri | धूरी | ਧੂਰੀ
+@ = Bhawanigarh | भवानीगढ़ | ਭਵਾਨੀਗੜ੍ਹ
+@ = Dirba | दिड़बा | ਦਿੜ੍ਹਬਾ
+@ = Sangrur | संगरूर | ਸੰਗਰੂਰ
+@ = Punjab | पंजाब | ਪੰਜਾਬ
+@ = Pellet plant | पेलेट प्लांट | ਪੈਲੇਟ ਪਲਾਂਟ
+@ = Board mill | बोर्ड मिल | ਬੋਰਡ ਮਿੱਲ
+@ = Power plant | बिजली प्लांट | ਬਿਜਲੀ ਪਲਾਂਟ
+@ = Biogas plant | बायोगैस प्लांट | ਬਾਇਓਗੈਸ ਪਲਾਂਟ
+@ = Straw bank | पराली बैंक | ਪਰਾਲੀ ਬੈਂਕ
+@ = Sangrur Machinery Pool | संगरूर मशीनरी पूल | ਸੰਗਰੂਰ ਮਸ਼ੀਨਰੀ ਪੂਲ
+@ = Sunam Farm Services | सुनाम फ़ार्म सर्विसेज़ | ਸੁਨਾਮ ਫ਼ਾਰਮ ਸਰਵਿਸਿਜ਼
+@ = Dhuri Growers' Group | धूरी किसान समूह | ਧੂਰੀ ਕਿਸਾਨ ਗਰੁੱਪ
+@ = Bhawanigarh Hiring Centre | भवानीगढ़ हायरिंग सेंटर | ਭਵਾਨੀਗੜ੍ਹ ਹਾਇਰਿੰਗ ਸੈਂਟਰ
+@ = Longowal Village Society | लोंगोवाल ग्राम समिति | ਲੌਂਗੋਵਾਲ ਪਿੰਡ ਸਭਾ
+@ = Dirba Straw Works | दिड़बा स्ट्रॉ वर्क्स | ਦਿੜ੍ਹਬਾ ਸਟਰਾਅ ਵਰਕਸ
+@ = Small square baler | छोटा चौकोर बेलर | ਛੋਟਾ ਚੌਰਸ ਬੇਲਰ
+@ = Large square baler | बड़ा चौकोर बेलर | ਵੱਡਾ ਚੌਰਸ ਬੇਲਰ
+@ = Round baler with raker | रेकर सहित गोल बेलर | ਰੇਕਰ ਸਮੇਤ ਗੋਲ ਬੇਲਰ
+@ = Round baler | गोल बेलर | ਗੋਲ ਬੇਲਰ
+@ = Jan | जनवरी | ਜਨਵਰੀ
+@ = Feb | फ़रवरी | ਫ਼ਰਵਰੀ
+@ = Mar | मार्च | ਮਾਰਚ
+@ = Apr | अप्रैल | ਅਪ੍ਰੈਲ
+@ = May | मई | ਮਈ
+@ = Jun | जून | ਜੂਨ
+@ = Jul | जुलाई | ਜੁਲਾਈ
+@ = Aug | अगस्त | ਅਗਸਤ
+@ = Sep | सितंबर | ਸਤੰਬਰ
+@ = Sept | सितंबर | ਸਤੰਬਰ
+@ = Oct | अक्टूबर | ਅਕਤੂਬਰ
+@ = Nov | नवंबर | ਨਵੰਬਰ
+@ = Dec | दिसंबर | ਦਸੰਬਰ
+@ = Monday | सोमवार | ਸੋਮਵਾਰ
+@ = Tuesday | मंगलवार | ਮੰਗਲਵਾਰ
+@ = Wednesday | बुधवार | ਬੁੱਧਵਾਰ
+@ = Thursday | गुरुवार | ਵੀਰਵਾਰ
+@ = Friday | शुक्रवार | ਸ਼ੁੱਕਰਵਾਰ
+@ = Saturday | शनिवार | ਸ਼ਨੀਵਾਰ
+@ = Sunday | रविवार | ਐਤਵਾਰ
+@ = Mon | सोम | ਸੋਮ
+@ = Tue | मंगल | ਮੰਗਲ
+@ = Wed | बुध | ਬੁੱਧ
+@ = Thu | गुरु | ਵੀਰ
+@ = Fri | शुक्र | ਸ਼ੁੱਕਰ
+@ = Sat | शनि | ਸ਼ਨੀ
+@ = Sun | रवि | ਐਤ
+@ = Buyer depot | खरीदार डिपो | ਖਰੀਦਦਾਰ ਡਿਪੂ
+@ = SPARE | अतिरिक्त ट्रक | ਵਾਧੂ ਟਰੱਕ
+@ = Farm | खेत | ਖੇਤ
+@ = Buyer | खरीदार | ਖਰੀਦਦਾਰ
+
+The bar, the menu and the days
+Menu | मेनू | ਮੀਨੂ
+Pages | पेज | ਪੰਨੇ
+Language | भाषा | ਭਾਸ਼ਾ
+Example day | उदाहरण का दिन | ਮਿਸਾਲ ਦਾ ਦਿਨ
+AgriTrace, first page | AgriTrace, पहला पेज | AgriTrace, ਪਹਿਲਾ ਪੰਨਾ
+AgriTrace | AgriTrace | AgriTrace
+Simulated data | काल्पनिक आँकड़े | ਕਾਲਪਨਿਕ ਅੰਕੜੇ
+Real satellite images | असली सैटेलाइट तस्वीरें | ਅਸਲੀ ਸੈਟੇਲਾਈਟ ਤਸਵੀਰਾਂ
+Your numbers | आपके आँकड़े | ਤੁਹਾਡੇ ਅੰਕੜੇ
+Five farms | पाँच खेत | ਪੰਜ ਖੇਤ
+@ day | @ का दिन | @ ਦਾ ਦਿਨ
+Two trucks only | सिर्फ़ दो ट्रक | ਸਿਰਫ਼ ਦੋ ਟਰੱਕ
+Four plants, moisture limits | चार प्लांट, नमी की सीमा | ਚਾਰ ਪਲਾਂਟ, ਨਮੀ ਦੀ ਹੱਦ
+The plan | योजना | ਯੋਜਨਾ
+Schedule | समय-सारणी | ਸਮਾਂ-ਸਾਰਣੀ
+Who collects what, and when | कौन, क्या और कब उठाएगा | ਕੌਣ, ਕੀ ਅਤੇ ਕਦੋਂ ਚੁੱਕੇਗਾ
+Buyers | खरीदार | ਖਰੀਦਦਾਰ
+What each plant receives | हर प्लांट को क्या मिलता है | ਹਰ ਪਲਾਂਟ ਨੂੰ ਕੀ ਮਿਲਦਾ ਹੈ
+#-day test | #-दिन की जाँच | #-ਦਿਨਾਂ ਦੀ ਜਾਂਚ
+Proof over many days | कई दिनों का सबूत | ਕਈ ਦਿਨਾਂ ਦਾ ਸਬੂਤ
+When the day changes | जब दिन बदल जाए | ਜਦੋਂ ਦਿਨ ਬਦਲ ਜਾਵੇ
+Truck breakdown | ट्रक खराब | ਟਰੱਕ ਖਰਾਬ
+Repair a broken plan | बिगड़ी योजना सुधारें | ਵਿਗੜੀ ਯੋਜਨਾ ਸੁਧਾਰੋ
+Rain | बारिश | ਮੀਂਹ
+The week ahead, and storage | आने वाला हफ़्ता और भंडारण | ਆਉਣ ਵਾਲਾ ਹਫ਼ਤਾ ਅਤੇ ਭੰਡਾਰਨ
+Dispatcher | डिस्पैचर | ਡਿਸਪੈਚਰ
+Put a farm first or lock it | किसी खेत को पहले रखें या पक्का करें | ਕਿਸੇ ਖੇਤ ਨੂੰ ਪਹਿਲਾਂ ਰੱਖੋ ਜਾਂ ਪੱਕਾ ਕਰੋ
+Extra truck or baler | अतिरिक्त ट्रक या बेलर | ਵਾਧੂ ਟਰੱਕ ਜਾਂ ਬੇਲਰ
+How much more it earns | इससे कितनी ज़्यादा कमाई | ਇਸ ਨਾਲ ਕਿੰਨੀ ਵੱਧ ਕਮਾਈ
+In the field | खेत में | ਖੇਤ ਵਿੱਚ
+Request a pickup | पराली उठवाएँ | ਪਰਾਲੀ ਚੁਕਵਾਓ
+For farmers, in four steps | किसानों के लिए, चार चरणों में | ਕਿਸਾਨਾਂ ਲਈ, ਚਾਰ ਕਦਮਾਂ ਵਿੱਚ
+Crop map | फ़सल का नक्शा | ਫ਼ਸਲ ਦਾ ਨਕਸ਼ਾ
+Harvest seen from space | अंतरिक्ष से दिखती कटाई | ਪੁਲਾੜ ਤੋਂ ਦਿਸਦੀ ਵਾਢੀ
+Hire a baler | बेलर किराए पर लें | ਬੇਲਰ ਕਿਰਾਏ 'ਤੇ ਲਓ
+Prices, places and free times | दाम, जगह और खाली समय | ਭਾਅ, ਥਾਂ ਅਤੇ ਖਾਲੀ ਸਮਾਂ
+Try it | खुद आज़माएँ | ਆਪ ਅਜ਼ਮਾਓ
+Your own day | आपका अपना दिन | ਤੁਹਾਡਾ ਆਪਣਾ ਦਿਨ
+Plan your farms and trucks | अपने खेत और ट्रक की योजना | ਆਪਣੇ ਖੇਤਾਂ ਅਤੇ ਟਰੱਕਾਂ ਦੀ ਯੋਜਨਾ
+
+Short words and units
+# acres | # एकड़ | # ਏਕੜ
+acres | एकड़ | ਏਕੜ
+hectares | हेक्टेयर | ਹੈਕਟੇਅਰ
+# ha | # हेक्टेयर | # ਹੈਕਟੇਅਰ
+# day | # दिन | # ਦਿਨ
+# days | # दिन | # ਦਿਨ
+In # days | # दिनों में | # ਦਿਨਾਂ ਵਿੱਚ
+In a week | एक हफ़्ते में | ਇੱਕ ਹਫ਼ਤੇ ਵਿੱਚ
+# km | # किमी | # ਕਿਮੀ
+km | किमी | ਕਿਮੀ
+# mm | # मिमी | # ਮਿਮੀ
+# of # | #2 में से #1 | #2 ਵਿੱਚੋਂ #1
+# of # t | #2 में से #1 टन | #2 ਵਿੱਚੋਂ #1 ਟਨ
+# t | # टन | # ਟਨ
+about # t | करीब # टन | ਲਗਭਗ # ਟਨ
+# t an hour | # टन प्रति घंटा | # ਟਨ ਪ੍ਰਤੀ ਘੰਟਾ
+# t free | # टन खाली | # ਟਨ ਖਾਲੀ
+# t left | # टन बचा | # ਟਨ ਬਚੀ
+# t loaded | # टन लदा वज़न | # ਟਨ ਲੱਦਿਆ ਵਜ਼ਨ
+# t short | # टन कम | # ਟਨ ਘੱਟ
+# t sold | # टन बिका | # ਟਨ ਵਿਕੀ
+# t too much | # टन ज़्यादा | # ਟਨ ਵੱਧ
+# t more straw sold | # टन ज़्यादा पराली बिकी | # ਟਨ ਵੱਧ ਪਰਾਲੀ ਵਿਕੀ
+# t of straw at risk | # टन पराली खतरे में | # ਟਨ ਪਰਾਲੀ ਖਤਰੇ ਵਿੱਚ
+# t scheduled, # t left | # टन तय, # टन बचा | # ਟਨ ਤੈਅ, # ਟਨ ਬਚੀ
+# t to @ | # टन, @ को | # ਟਨ, @ ਨੂੰ
+# t with @ in block # | # टन, @ से, ब्लॉक #2 में | # ਟਨ, @ ਨਾਲ, ਬਲਾਕ #2 ਵਿੱਚ
+# t below its minimum | न्यूनतम से # टन कम | ਘੱਟੋ-ਘੱਟ ਤੋਂ # ਟਨ ਘੱਟ
+# t if rain delays a week | बारिश से एक हफ़्ता देर हो तो # टन | ਮੀਂਹ ਨਾਲ ਹਫ਼ਤਾ ਦੇਰੀ ਹੋਵੇ ਤਾਂ # ਟਨ
+# to # | # से # | # ਤੋਂ #
+# to # t | # से # टन | # ਤੋਂ # ਟਨ
+#% range # to # t | #% दायरा # से # टन | #% ਦਾਇਰਾ # ਤੋਂ # ਟਨ
+#% chance | #% संभावना | #% ਸੰਭਾਵਨਾ
+#% full | #% भरा | #% ਭਰਿਆ
+# trips today | आज # चक्कर | ਅੱਜ # ਗੇੜੇ
+# trip in the repaired plan | सुधारी योजना में # चक्कर | ਸੁਧਾਰੀ ਯੋਜਨਾ ਵਿੱਚ # ਗੇੜਾ
+# trips in the repaired plan | सुधारी योजना में # चक्कर | ਸੁਧਾਰੀ ਯੋਜਨਾ ਵਿੱਚ # ਗੇੜੇ
+# trips, # t, # km | # चक्कर, # टन, # किमी | # ਗੇੜੇ, # ਟਨ, # ਕਿਮੀ
+# km driven, # km a tonne | # किमी चला, प्रति टन # किमी | # ਕਿਮੀ ਚੱਲਿਆ, ਪ੍ਰਤੀ ਟਨ # ਕਿਮੀ
+# km of driving for each tonne. | हर टन पर # किमी का सफ़र। | ਹਰ ਟਨ 'ਤੇ # ਕਿਮੀ ਦਾ ਸਫ਼ਰ।
+INR # | ₹# | ₹#
++INR # | +₹# | +₹#
+−INR # | −₹# | −₹#
+INR # an hour | ₹# प्रति घंटा | ₹# ਪ੍ਰਤੀ ਘੰਟਾ
+INR # a tonne less # of costs | ₹# प्रति टन, खर्च ₹# घटाकर | ₹# ਪ੍ਰਤੀ ਟਨ, ਖਰਚਾ ₹# ਘਟਾ ਕੇ
+INR # for # h of baling, INR # for the drive | #2 घंटे की बेलिंग के ₹#1, आने-जाने के ₹#3 | #2 ਘੰਟੇ ਦੀ ਬੇਲਿੰਗ ਦੇ ₹#1, ਆਉਣ-ਜਾਣ ਦੇ ₹#3
+earns INR #, hire INR # | कमाई ₹#, किराया ₹# | ਕਮਾਈ ₹#, ਕਿਰਾਇਆ ₹#
+Block | ब्लॉक | ਬਲਾਕ
+Block # | ब्लॉक # | ਬਲਾਕ #
+Blocks | ब्लॉक | ਬਲਾਕ
+Block , hours # to # | ब्लॉक , घंटे # से # | ਬਲਾਕ , ਘੰਟੇ # ਤੋਂ #
+Block #, hours # to # | ब्लॉक #, घंटे # से # | ਬਲਾਕ #, ਘੰਟੇ # ਤੋਂ #
+hours # to # | घंटे # से # | ਘੰਟੇ # ਤੋਂ #
+Block #, @ to @ | ब्लॉक #, @ से @ | ਬਲਾਕ #, @ ਤੋਂ @
+Block for @ | @ का ब्लॉक | @ ਦਾ ਬਲਾਕ
+Time | समय | ਸਮਾਂ
+Date | तारीख | ਤਾਰੀਖ
+Day | दिन | ਦਿਨ
+Day # | दिन # | ਦਿਨ #
+Week | हफ़्ता | ਹਫ਼ਤਾ
+Today | आज | ਅੱਜ
+Tomorrow | कल | ਭਲਕੇ
+Today, @ | आज, @ | ਅੱਜ, @
+Tomorrow, @ | कल, @ | ਭਲਕੇ, @
+Today, @ (rain) | आज, @ (बारिश) | ਅੱਜ, @ (ਮੀਂਹ)
+Tomorrow, @ (rain) | कल, @ (बारिश) | ਭਲਕੇ, @ (ਮੀਂਹ)
+@ (rain) | @ (बारिश) | @ (ਮੀਂਹ)
+Today, @: hour by hour | आज, @: घंटे-घंटे का हाल | ਅੱਜ, @: ਘੰਟੇ-ਘੰਟੇ ਦਾ ਹਾਲ
+Tomorrow, @: hour by hour | कल, @: घंटे-घंटे का हाल | ਭਲਕੇ, @: ਘੰਟੇ-ਘੰਟੇ ਦਾ ਹਾਲ
+@: hour by hour | @: घंटे-घंटे का हाल | @: ਘੰਟੇ-ਘੰਟੇ ਦਾ ਹਾਲ
+Morning | सुबह | ਸਵੇਰ
+Early morning | तड़के | ਤੜਕੇ
+Late morning | दोपहर से पहले | ਦੁਪਹਿਰ ਤੋਂ ਪਹਿਲਾਂ
+Afternoon | दोपहर | ਦੁਪਹਿਰ
+Late afternoon | दोपहर बाद | ਦੁਪਹਿਰ ਬਾਅਦ
+Evening | शाम | ਸ਼ਾਮ
+Night before | पिछली रात | ਪਿਛਲੀ ਰਾਤ
+All day | पूरा दिन | ਸਾਰਾ ਦਿਨ
+Now | अब | ਹੁਣ
+Before | पहले | ਪਹਿਲਾਂ
+Truck | ट्रक | ਟਰੱਕ
+Trucks | ट्रक | ਟਰੱਕ
+Truck #, tonnes | ट्रक #, टन | ਟਰੱਕ #, ਟਨ
+Spare truck | अतिरिक्त ट्रक | ਵਾਧੂ ਟਰੱਕ
+Baler | बेलर | ਬੇਲਰ
+Baler # | बेलर # | ਬੇਲਰ #
+Buyer | खरीदार | ਖਰੀਦਦਾਰ
+Plant | प्लांट | ਪਲਾਂਟ
+Farm | खेत | ਖੇਤ
+Village | गाँव | ਪਿੰਡ
+Villages | गाँव | ਪਿੰਡ
+Farm or village | खेत या गाँव | ਖੇਤ ਜਾਂ ਪਿੰਡ
+Farm name | खेत का नाम | ਖੇਤ ਦਾ ਨਾਮ
+Buyer name | खरीदार का नाम | ਖਰੀਦਦਾਰ ਦਾ ਨਾਮ
+Yard | यार्ड | ਯਾਰਡ
+Load | लोड | ਲੋਡ
+Load @ | लोड @ | ਲੋਡ @
+Bales | गांठें | ਗੰਢਾਂ
+Tonnes | टन | ਟਨ
+Moisture | नमी | ਨਮੀ
+Moisture % | नमी % | ਨਮੀ %
+Moisture (NDMI) | नमी (NDMI) | ਨਮੀ (NDMI)
+Greenness | हरियाली | ਹਰਿਆਲੀ
+Greenness (NDVI) | हरियाली (NDVI) | ਹਰਿਆਲੀ (NDVI)
+Latitude | अक्षांश | ਅਕਸ਼ਾਂਸ਼
+Longitude | देशांतर | ਦੇਸ਼ਾਂਤਰ
+Chance | संभावना | ਸੰਭਾਵਨਾ
+Worth | कीमत | ਕੀਮਤ
+Option | विकल्प | ਵਿਕਲਪ
+Unit | इकाई | ਇਕਾਈ
+Stage | अवस्था | ਅਵਸਥਾ
+Alert | चेतावनी | ਚੇਤਾਵਨੀ
+Both | दोनों | ਦੋਵੇਂ
+Before the day starts. The flag is all # t. | दिन शुरू होने से पहले। झंडा यानी पूरे # टन। | ਦਿਨ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ। ਝੰਡਾ ਭਾਵ ਪੂਰੇ # ਟਨ।
+After block #. The flag is all # t. | ब्लॉक # के बाद। झंडा यानी पूरे # टन। | ਬਲਾਕ # ਤੋਂ ਬਾਅਦ। ਝੰਡਾ ਭਾਵ ਪੂਰੇ # ਟਨ।
+End of the day. The flag is all # t. | दिन खत्म। झंडा यानी पूरे # टन। | ਦਿਨ ਖਤਮ। ਝੰਡਾ ਭਾਵ ਪੂਰੇ # ਟਨ।
+none | कोई नहीं | ਕੋਈ ਨਹੀਂ
+short | कम | ਘੱਟ
+order met | ऑर्डर पूरा | ਆਰਡਰ ਪੂਰਾ
+Back | पीछे | ਪਿੱਛੇ
+Cancel | रद्द करें | ਰੱਦ ਕਰੋ
+Remove | हटाएँ | ਹਟਾਓ
+Remove @ | @ हटाएँ | @ ਹਟਾਓ
+Remove @ (simulated) | @ (काल्पनिक) हटाएँ | @ (ਕਾਲਪਨਿਕ) ਹਟਾਓ
+Remove truck # | ट्रक # हटाएँ | ਟਰੱਕ # ਹਟਾਓ
+Remove field @ | खेत @ हटाएँ | ਖੇਤ @ ਹਟਾਓ
+Clear all | सब हटाएँ | ਸਭ ਹਟਾਓ
+Clear the list | सूची खाली करें | ਸੂਚੀ ਖਾਲੀ ਕਰੋ
+Pause | रोकें | ਰੋਕੋ
+Smaller | छोटा करें | ਛੋਟਾ ਕਰੋ
+Larger | बड़ा करें | ਵੱਡਾ ਕਰੋ
+Zoom in | पास से देखें | ਨੇੜਿਓਂ ਦੇਖੋ
+Zoom out | दूर से देखें | ਦੂਰੋਂ ਦੇਖੋ
+Zoom to this trip | इस चक्कर को पास से देखें | ਇਸ ਗੇੜੇ ਨੂੰ ਨੇੜਿਓਂ ਦੇਖੋ
+Full screen | पूरी स्क्रीन | ਪੂਰੀ ਸਕਰੀਨ
+Show everything | सब दिखाएँ | ਸਭ ਦਿਖਾਓ
+Free | खाली | ਖਾਲੀ
+Taken | बुक है | ਬੁੱਕ ਹੈ
+From | कब से | ਕਦੋਂ ਤੋਂ
+For | कितने समय | ਕਿੰਨਾ ਸਮਾਂ
+Hire | किराया | ਕਿਰਾਇਆ
+Fair | निष्पक्ष | ਨਿਰਪੱਖ
+Manual | हाथ से बनी | ਹੱਥੀਂ ਬਣੀ
+Deadline first | समय-सीमा पहले | ਸਮਾਂ-ਸੀਮਾ ਪਹਿਲਾਂ
+Optimised | सर्वोत्तम | ਸਰਵੋਤਮ
+Collected | उठाई गई | ਚੁੱਕੀ ਗਈ
+Not collected | नहीं उठी | ਨਹੀਂ ਚੁੱਕੀ
+Asked | माँग | ਮੰਗ
+Sold | बिकी | ਵਿਕੀ
+Dry | सूखा | ਸੁੱਕਾ
+Changed | बदला | ਬਦਲਿਆ
+Finished | पूरा हुआ | ਪੂਰਾ ਹੋਇਆ
+Waiting | इंतज़ार में | ਉਡੀਕ ਵਿੱਚ
+Helping | मदद में | ਮਦਦ ਵਿੱਚ
+Running | चालू | ਚਾਲੂ
+Broken down | खराब | ਖਰਾਬ
+Unknown | पता नहीं | ਪਤਾ ਨਹੀਂ
+Unknown, hazy | पता नहीं, धुंध | ਪਤਾ ਨਹੀਂ, ਧੁੰਦ
+Growing | बढ़ रही | ਵਧ ਰਹੀ
+Maturing | पक रही | ਪੱਕ ਰਹੀ
+Harvested | कट चुकी | ਵੱਢੀ ਗਈ
+Next crop | अगली फ़सल | ਅਗਲੀ ਫ਼ਸਲ
+Map | नक्शा | ਨਕਸ਼ਾ
+Timetable | समय-सूची | ਸਮਾਂ-ਸੂਚੀ
+Race | दौड़ | ਦੌੜ
+Left behind | छूटी पराली | ਛੁੱਟੀ ਪਰਾਲੀ
+Bad days | बुरे दिन | ਮਾੜੇ ਦਿਨ
+Compare plans | योजनाओं की तुलना | ਯੋਜਨਾਵਾਂ ਦੀ ਤੁਲਨਾ
+Parts of this page | इस पेज के हिस्से | ਇਸ ਪੰਨੇ ਦੇ ਹਿੱਸੇ
+Planning… | योजना बन रही है… | ਯੋਜਨਾ ਬਣ ਰਹੀ ਹੈ…
+Planning the day… | दिन की योजना बन रही है… | ਦਿਨ ਦੀ ਯੋਜਨਾ ਬਣ ਰਹੀ ਹੈ…
+Planning the day four times… | दिन की योजना चार बार बन रही है… | ਦਿਨ ਦੀ ਯੋਜਨਾ ਚਾਰ ਵਾਰ ਬਣ ਰਹੀ ਹੈ…
+Planning the trucks… | ट्रकों की योजना बन रही है… | ਟਰੱਕਾਂ ਦੀ ਯੋਜਨਾ ਬਣ ਰਹੀ ਹੈ…
+Planning trips to the store… | गोदाम के चक्कर तय हो रहे हैं… | ਗੋਦਾਮ ਦੇ ਗੇੜੇ ਤੈਅ ਹੋ ਰਹੇ ਹਨ…
+Repairing the plan… | योजना सुधारी जा रही है… | ਯੋਜਨਾ ਸੁਧਾਰੀ ਜਾ ਰਹੀ ਹੈ…
+Asking for the forecast… | मौसम का अनुमान मँगाया जा रहा है… | ਮੌਸਮ ਦਾ ਅਨੁਮਾਨ ਮੰਗਵਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…
+Comparing offers… | पेशकशों की तुलना हो रही है… | ਪੇਸ਼ਕਸ਼ਾਂ ਦੀ ਤੁਲਨਾ ਹੋ ਰਹੀ ਹੈ…
+Finding trucks and buyers… | ट्रक और खरीदार ढूँढे जा रहे हैं… | ਟਰੱਕ ਅਤੇ ਖਰੀਦਦਾਰ ਲੱਭੇ ਜਾ ਰਹੇ ਹਨ…
+Working out the effect… | असर निकाला जा रहा है… | ਅਸਰ ਕੱਢਿਆ ਜਾ ਰਿਹਾ ਹੈ…
+Working out the weeks… | हफ़्तों का हिसाब हो रहा है… | ਹਫ਼ਤਿਆਂ ਦਾ ਹਿਸਾਬ ਹੋ ਰਿਹਾ ਹੈ…
+working it out | हिसाब हो रहा है | ਹਿਸਾਬ ਹੋ ਰਿਹਾ ਹੈ
+Loading breakdown results… | खराबी के नतीजे आ रहे हैं… | ਖਰਾਬੀ ਦੇ ਨਤੀਜੇ ਆ ਰਹੇ ਹਨ…
+Loading field @… | खेत @ खुल रहा है… | ਖੇਤ @ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…
+Loading the crop map… | फ़सल का नक्शा खुल रहा है… | ਫ਼ਸਲ ਦਾ ਨਕਸ਼ਾ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…
+Loading the fields… | खेत खुल रहे हैं… | ਖੇਤ ਖੁੱਲ੍ਹ ਰਹੇ ਹਨ…
+Loading the large days… | बड़े दिनों के नतीजे आ रहे हैं… | ਵੱਡੇ ਦਿਨਾਂ ਦੇ ਨਤੀਜੇ ਆ ਰਹੇ ਹਨ…
+
+Schedule
+Today's collection schedule | आज पराली उठाने की समय-सारणी | ਅੱਜ ਪਰਾਲੀ ਚੁੱਕਣ ਦੀ ਸਮਾਂ-ਸਾਰਣੀ
+# loads of straw from # villages must leave the field before each farmer's deadline. # trucks can make one trip in each of # time blocks of # hours, to # buyer. We plan the same day three ways. | #2 गाँवों की पराली के #1 लोड हर किसान की समय-सीमा से पहले खेत से उठने चाहिए। #3 ट्रक #5 घंटे के #4 ब्लॉकों में एक-एक चक्कर लगा सकते हैं, #6 खरीदार तक। हम उसी दिन की योजना तीन तरीकों से बनाते हैं। | #2 ਪਿੰਡਾਂ ਦੀ ਪਰਾਲੀ ਦੇ #1 ਲੋਡ ਹਰ ਕਿਸਾਨ ਦੀ ਸਮਾਂ-ਸੀਮਾ ਤੋਂ ਪਹਿਲਾਂ ਖੇਤ ਤੋਂ ਚੁੱਕੇ ਜਾਣੇ ਚਾਹੀਦੇ ਹਨ। #3 ਟਰੱਕ #5 ਘੰਟਿਆਂ ਦੇ #4 ਬਲਾਕਾਂ ਵਿੱਚ ਇੱਕ-ਇੱਕ ਗੇੜਾ ਲਾ ਸਕਦੇ ਹਨ, #6 ਖਰੀਦਦਾਰ ਤੱਕ। ਅਸੀਂ ਉਸੇ ਦਿਨ ਦੀ ਯੋਜਨਾ ਤਿੰਨ ਤਰੀਕਿਆਂ ਨਾਲ ਬਣਾਉਂਦੇ ਹਾਂ।
+# loads of straw from # villages must leave the field before each farmer's deadline. # trucks can make one trip in each of # time blocks of # hours, to # buyers. We plan the same day three ways. | #2 गाँवों की पराली के #1 लोड हर किसान की समय-सीमा से पहले खेत से उठने चाहिए। #3 ट्रक #5 घंटे के #4 ब्लॉकों में एक-एक चक्कर लगा सकते हैं, #6 खरीदारों तक। हम उसी दिन की योजना तीन तरीकों से बनाते हैं। | #2 ਪਿੰਡਾਂ ਦੀ ਪਰਾਲੀ ਦੇ #1 ਲੋਡ ਹਰ ਕਿਸਾਨ ਦੀ ਸਮਾਂ-ਸੀਮਾ ਤੋਂ ਪਹਿਲਾਂ ਖੇਤ ਤੋਂ ਚੁੱਕੇ ਜਾਣੇ ਚਾਹੀਦੇ ਹਨ। #3 ਟਰੱਕ #5 ਘੰਟਿਆਂ ਦੇ #4 ਬਲਾਕਾਂ ਵਿੱਚ ਇੱਕ-ਇੱਕ ਗੇੜਾ ਲਾ ਸਕਦੇ ਹਨ, #6 ਖਰੀਦਦਾਰਾਂ ਤੱਕ। ਅਸੀਂ ਉਸੇ ਦਿਨ ਦੀ ਯੋਜਨਾ ਤਿੰਨ ਤਰੀਕਿਆਂ ਨਾਲ ਬਣਾਉਂਦੇ ਹਾਂ।
+Which plan leaves the least straw? | कौन सी योजना सबसे कम पराली छोड़ती है? | ਕਿਹੜੀ ਯੋਜਨਾ ਸਭ ਤੋਂ ਘੱਟ ਪਰਾਲੀ ਛੱਡਦੀ ਹੈ?
+Our plan collects # t more straw than the manual one for # km more driving. It is proven best for this model. | हमारी योजना हाथ से बनी योजना से # टन ज़्यादा पराली उठाती है, # किमी ज़्यादा चलकर। इस मॉडल के लिए यह सबसे अच्छी साबित हुई है। | ਸਾਡੀ ਯੋਜਨਾ ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਨਾਲੋਂ # ਟਨ ਵੱਧ ਪਰਾਲੀ ਚੁੱਕਦੀ ਹੈ, # ਕਿਮੀ ਵੱਧ ਚੱਲ ਕੇ। ਇਸ ਮਾਡਲ ਲਈ ਇਹ ਸਭ ਤੋਂ ਵਧੀਆ ਸਾਬਤ ਹੋਈ ਹੈ।
+Each truck takes its shortest trip | हर ट्रक अपना सबसे छोटा चक्कर लेता है | ਹਰ ਟਰੱਕ ਆਪਣਾ ਸਭ ਤੋਂ ਛੋਟਾ ਗੇੜਾ ਲੈਂਦਾ ਹੈ
+The farm closing soonest goes first | जिसकी समय-सीमा सबसे पास, वह खेत पहले | ਜਿਸਦੀ ਸਮਾਂ-ਸੀਮਾ ਸਭ ਤੋਂ ਨੇੜੇ, ਉਹ ਖੇਤ ਪਹਿਲਾਂ
+Truck, time and buyer chosen together | ट्रक, समय और खरीदार एक साथ चुने गए | ਟਰੱਕ, ਸਮਾਂ ਅਤੇ ਖਰੀਦਦਾਰ ਇਕੱਠੇ ਚੁਣੇ ਗਏ
+left in the field | खेत में छूटी | ਖੇਤ ਵਿੱਚ ਛੁੱਟੀ
+One bale is # tonne of straw. | एक गांठ यानी # टन पराली। | ਇੱਕ ਗੰਢ ਭਾਵ # ਟਨ ਪਰਾਲੀ।
+One bale is # tonne of straw left behind. | एक गांठ यानी # टन छूटी हुई पराली। | ਇੱਕ ਗੰਢ ਭਾਵ # ਟਨ ਛੁੱਟੀ ਹੋਈ ਪਰਾਲੀ।
+One bale is # tonne of straw left behind. Press a field to follow that plan down the page. | एक गांठ यानी # टन छूटी हुई पराली। किसी खेत को दबाएँ और उस योजना को नीचे तक देखें। | ਇੱਕ ਗੰਢ ਭਾਵ # ਟਨ ਛੁੱਟੀ ਹੋਈ ਪਰਾਲੀ। ਕਿਸੇ ਖੇਤ ਨੂੰ ਦਬਾਓ ਅਤੇ ਉਸ ਯੋਜਨਾ ਨੂੰ ਹੇਠਾਂ ਤੱਕ ਦੇਖੋ।
+Where the trucks go | ट्रक कहाँ जाते हैं | ਟਰੱਕ ਕਿੱਥੇ ਜਾਂਦੇ ਹਨ
+Plan shown | दिखाई गई योजना | ਦਿਖਾਈ ਗਈ ਯੋਜਨਾ
+Time shown | दिखाया गया समय | ਦਿਖਾਇਆ ਗਿਆ ਸਮਾਂ
+Play the day | दिन चलाकर देखें | ਦਿਨ ਚਲਾ ਕੇ ਦੇਖੋ
+Map of truck trips | ट्रकों के चक्करों का नक्शा | ਟਰੱਕਾਂ ਦੇ ਗੇੜਿਆਂ ਦਾ ਨਕਸ਼ਾ
+A bigger dot is a heavier load. Click the map once to zoom with the wheel. Lines are straight between stops; distances use the straight line times # as a road estimate. | बड़ा बिंदु यानी भारी लोड। पहिए से ज़ूम करने के लिए नक्शे पर एक बार क्लिक करें। लकीरें सीधी हैं; सड़क की दूरी का अंदाज़ा सीधी दूरी × # से लगाया गया है। | ਵੱਡਾ ਬਿੰਦੂ ਭਾਵ ਭਾਰੀ ਲੋਡ। ਪਹੀਏ ਨਾਲ ਜ਼ੂਮ ਕਰਨ ਲਈ ਨਕਸ਼ੇ 'ਤੇ ਇੱਕ ਵਾਰ ਕਲਿੱਕ ਕਰੋ। ਲਕੀਰਾਂ ਸਿੱਧੀਆਂ ਹਨ; ਸੜਕ ਦੀ ਦੂਰੀ ਦਾ ਅੰਦਾਜ਼ਾ ਸਿੱਧੀ ਦੂਰੀ × # ਨਾਲ ਲਾਇਆ ਗਿਆ ਹੈ।
+Press a line or a farm on the map, or a trip in the timetable below. | नक्शे पर कोई लकीर या खेत, या नीचे की समय-सूची में कोई चक्कर दबाएँ। | ਨਕਸ਼ੇ 'ਤੇ ਕੋਈ ਲਕੀਰ ਜਾਂ ਖੇਤ, ਜਾਂ ਹੇਠਾਂ ਸਮਾਂ-ਸੂਚੀ ਵਿੱਚ ਕੋਈ ਗੇੜਾ ਦਬਾਓ।
+Press a trip to see it on the map with its details. | किसी चक्कर को दबाएँ, वह नक्शे पर ब्योरे के साथ दिखेगा। | ਕਿਸੇ ਗੇੜੇ ਨੂੰ ਦਬਾਓ, ਉਹ ਨਕਸ਼ੇ 'ਤੇ ਵੇਰਵੇ ਨਾਲ ਦਿਸੇਗਾ।
+Press a truck to see only its trips. | किसी ट्रक को दबाएँ और सिर्फ़ उसके चक्कर देखें। | ਕਿਸੇ ਟਰੱਕ ਨੂੰ ਦਬਾਓ ਅਤੇ ਸਿਰਫ਼ ਉਸਦੇ ਗੇੜੇ ਦੇਖੋ।
+Only @ is shown. Press it again for all trucks. | सिर्फ़ @ दिख रहा है। सब ट्रकों के लिए फिर दबाएँ। | ਸਿਰਫ਼ @ ਦਿਸ ਰਿਹਾ ਹੈ। ਸਾਰੇ ਟਰੱਕਾਂ ਲਈ ਫਿਰ ਦਬਾਓ।
+Trip details | चक्कर का ब्योरा | ਗੇੜੇ ਦਾ ਵੇਰਵਾ
+@ to @ | @ से @ | @ ਤੋਂ @
+@, # t | @, # टन | @, # ਟਨ
+@: # t at #% | @: # टन, नमी #% | @: # ਟਨ, ਨਮੀ #%
+@ leaves the yard in block # | @ ब्लॉक # में यार्ड से निकलता है | @ ਬਲਾਕ # ਵਿੱਚ ਯਾਰਡ ਤੋਂ ਨਿਕਲਦਾ ਹੈ
+Loads <> at @ | @ पर <> लादता है | @ 'ਤੇ <> ਲੱਦਦਾ ਹੈ
+Delivers to @ | @ को पहुँचाता है | @ ਨੂੰ ਪਹੁੰਚਾਉਂਦਾ ਹੈ
+Back at the yard after # km | # किमी के बाद वापस यार्ड में | # ਕਿਮੀ ਬਾਅਦ ਵਾਪਸ ਯਾਰਡ ਵਿੱਚ
+The farmer can be served in block # only. | इस किसान के यहाँ सिर्फ़ ब्लॉक # में जा सकते हैं। | ਇਸ ਕਿਸਾਨ ਕੋਲ ਸਿਰਫ਼ ਬਲਾਕ # ਵਿੱਚ ਜਾ ਸਕਦੇ ਹਾਂ।
+The farmer can be served in blocks # to #. | इस किसान के यहाँ ब्लॉक # से # में जा सकते हैं। | ਇਸ ਕਿਸਾਨ ਕੋਲ ਬਲਾਕ # ਤੋਂ # ਵਿੱਚ ਜਾ ਸਕਦੇ ਹਾਂ।
+carries # t | # टन ले जाता है | # ਟਨ ਲੈ ਜਾਂਦਾ ਹੈ
+@ carries <> t | @ ले जाता है <> टन | @ ਲੈ ਜਾਂਦਾ ਹੈ <> ਟਨ
+collected in # trips and # km of driving. | # चक्करों और # किमी में उठाई गई। | # ਗੇੜਿਆਂ ਅਤੇ # ਕਿਮੀ ਵਿੱਚ ਚੁੱਕੀ ਗਈ।
+Driving empty | खाली चलता हुआ | ਖਾਲੀ ਚੱਲਦਾ
+Driving with straw | पराली के साथ | ਪਰਾਲੀ ਨਾਲ
+Which plan gets ahead, block by block? | हर ब्लॉक में कौन सी योजना आगे है? | ਹਰ ਬਲਾਕ ਵਿੱਚ ਕਿਹੜੀ ਯੋਜਨਾ ਅੱਗੇ ਹੈ?
+Run it again | फिर से दौड़ाएँ | ਫਿਰ ਤੋਂ ਦੌੜਾਓ
+What is the extra straw worth? | ज़्यादा उठी पराली की कीमत क्या है? | ਵੱਧ ਚੁੱਕੀ ਪਰਾਲੀ ਦੀ ਕੀਮਤ ਕੀ ਹੈ?
+Our plan collects <> that the manual one leaves behind. On our assumptions that is: | हमारी योजना <> ऐसी पराली उठाती है जो हाथ से बनी योजना छोड़ देती है। हमारे अनुमान से यह है: | ਸਾਡੀ ਯੋਜਨਾ <> ਅਜਿਹੀ ਪਰਾਲੀ ਚੁੱਕਦੀ ਹੈ ਜੋ ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਛੱਡ ਦਿੰਦੀ ਹੈ। ਸਾਡੇ ਅੰਦਾਜ਼ੇ ਨਾਲ ਇਹ ਹੈ:
+of field cleared before the deadline | खेत समय-सीमा से पहले खाली | ਖੇਤ ਸਮਾਂ-ਸੀਮਾ ਤੋਂ ਪਹਿਲਾਂ ਖਾਲੀ
+of straw sold, not left | की पराली बिकी, छूटी नहीं | ਦੀ ਪਰਾਲੀ ਵਿਕੀ, ਛੁੱਟੀ ਨਹੀਂ
+of extra driving for each extra tonne | हर ज़्यादा टन पर अतिरिक्त सफ़र | ਹਰ ਵਾਧੂ ਟਨ 'ਤੇ ਵਾਧੂ ਸਫ਼ਰ
+Assumes # t of loaded straw a hectare and an invented INR # a tonne, before costs. | माना गया है: # टन लदी पराली प्रति हेक्टेयर और काल्पनिक ₹# प्रति टन, खर्च से पहले। | ਮੰਨਿਆ ਗਿਆ ਹੈ: # ਟਨ ਲੱਦੀ ਪਰਾਲੀ ਪ੍ਰਤੀ ਹੈਕਟੇਅਰ ਅਤੇ ਕਾਲਪਨਿਕ ₹# ਪ੍ਰਤੀ ਟਨ, ਖਰਚੇ ਤੋਂ ਪਹਿਲਾਂ।
+Straw left behind | छूटी हुई पराली | ਛੁੱਟੀ ਹੋਈ ਪਰਾਲੀ
+The manual plan cannot collect these loads in time. | हाथ से बनी योजना ये लोड समय पर नहीं उठा सकती। | ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਇਹ ਲੋਡ ਸਮੇਂ ਸਿਰ ਨਹੀਂ ਚੁੱਕ ਸਕਦੀ।
+The deadline first plan cannot collect these loads in time. | समय-सीमा पहले वाली योजना ये लोड समय पर नहीं उठा सकती। | ਸਮਾਂ-ਸੀਮਾ ਪਹਿਲਾਂ ਵਾਲੀ ਯੋਜਨਾ ਇਹ ਲੋਡ ਸਮੇਂ ਸਿਰ ਨਹੀਂ ਚੁੱਕ ਸਕਦੀ।
+The optimised plan cannot collect these loads in time. | सर्वोत्तम योजना ये लोड समय पर नहीं उठा सकती। | ਸਰਵੋਤਮ ਯੋਜਨਾ ਇਹ ਲੋਡ ਸਮੇਂ ਸਿਰ ਨਹੀਂ ਚੁੱਕ ਸਕਦੀ।
+Nothing. The manual plan collects every load. | कुछ नहीं। हाथ से बनी योजना हर लोड उठा लेती है। | ਕੁਝ ਨਹੀਂ। ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਹਰ ਲੋਡ ਚੁੱਕ ਲੈਂਦੀ ਹੈ।
+Nothing. The deadline first plan collects every load. | कुछ नहीं। समय-सीमा पहले वाली योजना हर लोड उठा लेती है। | ਕੁਝ ਨਹੀਂ। ਸਮਾਂ-ਸੀਮਾ ਪਹਿਲਾਂ ਵਾਲੀ ਯੋਜਨਾ ਹਰ ਲੋਡ ਚੁੱਕ ਲੈਂਦੀ ਹੈ।
+Nothing. The optimised plan collects every load. | कुछ नहीं। सर्वोत्तम योजना हर लोड उठा लेती है। | ਕੁਝ ਨਹੀਂ। ਸਰਵੋਤਮ ਯੋਜਨਾ ਹਰ ਲੋਡ ਚੁੱਕ ਲੈਂਦੀ ਹੈ।
+, # t, could be collected in block # only | , # टन, सिर्फ़ ब्लॉक # में उठ सकती थी | , # ਟਨ, ਸਿਰਫ਼ ਬਲਾਕ # ਵਿੱਚ ਚੁੱਕੀ ਜਾ ਸਕਦੀ ਸੀ
+, # t, could be collected in blocks # to # | , # टन, ब्लॉक # से # में उठ सकती थी | , # ਟਨ, ਬਲਾਕ # ਤੋਂ # ਵਿੱਚ ਚੁੱਕੀ ਜਾ ਸਕਦੀ ਸੀ
+, # t, could be collected in block # only, #% moisture | , # टन, सिर्फ़ ब्लॉक # में उठ सकती थी, नमी #% | , # ਟਨ, ਸਿਰਫ਼ ਬਲਾਕ # ਵਿੱਚ ਚੁੱਕੀ ਜਾ ਸਕਦੀ ਸੀ, ਨਮੀ #%
+, # t, could be collected in blocks # to #, #% moisture | , # टन, ब्लॉक # से # में उठ सकती थी, नमी #% | , # ਟਨ, ਬਲਾਕ # ਤੋਂ # ਵਿੱਚ ਚੁੱਕੀ ਜਾ ਸਕਦੀ ਸੀ, ਨਮੀ #%
+Which plant takes which straw? | कौन सा प्लांट कैसी पराली लेता है? | ਕਿਹੜਾ ਪਲਾਂਟ ਕਿਹੋ ਜਿਹੀ ਪਰਾਲੀ ਲੈਂਦਾ ਹੈ?
+Dry straw can go anywhere, wet straw almost nowhere. Each bale sits at its own moisture, in the row of the plant that gets it under the manual plan. | सूखी पराली कहीं भी जा सकती है, गीली लगभग कहीं नहीं। हर गांठ अपनी नमी पर रखी है, उस प्लांट की कतार में जिसे वह हाथ से बनी योजना में मिलती है। | ਸੁੱਕੀ ਪਰਾਲੀ ਕਿਤੇ ਵੀ ਜਾ ਸਕਦੀ ਹੈ, ਗਿੱਲੀ ਲਗਭਗ ਕਿਤੇ ਨਹੀਂ। ਹਰ ਗੰਢ ਆਪਣੀ ਨਮੀ 'ਤੇ ਰੱਖੀ ਹੈ, ਉਸ ਪਲਾਂਟ ਦੀ ਕਤਾਰ ਵਿੱਚ ਜਿਸਨੂੰ ਉਹ ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਵਿੱਚ ਮਿਲਦੀ ਹੈ।
+Dry straw can go anywhere, wet straw almost nowhere. Each bale sits at its own moisture, in the row of the plant that gets it under the deadline first plan. | सूखी पराली कहीं भी जा सकती है, गीली लगभग कहीं नहीं। हर गांठ अपनी नमी पर रखी है, उस प्लांट की कतार में जिसे वह समय-सीमा पहले वाली योजना में मिलती है। | ਸੁੱਕੀ ਪਰਾਲੀ ਕਿਤੇ ਵੀ ਜਾ ਸਕਦੀ ਹੈ, ਗਿੱਲੀ ਲਗਭਗ ਕਿਤੇ ਨਹੀਂ। ਹਰ ਗੰਢ ਆਪਣੀ ਨਮੀ 'ਤੇ ਰੱਖੀ ਹੈ, ਉਸ ਪਲਾਂਟ ਦੀ ਕਤਾਰ ਵਿੱਚ ਜਿਸਨੂੰ ਉਹ ਸਮਾਂ-ਸੀਮਾ ਪਹਿਲਾਂ ਵਾਲੀ ਯੋਜਨਾ ਵਿੱਚ ਮਿਲਦੀ ਹੈ।
+Dry straw can go anywhere, wet straw almost nowhere. Each bale sits at its own moisture, in the row of the plant that gets it under the optimised plan. | सूखी पराली कहीं भी जा सकती है, गीली लगभग कहीं नहीं। हर गांठ अपनी नमी पर रखी है, उस प्लांट की कतार में जिसे वह सर्वोत्तम योजना में मिलती है। | ਸੁੱਕੀ ਪਰਾਲੀ ਕਿਤੇ ਵੀ ਜਾ ਸਕਦੀ ਹੈ, ਗਿੱਲੀ ਲਗਭਗ ਕਿਤੇ ਨਹੀਂ। ਹਰ ਗੰਢ ਆਪਣੀ ਨਮੀ 'ਤੇ ਰੱਖੀ ਹੈ, ਉਸ ਪਲਾਂਟ ਦੀ ਕਤਾਰ ਵਿੱਚ ਜਿਸਨੂੰ ਉਹ ਸਰਵੋਤਮ ਯੋਜਨਾ ਵਿੱਚ ਮਿਲਦੀ ਹੈ।
+takes up to #%, # t | #% नमी तक लेता है, # टन | #% ਨਮੀ ਤੱਕ ਲੈਂਦਾ ਹੈ, # ਟਨ
+A load goes only to a plant that accepts its moisture. Sending dry straw to a plant that would take wet straw can leave the wet straw with no buyer, so the optimiser matches all loads together. Moisture levels and limits are invented. | लोड सिर्फ़ उसी प्लांट को जाता है जो उसकी नमी स्वीकार करे। गीली पराली लेने वाले प्लांट को सूखी पराली भेज दें तो गीली का कोई खरीदार नहीं बचता, इसलिए ऑप्टिमाइज़र सारे लोड एक साथ मिलाता है। नमी के आँकड़े और सीमाएँ काल्पनिक हैं। | ਲੋਡ ਸਿਰਫ਼ ਉਸੇ ਪਲਾਂਟ ਨੂੰ ਜਾਂਦਾ ਹੈ ਜੋ ਉਸਦੀ ਨਮੀ ਮੰਨਦਾ ਹੈ। ਗਿੱਲੀ ਪਰਾਲੀ ਲੈਣ ਵਾਲੇ ਪਲਾਂਟ ਨੂੰ ਸੁੱਕੀ ਪਰਾਲੀ ਭੇਜ ਦੇਈਏ ਤਾਂ ਗਿੱਲੀ ਦਾ ਕੋਈ ਖਰੀਦਦਾਰ ਨਹੀਂ ਬਚਦਾ, ਇਸ ਲਈ ਆਪਟੀਮਾਈਜ਼ਰ ਸਾਰੇ ਲੋਡ ਇਕੱਠੇ ਮਿਲਾਉਂਦਾ ਹੈ। ਨਮੀ ਦੇ ਅੰਕੜੇ ਅਤੇ ਹੱਦਾਂ ਕਾਲਪਨਿਕ ਹਨ।
+Is every village served fairly? | क्या हर गाँव के साथ न्याय हो रहा है? | ਕੀ ਹਰ ਪਿੰਡ ਨਾਲ ਇਨਸਾਫ਼ ਹੋ ਰਿਹਾ ਹੈ?
+The optimised plan already collects everything every village asked for. | सर्वोत्तम योजना पहले से ही हर गाँव की पूरी माँग उठा लेती है। | ਸਰਵੋਤਮ ਯੋਜਨਾ ਪਹਿਲਾਂ ਹੀ ਹਰ ਪਿੰਡ ਦੀ ਪੂਰੀ ਮੰਗ ਚੁੱਕ ਲੈਂਦੀ ਹੈ।
+The worst served village gets <> in the optimised plan and <> in the fair one, for # km more driving and no extra straw left. | सबसे कम सेवा पाने वाले गाँव को मिलता है <> सर्वोत्तम योजना में और <> निष्पक्ष योजना में, # किमी ज़्यादा चलकर और बिना ज़्यादा पराली छोड़े। | ਸਭ ਤੋਂ ਘੱਟ ਸੇਵਾ ਵਾਲੇ ਪਿੰਡ ਨੂੰ ਮਿਲਦਾ ਹੈ <> ਸਰਵੋਤਮ ਯੋਜਨਾ ਵਿੱਚ ਅਤੇ <> ਨਿਰਪੱਖ ਯੋਜਨਾ ਵਿੱਚ, # ਕਿਮੀ ਵੱਧ ਚੱਲ ਕੇ ਅਤੇ ਬਿਨਾਂ ਵੱਧ ਪਰਾਲੀ ਛੱਡੇ।
+Share of the straw each village asked for that is collected. The worst share in each column is in bold. The fair plan raises it only after uncollected straw and buyers' orders are as good as they can be. | हर गाँव की माँगी पराली का कितना हिस्सा उठा। हर कॉलम का सबसे कम हिस्सा मोटे अक्षरों में है। निष्पक्ष योजना इसे तभी बढ़ाती है जब छूटी पराली और खरीदारों के ऑर्डर सबसे अच्छे स्तर पर हों। | ਹਰ ਪਿੰਡ ਦੀ ਮੰਗੀ ਪਰਾਲੀ ਦਾ ਕਿੰਨਾ ਹਿੱਸਾ ਚੁੱਕਿਆ ਗਿਆ। ਹਰ ਕਾਲਮ ਦਾ ਸਭ ਤੋਂ ਘੱਟ ਹਿੱਸਾ ਮੋਟੇ ਅੱਖਰਾਂ ਵਿੱਚ ਹੈ। ਨਿਰਪੱਖ ਯੋਜਨਾ ਇਸਨੂੰ ਤਾਂ ਹੀ ਵਧਾਉਂਦੀ ਹੈ ਜਦੋਂ ਛੁੱਟੀ ਪਰਾਲੀ ਅਤੇ ਖਰੀਦਦਾਰਾਂ ਦੇ ਆਰਡਰ ਸਭ ਤੋਂ ਵਧੀਆ ਪੱਧਰ 'ਤੇ ਹੋਣ।
+What if the day goes wrong? | अगर दिन बिगड़ जाए तो? | ਜੇ ਦਿਨ ਵਿਗੜ ਜਾਵੇ ਤਾਂ?
+With breakdowns, late farms and rain, our plan leaves # t on an average day. Deadline first leaves # t and manual # t. | ट्रक खराब होने, देर से तैयार खेत और बारिश के साथ, हमारी योजना औसत दिन में # टन छोड़ती है। समय-सीमा पहले वाली # टन और हाथ से बनी # टन छोड़ती है। | ਟਰੱਕ ਖਰਾਬ ਹੋਣ, ਦੇਰ ਨਾਲ ਤਿਆਰ ਖੇਤ ਅਤੇ ਮੀਂਹ ਨਾਲ, ਸਾਡੀ ਯੋਜਨਾ ਔਸਤ ਦਿਨ ਵਿੱਚ # ਟਨ ਛੱਡਦੀ ਹੈ। ਸਮਾਂ-ਸੀਮਾ ਪਹਿਲਾਂ ਵਾਲੀ # ਟਨ ਅਤੇ ਹੱਥੀਂ ਬਣੀ # ਟਨ ਛੱਡਦੀ ਹੈ।
+left on average, over # days | # दिनों में औसतन छूटी | # ਦਿਨਾਂ ਵਿੱਚ ਔਸਤਨ ਛੁੱਟੀ
+Straw left if all goes well | सब ठीक रहे तो छूटी पराली | ਸਭ ਠੀਕ ਰਹੇ ਤਾਂ ਛੁੱਟੀ ਪਰਾਲੀ
+Average left over # days | # दिनों का औसत | # ਦਿਨਾਂ ਦੀ ਔਸਤ
+Average of the worst fifth | सबसे बुरे पाँचवें हिस्से का औसत | ਸਭ ਤੋਂ ਮਾੜੇ ਪੰਜਵੇਂ ਹਿੱਸੇ ਦੀ ਔਸਤ
+Days something planned fails | जिन दिनों योजना का कुछ बिगड़ता है | ਜਿਹੜੇ ਦਿਨ ਯੋਜਨਾ ਦਾ ਕੁਝ ਵਿਗੜਦਾ ਹੈ
+This is with nobody replanning. Assumed chances: each truck breaks down on #% of days, each farm is not ready for its first block #% of the time, and rain stops a block #% of the time. Every plan faces the same days. A repair on the Truck breakdown tab would recover some of this. | यह तब है जब कोई योजना दोबारा न बनाए। मानी गई संभावनाएँ: हर ट्रक #% दिनों में खराब होता है, हर खेत #% बार अपने पहले ब्लॉक तक तैयार नहीं होता, और बारिश #% बार एक ब्लॉक रोक देती है। हर योजना के सामने वही दिन हैं। "ट्रक खराब" टैब पर सुधार से इसका कुछ हिस्सा बच सकता है। | ਇਹ ਉਦੋਂ ਹੈ ਜਦੋਂ ਕੋਈ ਯੋਜਨਾ ਦੁਬਾਰਾ ਨਾ ਬਣਾਵੇ। ਮੰਨੀਆਂ ਸੰਭਾਵਨਾਵਾਂ: ਹਰ ਟਰੱਕ #% ਦਿਨ ਖਰਾਬ ਹੁੰਦਾ ਹੈ, ਹਰ ਖੇਤ #% ਵਾਰ ਆਪਣੇ ਪਹਿਲੇ ਬਲਾਕ ਤੱਕ ਤਿਆਰ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਮੀਂਹ #% ਵਾਰ ਇੱਕ ਬਲਾਕ ਰੋਕ ਦਿੰਦਾ ਹੈ। ਹਰ ਯੋਜਨਾ ਸਾਹਮਣੇ ਉਹੀ ਦਿਨ ਹਨ। "ਟਰੱਕ ਖਰਾਬ" ਟੈਬ 'ਤੇ ਸੁਧਾਰ ਨਾਲ ਇਸਦਾ ਕੁਝ ਹਿੱਸਾ ਬਚ ਸਕਦਾ ਹੈ।
+
+Buyers
+A plant plans its work around a minimum order. Our plan meets # of #; the manual one meets #. | प्लांट अपना काम न्यूनतम ऑर्डर के हिसाब से चलाता है। हमारी योजना #2 में से #1 पूरे करती है; हाथ से बनी #3। | ਪਲਾਂਟ ਆਪਣਾ ਕੰਮ ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਦੇ ਹਿਸਾਬ ਨਾਲ ਚਲਾਉਂਦਾ ਹੈ। ਸਾਡੀ ਯੋਜਨਾ #2 ਵਿੱਚੋਂ #1 ਪੂਰੇ ਕਰਦੀ ਹੈ; ਹੱਥੀਂ ਬਣੀ #3।
+No plant has a minimum order on this day, only a limit on what it can take. | इस दिन किसी प्लांट का न्यूनतम ऑर्डर नहीं है, सिर्फ़ लेने की सीमा है। | ਇਸ ਦਿਨ ਕਿਸੇ ਪਲਾਂਟ ਦਾ ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਨਹੀਂ ਹੈ, ਸਿਰਫ਼ ਲੈਣ ਦੀ ਹੱਦ ਹੈ।
+Play the deliveries | डिलीवरी चलाकर देखें | ਡਿਲੀਵਰੀ ਚਲਾ ਕੇ ਦੇਖੋ
+Deliveries up to | यहाँ तक की डिलीवरी | ਇੱਥੋਂ ਤੱਕ ਦੀ ਡਿਲੀਵਰੀ
+of # t it can take | # टन की क्षमता में से | # ਟਨ ਦੀ ਸਮਰੱਥਾ ਵਿੱਚੋਂ
+minimum of # t met | न्यूनतम # टन पूरा | ਘੱਟੋ-ਘੱਟ # ਟਨ ਪੂਰਾ
+no minimum order | न्यूनतम ऑर्डर नहीं | ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਨਹੀਂ
+straw up to #% moisture | #% नमी तक की पराली | #% ਨਮੀ ਤੱਕ ਦੀ ਪਰਾਲੀ
+room for # t | # टन की जगह | # ਟਨ ਦੀ ਥਾਂ
+The straw in each silo is what has arrived. The white ring is the plant's minimum order. | हर साइलो की पराली वह है जो पहुँच चुकी है। सफ़ेद घेरा प्लांट का न्यूनतम ऑर्डर है। | ਹਰ ਸਾਈਲੋ ਦੀ ਪਰਾਲੀ ਉਹ ਹੈ ਜੋ ਪਹੁੰਚ ਚੁੱਕੀ ਹੈ। ਚਿੱਟਾ ਘੇਰਾ ਪਲਾਂਟ ਦਾ ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਹੈ।
+The straw in each silo is what has arrived. | हर साइलो की पराली वह है जो पहुँच चुकी है। | ਹਰ ਸਾਈਲੋ ਦੀ ਪਰਾਲੀ ਉਹ ਹੈ ਜੋ ਪਹੁੰਚ ਚੁੱਕੀ ਹੈ।
+Does every plant get its minimum order? | क्या हर प्लांट का न्यूनतम ऑर्डर पूरा होता है? | ਕੀ ਹਰ ਪਲਾਂਟ ਦਾ ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਪੂਰਾ ਹੁੰਦਾ ਹੈ?
+Needs at least # t, takes up to # t. | कम से कम # टन चाहिए, # टन तक लेता है। | ਘੱਟੋ-ਘੱਟ # ਟਨ ਚਾਹੀਦੀ ਹੈ, # ਟਨ ਤੱਕ ਲੈਂਦਾ ਹੈ।
+Takes up to # t, with no minimum. | # टन तक लेता है, कोई न्यूनतम नहीं। | # ਟਨ ਤੱਕ ਲੈਂਦਾ ਹੈ, ਕੋਈ ਘੱਟੋ-ਘੱਟ ਨਹੀਂ।
+When does the straw arrive? | पराली कब पहुँचती है? | ਪਰਾਲੀ ਕਦੋਂ ਪਹੁੰਚਦੀ ਹੈ?
+Each bale is one truck load; a bigger bale is a heavier load. | हर गांठ एक ट्रक लोड है; बड़ी गांठ यानी भारी लोड। | ਹਰ ਗੰਢ ਇੱਕ ਟਰੱਕ ਲੋਡ ਹੈ; ਵੱਡੀ ਗੰਢ ਭਾਵ ਭਾਰੀ ਲੋਡ।
+Which farms fill each plant? | कौन से खेत किस प्लांट को भरते हैं? | ਕਿਹੜੇ ਖੇਤ ਕਿਸ ਪਲਾਂਟ ਨੂੰ ਭਰਦੇ ਹਨ?
+Nothing is delivered under this plan. | इस योजना में कुछ नहीं पहुँचता। | ਇਸ ਯੋਜਨਾ ਵਿੱਚ ਕੁਝ ਨਹੀਂ ਪਹੁੰਚਦਾ।
+Warning: @ will be # t below its minimum order. | चेतावनी: @ अपने न्यूनतम ऑर्डर से # टन कम रहेगा। | ਚੇਤਾਵਨੀ: @ ਆਪਣੇ ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਤੋਂ # ਟਨ ਘੱਟ ਰਹੇਗਾ।
+Warning: even our plan leaves this plant # t below its minimum order. | चेतावनी: हमारी योजना में भी यह प्लांट अपने न्यूनतम ऑर्डर से # टन कम रहता है। | ਚੇਤਾਵਨੀ: ਸਾਡੀ ਯੋਜਨਾ ਵਿੱਚ ਵੀ ਇਹ ਪਲਾਂਟ ਆਪਣੇ ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਤੋਂ # ਟਨ ਘੱਟ ਰਹਿੰਦਾ ਹੈ।
+
+The test over many days
+Not one lucky day: # of them | एक अच्छा दिन नहीं, पूरे # दिन | ਇੱਕ ਚੰਗਾ ਦਿਨ ਨਹੀਂ, ਪੂਰੇ # ਦਿਨ
+All three schedules ran on the same # random days with # loads. Our plan left less straw than the manual one on # days, the same on # and more on none. | तीनों योजनाएँ उन्हीं # बेतरतीब दिनों पर चलीं, कुल # लोड। हमारी योजना ने # दिन हाथ से बनी योजना से कम पराली छोड़ी, # दिन बराबर, और ज़्यादा किसी दिन नहीं। | ਤਿੰਨੇ ਯੋਜਨਾਵਾਂ ਉਹਨਾਂ ਹੀ # ਬੇਤਰਤੀਬ ਦਿਨਾਂ 'ਤੇ ਚੱਲੀਆਂ, ਕੁੱਲ # ਲੋਡ। ਸਾਡੀ ਯੋਜਨਾ ਨੇ # ਦਿਨ ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਨਾਲੋਂ ਘੱਟ ਪਰਾਲੀ ਛੱਡੀ, # ਦਿਨ ਬਰਾਬਰ, ਅਤੇ ਵੱਧ ਕਿਸੇ ਦਿਨ ਨਹੀਂ।
+Each bar is one day, as tall as the extra straw our plan collected, with the best days in the middle. Point at a bar to see that day. | हर खंभा एक दिन है, उतना ऊँचा जितनी ज़्यादा पराली हमारी योजना ने उठाई; सबसे अच्छे दिन बीच में हैं। किसी खंभे पर इशारा करें और वह दिन देखें। | ਹਰ ਥੰਮ੍ਹ ਇੱਕ ਦਿਨ ਹੈ, ਓਨਾ ਉੱਚਾ ਜਿੰਨੀ ਵੱਧ ਪਰਾਲੀ ਸਾਡੀ ਯੋਜਨਾ ਨੇ ਚੁੱਕੀ; ਸਭ ਤੋਂ ਚੰਗੇ ਦਿਨ ਵਿਚਕਾਰ ਹਨ। ਕਿਸੇ ਥੰਮ੍ਹ 'ਤੇ ਇਸ਼ਾਰਾ ਕਰੋ ਅਤੇ ਉਹ ਦਿਨ ਦੇਖੋ।
+Which plan leaves the least straw over all the days? | सब दिनों में कौन सी योजना सबसे कम पराली छोड़ती है? | ਸਾਰੇ ਦਿਨਾਂ ਵਿੱਚ ਕਿਹੜੀ ਯੋਜਨਾ ਸਭ ਤੋਂ ਘੱਟ ਪਰਾਲੀ ਛੱਡਦੀ ਹੈ?
+Straw left uncollected | बिना उठी पराली | ਬਿਨਾਂ ਚੁੱਕੀ ਪਰਾਲੀ
+Average straw left uncollected | बिना उठी पराली का औसत | ਬਿਨਾਂ ਚੁੱਕੀ ਪਰਾਲੀ ਦੀ ਔਸਤ
+Buyers' minimum orders met | खरीदारों के पूरे हुए न्यूनतम ऑर्डर | ਖਰੀਦਦਾਰਾਂ ਦੇ ਪੂਰੇ ਹੋਏ ਘੱਟੋ-ਘੱਟ ਆਰਡਰ
+Buyer capacity used | खरीदारों की इस्तेमाल हुई क्षमता | ਖਰੀਦਦਾਰਾਂ ਦੀ ਵਰਤੀ ਸਮਰੱਥਾ
+Average travel per day | रोज़ का औसत सफ़र | ਰੋਜ਼ ਦਾ ਔਸਤ ਸਫ਼ਰ
+Travel per tonne | प्रति टन सफ़र | ਪ੍ਰਤੀ ਟਨ ਸਫ਼ਰ
+Travel distance | सफ़र की दूरी | ਸਫ਼ਰ ਦੀ ਦੂਰੀ
+Our plan against each simple rule, day by day | हर दिन, हमारी योजना बनाम हर सरल नियम | ਹਰ ਦਿਨ, ਸਾਡੀ ਯੋਜਨਾ ਬਨਾਮ ਹਰ ਸਰਲ ਨਿਯਮ
+Compared with | किससे तुलना | ਕਿਸ ਨਾਲ ਤੁਲਨਾ
+Extra straw per day | रोज़ ज़्यादा उठी पराली | ਰੋਜ਼ ਵੱਧ ਚੁੱਕੀ ਪਰਾਲੀ
+Days we left less | दिन जब हमने कम छोड़ी | ਦਿਨ ਜਦੋਂ ਅਸੀਂ ਘੱਟ ਛੱਡੀ
+Days equal | बराबर वाले दिन | ਬਰਾਬਰ ਵਾਲੇ ਦਿਨ
+Days we left more | दिन जब हमने ज़्यादा छोड़ी | ਦਿਨ ਜਦੋਂ ਅਸੀਂ ਵੱਧ ਛੱਡੀ
+# of our plans are proven best for our model. The other # are the best found in the time limit. These days are randomly generated, so the figures do not describe real farms. The two simple rules do not look at minimum orders. | हमारी # योजनाएँ हमारे मॉडल के लिए सबसे अच्छी साबित हुई हैं। बाकी # तय समय में मिली सबसे अच्छी हैं। ये दिन बेतरतीब बनाए गए हैं, इसलिए आँकड़े असली खेतों के नहीं हैं। दोनों सरल नियम न्यूनतम ऑर्डर नहीं देखते। | ਸਾਡੀਆਂ # ਯੋਜਨਾਵਾਂ ਸਾਡੇ ਮਾਡਲ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਸਾਬਤ ਹੋਈਆਂ ਹਨ। ਬਾਕੀ # ਤੈਅ ਸਮੇਂ ਵਿੱਚ ਮਿਲੀਆਂ ਸਭ ਤੋਂ ਵਧੀਆ ਹਨ। ਇਹ ਦਿਨ ਬੇਤਰਤੀਬ ਬਣਾਏ ਗਏ ਹਨ, ਇਸ ਲਈ ਅੰਕੜੇ ਅਸਲੀ ਖੇਤਾਂ ਦੇ ਨਹੀਂ ਹਨ। ਦੋਵੇਂ ਸਰਲ ਨਿਯਮ ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਨਹੀਂ ਦੇਖਦੇ।
+Does it still work with # farms and # trucks? | क्या यह # खेतों और # ट्रकों पर भी चलता है? | ਕੀ ਇਹ # ਖੇਤਾਂ ਅਤੇ # ਟਰੱਕਾਂ 'ਤੇ ਵੀ ਚੱਲਦਾ ਹੈ?
+Five invented days, planned beforehand and saved: planning took up to # seconds a day on a laptop. Plans proven best: # of #; the others are the best found in the time limit. | पाँच काल्पनिक दिन, पहले से योजना बनाकर रखे गए: लैपटॉप पर एक दिन में # सेकंड तक लगे। सबसे अच्छी साबित योजनाएँ: #3 में से #2; बाकी तय समय में मिली सबसे अच्छी हैं। | ਪੰਜ ਕਾਲਪਨਿਕ ਦਿਨ, ਪਹਿਲਾਂ ਤੋਂ ਯੋਜਨਾ ਬਣਾ ਕੇ ਰੱਖੇ: ਲੈਪਟਾਪ 'ਤੇ ਇੱਕ ਦਿਨ ਵਿੱਚ # ਸਕਿੰਟ ਤੱਕ ਲੱਗੇ। ਸਭ ਤੋਂ ਵਧੀਆ ਸਾਬਤ ਯੋਜਨਾਵਾਂ: #3 ਵਿੱਚੋਂ #2; ਬਾਕੀ ਤੈਅ ਸਮੇਂ ਵਿੱਚ ਮਿਲੀਆਂ ਸਭ ਤੋਂ ਵਧੀਆ ਹਨ।
+What if a truck breaks down on every one of those days? | अगर उन सब दिनों में एक ट्रक खराब हो जाए तो? | ਜੇ ਉਹਨਾਂ ਸਾਰੇ ਦਿਨਾਂ ਵਿੱਚ ਇੱਕ ਟਰੱਕ ਖਰਾਬ ਹੋ ਜਾਵੇ ਤਾਂ?
+The repair wins back #% of the straw a breakdown would cost. | खराबी से जो पराली छूटती, सुधार उसका #% बचा लेता है। | ਖਰਾਬੀ ਨਾਲ ਜੋ ਪਰਾਲੀ ਛੁੱਟਦੀ, ਸੁਧਾਰ ਉਸਦਾ #% ਬਚਾ ਲੈਂਦਾ ਹੈ।
+We broke one random truck at a random time on each of the # days. Without a breakdown, our plan leaves # t on an average day. | हमने # दिनों में से हर दिन बेतरतीब समय पर एक ट्रक खराब किया। खराबी के बिना हमारी योजना औसत दिन में # टन छोड़ती है। | ਅਸੀਂ # ਦਿਨਾਂ ਵਿੱਚੋਂ ਹਰ ਦਿਨ ਬੇਤਰਤੀਬ ਸਮੇਂ 'ਤੇ ਇੱਕ ਟਰੱਕ ਖਰਾਬ ਕੀਤਾ। ਖਰਾਬੀ ਤੋਂ ਬਿਨਾਂ ਸਾਡੀ ਯੋਜਨਾ ਔਸਤ ਦਿਨ ਵਿੱਚ # ਟਨ ਛੱਡਦੀ ਹੈ।
+Do nothing | कुछ न करें | ਕੁਝ ਨਾ ਕਰੋ
+Most straw | सबसे ज़्यादा पराली | ਸਭ ਤੋਂ ਵੱਧ ਪਰਾਲੀ
+Keep farms | खेत न छूटें | ਖੇਤ ਨਾ ਛੁੱਟਣ
+Lost straw won back | छूटी पराली जो बची | ਛੁੱਟੀ ਪਰਾਲੀ ਜੋ ਬਚੀ
+Farms dropped though their truck still works | ट्रक ठीक होने पर भी छूटे खेत | ਟਰੱਕ ਠੀਕ ਹੋਣ 'ਤੇ ਵੀ ਛੁੱਟੇ ਖੇਤ
+Extra driving per day | रोज़ का अतिरिक्त सफ़र | ਰੋਜ਼ ਦਾ ਵਾਧੂ ਸਫ਼ਰ
+Saving the most straw means some small farms lose their pickup to heavier loads. The Keep farms rule never does that, but wins back less. The dispatcher chooses on the Truck breakdown page. | सबसे ज़्यादा पराली बचाने में कुछ छोटे खेतों की जगह भारी लोड ले लेते हैं। "खेत न छूटें" नियम ऐसा कभी नहीं करता, पर कम बचाता है। डिस्पैचर "ट्रक खराब" पेज पर चुनता है। | ਸਭ ਤੋਂ ਵੱਧ ਪਰਾਲੀ ਬਚਾਉਣ ਵਿੱਚ ਕੁਝ ਛੋਟੇ ਖੇਤਾਂ ਦੀ ਥਾਂ ਭਾਰੀ ਲੋਡ ਲੈ ਲੈਂਦੇ ਹਨ। "ਖੇਤ ਨਾ ਛੁੱਟਣ" ਨਿਯਮ ਅਜਿਹਾ ਕਦੇ ਨਹੀਂ ਕਰਦਾ, ਪਰ ਘੱਟ ਬਚਾਉਂਦਾ ਹੈ। ਡਿਸਪੈਚਰ "ਟਰੱਕ ਖਰਾਬ" ਪੰਨੇ 'ਤੇ ਚੁਣਦਾ ਹੈ।
+Most straw saves # t per breakdown (#% range # to # t). It beat doing nothing on # days, matched it on # and was worse on #. | "सबसे ज़्यादा पराली" हर खराबी पर # टन बचाता है (#% दायरा # से # टन)। यह # दिन कुछ न करने से बेहतर रहा, # दिन बराबर और # दिन खराब। | "ਸਭ ਤੋਂ ਵੱਧ ਪਰਾਲੀ" ਹਰ ਖਰਾਬੀ 'ਤੇ # ਟਨ ਬਚਾਉਂਦਾ ਹੈ (#% ਦਾਇਰਾ # ਤੋਂ # ਟਨ)। ਇਹ # ਦਿਨ ਕੁਝ ਨਾ ਕਰਨ ਨਾਲੋਂ ਬਿਹਤਰ ਰਿਹਾ, # ਦਿਨ ਬਰਾਬਰ ਅਤੇ # ਦਿਨ ਮਾੜਾ।
+Keep farms saves # t (#% range # to # t). It beat doing nothing on # days, matched it on # and was worse on #. | "खेत न छूटें" # टन बचाता है (#% दायरा # से # टन)। यह # दिन कुछ न करने से बेहतर रहा, # दिन बराबर और # दिन खराब। | "ਖੇਤ ਨਾ ਛੁੱਟਣ" # ਟਨ ਬਚਾਉਂਦਾ ਹੈ (#% ਦਾਇਰਾ # ਤੋਂ # ਟਨ)। ਇਹ # ਦਿਨ ਕੁਝ ਨਾ ਕਰਨ ਨਾਲੋਂ ਬਿਹਤਰ ਰਿਹਾ, # ਦਿਨ ਬਰਾਬਰ ਅਤੇ # ਦਿਨ ਮਾੜਾ।
+On # days the plan and both repairs are proven best for our model. The rest are the best found in the time limit. | # दिनों में योजना और दोनों सुधार हमारे मॉडल के लिए सबसे अच्छे साबित हुए हैं। बाकी तय समय में मिले सबसे अच्छे हैं। | # ਦਿਨਾਂ ਵਿੱਚ ਯੋਜਨਾ ਅਤੇ ਦੋਵੇਂ ਸੁਧਾਰ ਸਾਡੇ ਮਾਡਲ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਸਾਬਤ ਹੋਏ ਹਨ। ਬਾਕੀ ਤੈਅ ਸਮੇਂ ਵਿੱਚ ਮਿਲੇ ਸਭ ਤੋਂ ਵਧੀਆ ਹਨ।
+
+Truck breakdown
+All trucks are running | सब ट्रक चल रहे हैं | ਸਾਰੇ ਟਰੱਕ ਚੱਲ ਰਹੇ ਹਨ
+@ has broken down | @ खराब हो गया है | @ ਖਰਾਬ ਹੋ ਗਿਆ ਹੈ
+Has one broken down? Press it, and the rest of the day is planned again around it. | कोई ट्रक खराब हुआ? उसे दबाएँ, बाकी दिन की योजना उसके बिना फिर से बनेगी। | ਕੋਈ ਟਰੱਕ ਖਰਾਬ ਹੋਇਆ? ਉਸਨੂੰ ਦਬਾਓ, ਬਾਕੀ ਦਿਨ ਦੀ ਯੋਜਨਾ ਉਸ ਤੋਂ ਬਿਨਾਂ ਫਿਰ ਬਣੇਗੀ।
+Finished trips stay as they are, and the rest of the day is planned again around it. Press @ again to mark it as fixed. | पूरे हो चुके चक्कर वैसे ही रहते हैं, बाकी दिन की योजना फिर से बनती है। ट्रक ठीक हो जाए तो @ को फिर दबाएँ। | ਪੂਰੇ ਹੋ ਚੁੱਕੇ ਗੇੜੇ ਉਵੇਂ ਹੀ ਰਹਿੰਦੇ ਹਨ, ਬਾਕੀ ਦਿਨ ਦੀ ਯੋਜਨਾ ਫਿਰ ਬਣਦੀ ਹੈ। ਟਰੱਕ ਠੀਕ ਹੋ ਜਾਵੇ ਤਾਂ @ ਨੂੰ ਫਿਰ ਦਬਾਓ।
+The bales inside each ring are the loads that truck collects over the whole day. | हर घेरे की गांठें वे लोड हैं जो वह ट्रक पूरे दिन में उठाता है। | ਹਰ ਘੇਰੇ ਦੀਆਂ ਗੰਢਾਂ ਉਹ ਲੋਡ ਹਨ ਜੋ ਉਹ ਟਰੱਕ ਸਾਰੇ ਦਿਨ ਵਿੱਚ ਚੁੱਕਦਾ ਹੈ।
+When it failed | कब खराब हुआ | ਕਦੋਂ ਖਰਾਬ ਹੋਇਆ
+Failed in block # | ब्लॉक # में खराब | ਬਲਾਕ # ਵਿੱਚ ਖਰਾਬ
+Hire a spare # t truck | # टन का अतिरिक्त ट्रक किराए पर लें | # ਟਨ ਦਾ ਵਾਧੂ ਟਰੱਕ ਕਿਰਾਏ 'ਤੇ ਲਓ
+Keep every farm whose truck still works | जिनका ट्रक ठीक है, वे सब खेत रखें | ਜਿਨ੍ਹਾਂ ਦਾ ਟਰੱਕ ਠੀਕ ਹੈ, ਉਹ ਸਾਰੇ ਖੇਤ ਰੱਖੋ
+Today's plan, with nothing broken | आज की योजना, जब कुछ खराब नहीं | ਅੱਜ ਦੀ ਯੋਜਨਾ, ਜਦੋਂ ਕੁਝ ਖਰਾਬ ਨਹੀਂ
+How much does the repair save? | सुधार से कितनी पराली बचती है? | ਸੁਧਾਰ ਨਾਲ ਕਿੰਨੀ ਪਰਾਲੀ ਬਚਦੀ ਹੈ?
+The repair saves # t, but # t is still lost. | सुधार से # टन बचती है, पर # टन फिर भी छूटती है। | ਸੁਧਾਰ ਨਾਲ # ਟਨ ਬਚਦੀ ਹੈ, ਪਰ # ਟਨ ਫਿਰ ਵੀ ਛੁੱਟਦੀ ਹੈ।
+The repair saves all # t that @ would have collected. | सुधार से पूरी # टन बच जाती है जो @ उठाता। | ਸੁਧਾਰ ਨਾਲ ਪੂਰੀ # ਟਨ ਬਚ ਜਾਂਦੀ ਹੈ ਜੋ @ ਚੁੱਕਦਾ।
+No remaining truck can save the # t lost with @. | @ के साथ छूटी # टन को कोई बचा हुआ ट्रक नहीं उठा सकता। | @ ਨਾਲ ਛੁੱਟੀ # ਟਨ ਨੂੰ ਕੋਈ ਬਚਿਆ ਟਰੱਕ ਨਹੀਂ ਚੁੱਕ ਸਕਦਾ।
+@ had no trips left, so the plan still works. | @ के कोई चक्कर बाकी नहीं थे, इसलिए योजना अब भी चलती है। | @ ਦੇ ਕੋਈ ਗੇੜੇ ਬਾਕੀ ਨਹੀਂ ਸਨ, ਇਸ ਲਈ ਯੋਜਨਾ ਹਾਲੇ ਵੀ ਚੱਲਦੀ ਹੈ।
+Morning plan | सुबह की योजना | ਸਵੇਰ ਦੀ ਯੋਜਨਾ
+Repaired | सुधारी हुई | ਸੁਧਾਰੀ ਹੋਈ
+Below buyers' minimum orders | खरीदारों के न्यूनतम ऑर्डर से कम | ਖਰੀਦਦਾਰਾਂ ਦੇ ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਤੋਂ ਘੱਟ
+Do nothing means cancelling the rest of @'s trips. The repair keeps # of the # later trips that still had a truck. It is proven best for this model. | "कुछ न करें" यानी @ के बाकी चक्कर रद्द। जिन #2 बाद के चक्करों का ट्रक ठीक था, सुधार उनमें से #1 वैसे ही रखता है। इस मॉडल के लिए यह सबसे अच्छा साबित हुआ है। | "ਕੁਝ ਨਾ ਕਰੋ" ਭਾਵ @ ਦੇ ਬਾਕੀ ਗੇੜੇ ਰੱਦ। ਜਿਨ੍ਹਾਂ #2 ਬਾਅਦ ਦੇ ਗੇੜਿਆਂ ਦਾ ਟਰੱਕ ਠੀਕ ਸੀ, ਸੁਧਾਰ ਉਹਨਾਂ ਵਿੱਚੋਂ #1 ਉਵੇਂ ਹੀ ਰੱਖਦਾ ਹੈ। ਇਸ ਮਾਡਲ ਲਈ ਇਹ ਸਭ ਤੋਂ ਵਧੀਆ ਸਾਬਤ ਹੋਇਆ ਹੈ।
+Do nothing means cancelling the rest of @'s trips. It is proven best for this model. | "कुछ न करें" यानी @ के बाकी चक्कर रद्द। इस मॉडल के लिए यह सबसे अच्छा साबित हुआ है। | "ਕੁਝ ਨਾ ਕਰੋ" ਭਾਵ @ ਦੇ ਬਾਕੀ ਗੇੜੇ ਰੱਦ। ਇਸ ਮਾਡਲ ਲਈ ਇਹ ਸਭ ਤੋਂ ਵਧੀਆ ਸਾਬਤ ਹੋਇਆ ਹੈ।
+Who drives where now | अब कौन कहाँ जाता है | ਹੁਣ ਕੌਣ ਕਿੱਥੇ ਜਾਂਦਾ ਹੈ
+Which farmers to call | किन किसानों को फ़ोन करें | ਕਿਹੜੇ ਕਿਸਾਨਾਂ ਨੂੰ ਫ਼ੋਨ ਕਰੀਏ
+Tell them | उन्हें बताएँ | ਉਹਨਾਂ ਨੂੰ ਦੱਸੋ
+Same time, @ will come | वही समय, @ आएगा | ਉਹੀ ਸਮਾਂ, @ ਆਵੇਗਾ
+Pickup moves to block # | अब ब्लॉक # में उठेगी | ਹੁਣ ਬਲਾਕ # ਵਿੱਚ ਚੁੱਕੀ ਜਾਵੇਗੀ
+Pickup moves to block # with @ | अब ब्लॉक # में @ उठाएगा | ਹੁਣ ਬਲਾਕ # ਵਿੱਚ @ ਚੁੱਕੇਗਾ
+Pickup cancelled | उठान रद्द | ਚੁਕਾਈ ਰੱਦ
+Nobody. No pickup has changed. | किसी को नहीं। कोई उठान नहीं बदली। | ਕਿਸੇ ਨੂੰ ਨਹੀਂ। ਕੋਈ ਚੁਕਾਈ ਨਹੀਂ ਬਦਲੀ।
+its truck was due @ | इसका ट्रक @ आना था | ਇਸਦਾ ਟਰੱਕ @ ਆਉਣਾ ਸੀ
+no truck is planned for it | इसके लिए कोई ट्रक तय नहीं है | ਇਸ ਲਈ ਕੋਈ ਟਰੱਕ ਤੈਅ ਨਹੀਂ ਹੈ
+Already missed in the morning plan: @. | सुबह की योजना में पहले से छूटे: @। | ਸਵੇਰ ਦੀ ਯੋਜਨਾ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਛੁੱਟੇ: @।
+Dropped to make room for heavier loads, although their own truck still works: <>. To prevent this, tick “Keep every farm whose truck still works”. | भारी लोड के लिए हटाए गए, जबकि इनका अपना ट्रक ठीक है: <>। इसे रोकने के लिए “जिनका ट्रक ठीक है, वे सब खेत रखें” चुनें। | ਭਾਰੀ ਲੋਡ ਲਈ ਹਟਾਏ ਗਏ, ਜਦਕਿ ਇਹਨਾਂ ਦਾ ਆਪਣਾ ਟਰੱਕ ਠੀਕ ਹੈ: <>। ਇਸਨੂੰ ਰੋਕਣ ਲਈ “ਜਿਨ੍ਹਾਂ ਦਾ ਟਰੱਕ ਠੀਕ ਹੈ, ਉਹ ਸਾਰੇ ਖੇਤ ਰੱਖੋ” ਚੁਣੋ।
+@ held up | @ रुके | @ ਰੁਕੇ
+
+Rain
+Rain today, then # dry days to collect straw | आज बारिश, फिर पराली उठाने के # सूखे दिन | ਅੱਜ ਮੀਂਹ, ਫਿਰ ਪਰਾਲੀ ਚੁੱਕਣ ਲਈ # ਸੁੱਕੇ ਦਿਨ
+Rain is expected on @ | @ को बारिश की संभावना है | @ ਨੂੰ ਮੀਂਹ ਦੀ ਸੰਭਾਵਨਾ ਹੈ
+Real forecast | असली अनुमान | ਅਸਲੀ ਅਨੁਮਾਨ
+Example rainy week | उदाहरण: बारिश वाला हफ़्ता | ਮਿਸਾਲ: ਮੀਂਹ ਵਾਲਾ ਹਫ਼ਤਾ
+Open-Meteo | Open-Meteo | Open-Meteo
+Real #-day forecast for @ area by <> (CC BY #). Press a day to see what its rain would do to that day's pickups. | @ इलाके का असली #-दिन का अनुमान, स्रोत <> (CC BY #)। किसी दिन को दबाएँ और देखें कि बारिश उस दिन की उठान पर क्या असर डालेगी। | @ ਇਲਾਕੇ ਦਾ ਅਸਲੀ #-ਦਿਨਾਂ ਦਾ ਅਨੁਮਾਨ, ਸਰੋਤ <> (CC BY #)। ਕਿਸੇ ਦਿਨ ਨੂੰ ਦਬਾਓ ਅਤੇ ਦੇਖੋ ਕਿ ਮੀਂਹ ਉਸ ਦਿਨ ਦੀ ਚੁਕਾਈ 'ਤੇ ਕੀ ਅਸਰ ਪਾਵੇਗਾ।
+An invented rainy week | बारिश वाला काल्पनिक हफ़्ता | ਮੀਂਹ ਵਾਲਾ ਕਾਲਪਨਿਕ ਹਫ਼ਤਾ
+, to show what the page does. Press a day to see what its rain would do to that day's pickups. | , यह दिखाने के लिए कि पेज क्या करता है। किसी दिन को दबाएँ और देखें कि बारिश उस दिन की उठान पर क्या असर डालेगी। | , ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਪੰਨਾ ਕੀ ਕਰਦਾ ਹੈ। ਕਿਸੇ ਦਿਨ ਨੂੰ ਦਬਾਓ ਅਤੇ ਦੇਖੋ ਕਿ ਮੀਂਹ ਉਸ ਦਿਨ ਦੀ ਚੁਕਾਈ 'ਤੇ ਕੀ ਅਸਰ ਪਾਵੇਗਾ।
+, to show what the page does. The weather service did not answer just now. Press a day to see what its rain would do to that day's pickups. | , यह दिखाने के लिए कि पेज क्या करता है। मौसम सेवा ने अभी जवाब नहीं दिया। किसी दिन को दबाएँ और देखें कि बारिश उस दिन की उठान पर क्या असर डालेगी। | , ਇਹ ਦਿਖਾਉਣ ਲਈ ਕਿ ਪੰਨਾ ਕੀ ਕਰਦਾ ਹੈ। ਮੌਸਮ ਸੇਵਾ ਨੇ ਹੁਣੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ। ਕਿਸੇ ਦਿਨ ਨੂੰ ਦਬਾਓ ਅਤੇ ਦੇਖੋ ਕਿ ਮੀਂਹ ਉਸ ਦਿਨ ਦੀ ਚੁਕਾਈ 'ਤੇ ਕੀ ਅਸਰ ਪਾਵੇਗਾ।
+@, #% chance | @, #% संभावना | @, #% ਸੰਭਾਵਨਾ
+work as planned | काम योजना के अनुसार | ਕੰਮ ਯੋਜਨਾ ਅਨੁਸਾਰ
+As planned | योजना के अनुसार | ਯੋਜਨਾ ਅਨੁਸਾਰ
+One bale is # tonnes of straw the rain would find outside. | एक गांठ यानी # टन पराली जो बारिश में बाहर पड़ी होगी। | ਇੱਕ ਗੰਢ ਭਾਵ # ਟਨ ਪਰਾਲੀ ਜੋ ਮੀਂਹ ਵਿੱਚ ਬਾਹਰ ਪਈ ਹੋਵੇਗੀ।
+One bale is # tonnes of straw the rain would find outside. A barn means you have ordered storage for that day. | एक गांठ यानी # टन पराली जो बारिश में बाहर पड़ी होगी। गोदाम का चित्र यानी आपने उस दिन के लिए जगह बुक की है। | ਇੱਕ ਗੰਢ ਭਾਵ # ਟਨ ਪਰਾਲੀ ਜੋ ਮੀਂਹ ਵਿੱਚ ਬਾਹਰ ਪਈ ਹੋਵੇਗੀ। ਗੋਦਾਮ ਦੀ ਤਸਵੀਰ ਭਾਵ ਤੁਸੀਂ ਉਸ ਦਿਨ ਲਈ ਥਾਂ ਬੁੱਕ ਕੀਤੀ ਹੈ।
+Rain could soak # t, about # bales, and hold up # truck trips. | बारिश # टन, करीब # गांठें, भिगो सकती है और ट्रकों के # चक्कर रोक सकती है। | ਮੀਂਹ # ਟਨ, ਲਗਭਗ # ਗੰਢਾਂ, ਭਿਓਂ ਸਕਦਾ ਹੈ ਅਤੇ ਟਰੱਕਾਂ ਦੇ # ਗੇੜੇ ਰੋਕ ਸਕਦਾ ਹੈ।
+Rain could soak # t, about # bales, and hold up # truck trip. | बारिश # टन, करीब # गांठें, भिगो सकती है और ट्रक का # चक्कर रोक सकती है। | ਮੀਂਹ # ਟਨ, ਲਗਭਗ # ਗੰਢਾਂ, ਭਿਓਂ ਸਕਦਾ ਹੈ ਅਤੇ ਟਰੱਕ ਦਾ # ਗੇੜਾ ਰੋਕ ਸਕਦਾ ਹੈ।
+It will rain, but every load is collected before it starts. | बारिश होगी, पर उससे पहले हर लोड उठ जाता है। | ਮੀਂਹ ਪਵੇਗਾ, ਪਰ ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਲੋਡ ਚੁੱਕਿਆ ਜਾਂਦਾ ਹੈ।
+Trucks and bales are fine on this day. | इस दिन ट्रक और गांठें सुरक्षित हैं। | ਇਸ ਦਿਨ ਟਰੱਕ ਅਤੇ ਗੰਢਾਂ ਸੁਰੱਖਿਅਤ ਹਨ।
+Empty fields: no straw is at risk from rain. | खाली खेत: बारिश से किसी पराली को खतरा नहीं। | ਖਾਲੀ ਖੇਤ: ਮੀਂਹ ਤੋਂ ਕਿਸੇ ਪਰਾਲੀ ਨੂੰ ਖਤਰਾ ਨਹੀਂ।
+Straw at risk | खतरे में पराली | ਖਤਰੇ ਵਿੱਚ ਪਰਾਲੀ
+Straw at risk, at sale price | खतरे में पराली, बिक्री दाम पर | ਖਤਰੇ ਵਿੱਚ ਪਰਾਲੀ, ਵਿਕਰੀ ਭਾਅ 'ਤੇ
+of the day's straw | दिन की पराली में से | ਦਿਨ ਦੀ ਪਰਾਲੀ ਵਿੱਚੋਂ
+wet on average, at a #% chance | औसतन भीगेगी, #% संभावना पर | ਔਸਤਨ ਭਿੱਜੇਗੀ, #% ਸੰਭਾਵਨਾ 'ਤੇ
+of straw at the sale price | की पराली, बिक्री दाम पर | ਦੀ ਪਰਾਲੀ, ਵਿਕਰੀ ਭਾਅ 'ਤੇ
+of deliveries held up, on @ | की डिलीवरी रुकी, @ पर | ਦੀ ਡਿਲੀਵਰੀ ਰੁਕੀ, @ 'ਤੇ
+Fields with bales outside | खेत जहाँ गांठें बाहर हैं | ਖੇਤ ਜਿੱਥੇ ਗੰਢਾਂ ਬਾਹਰ ਹਨ
+Bales left in the rain | बारिश में छूटी गांठें | ਮੀਂਹ ਵਿੱਚ ਛੁੱਟੀਆਂ ਗੰਢਾਂ
+Trips held up | रुके हुए चक्कर | ਰੁਕੇ ਹੋਏ ਗੇੜੇ
+Order a dry place for your straw | अपनी पराली के लिए सूखी जगह बुक करें | ਆਪਣੀ ਪਰਾਲੀ ਲਈ ਸੁੱਕੀ ਥਾਂ ਬੁੱਕ ਕਰੋ
+Whose straw | किसकी पराली | ਕਿਸਦੀ ਪਰਾਲੀ
+My own straw | मेरी अपनी पराली | ਮੇਰੀ ਆਪਣੀ ਪਰਾਲੀ
+Your own straw, # t | आपकी अपनी पराली, # टन | ਤੁਹਾਡੀ ਆਪਣੀ ਪਰਾਲੀ, # ਟਨ
+Covered store | ढका गोदाम | ਢਕਿਆ ਗੋਦਾਮ
+Cover sheets | तिरपाल | ਤਰਪਾਲਾਂ
+Room in the store | गोदाम में जगह | ਗੋਦਾਮ ਵਿੱਚ ਥਾਂ
+Fetched in # truck load, kept dry for # day | # ट्रक लोड में लाई जाएगी, # दिन सूखी रहेगी | # ਟਰੱਕ ਲੋਡ ਵਿੱਚ ਲਿਆਂਦੀ ਜਾਵੇਗੀ, # ਦਿਨ ਸੁੱਕੀ ਰਹੇਗੀ
+Fetched in # truck load, kept dry for # days | # ट्रक लोड में लाई जाएगी, # दिन सूखी रहेगी | # ਟਰੱਕ ਲੋਡ ਵਿੱਚ ਲਿਆਂਦੀ ਜਾਵੇਗੀ, # ਦਿਨ ਸੁੱਕੀ ਰਹੇਗੀ
+Fetched in # truck loads, kept dry for # day | # ट्रक लोड में लाई जाएगी, # दिन सूखी रहेगी | # ਟਰੱਕ ਲੋਡ ਵਿੱਚ ਲਿਆਂਦੀ ਜਾਵੇਗੀ, # ਦਿਨ ਸੁੱਕੀ ਰਹੇਗੀ
+Fetched in # truck loads, kept dry for # days | # ट्रक लोड में लाई जाएगी, # दिन सूखी रहेगी | # ਟਰੱਕ ਲੋਡ ਵਿੱਚ ਲਿਆਂਦੀ ਜਾਵੇਗੀ, # ਦਿਨ ਸੁੱਕੀ ਰਹੇਗੀ
+The bales stay in your field under a sheet, raised off the ground | गांठें आपके खेत में ज़मीन से ऊपर, तिरपाल के नीचे रहती हैं | ਗੰਢਾਂ ਤੁਹਾਡੇ ਖੇਤ ਵਿੱਚ ਜ਼ਮੀਨ ਤੋਂ ਉੱਚੀਆਂ, ਤਰਪਾਲ ਹੇਠ ਰਹਿੰਦੀਆਂ ਹਨ
+Your # t would sell for <>. Keeping it dry costs <> (INR # to fetch it, INR # to store it). | आपकी # टन इतने में बिकेगी: <>। सूखी रखने का खर्च <> (लाने के ₹#, रखने के ₹#)। | ਤੁਹਾਡੀ # ਟਨ ਇੰਨੇ ਵਿੱਚ ਵਿਕੇਗੀ: <>। ਸੁੱਕੀ ਰੱਖਣ ਦਾ ਖਰਚਾ <> (ਲਿਆਉਣ ਦੇ ₹#, ਰੱਖਣ ਦੇ ₹#)।
+Your # t would sell for <>. Keeping it dry costs <>. | आपकी # टन इतने में बिकेगी: <>। सूखी रखने का खर्च <>। | ਤੁਹਾਡੀ # ਟਨ ਇੰਨੇ ਵਿੱਚ ਵਿਕੇਗੀ: <>। ਸੁੱਕੀ ਰੱਖਣ ਦਾ ਖਰਚਾ <>।
+Place the order | ऑर्डर दें | ਆਰਡਰ ਦਿਓ
+Your orders | आपके ऑर्डर | ਤੁਹਾਡੇ ਆਰਡਰ
+under cover sheets from @ for # day | @ से # दिन तिरपाल के नीचे | @ ਤੋਂ # ਦਿਨ ਤਰਪਾਲ ਹੇਠ
+under cover sheets from @ for # days | @ से # दिन तिरपाल के नीचे | @ ਤੋਂ # ਦਿਨ ਤਰਪਾਲ ਹੇਠ
+in the covered store from @ for # day | @ से # दिन ढके गोदाम में | @ ਤੋਂ # ਦਿਨ ਢਕੇ ਗੋਦਾਮ ਵਿੱਚ
+in the covered store from @ for # days | @ से # दिन ढके गोदाम में | @ ਤੋਂ # ਦਿਨ ਢਕੇ ਗੋਦਾਮ ਵਿੱਚ
+under cover sheets from @ for # day: INR # | @ से # दिन तिरपाल के नीचे: ₹# | @ ਤੋਂ # ਦਿਨ ਤਰਪਾਲ ਹੇਠ: ₹#
+under cover sheets from @ for # days: INR # | @ से # दिन तिरपाल के नीचे: ₹# | @ ਤੋਂ # ਦਿਨ ਤਰਪਾਲ ਹੇਠ: ₹#
+in the covered store from @ for # day: INR # | @ से # दिन ढके गोदाम में: ₹# | @ ਤੋਂ # ਦਿਨ ਢਕੇ ਗੋਦਾਮ ਵਿੱਚ: ₹#
+in the covered store from @ for # days: INR # | @ से # दिन ढके गोदाम में: ₹# | @ ਤੋਂ # ਦਿਨ ਢਕੇ ਗੋਦਾਮ ਵਿੱਚ: ₹#
+Practice orders: the store, its prices and the sheets are invented, nothing is booked, and orders stay in this browser. | अभ्यास के ऑर्डर: गोदाम, दाम और तिरपाल काल्पनिक हैं, कुछ बुक नहीं होता, और ऑर्डर इसी ब्राउज़र में रहते हैं। | ਅਭਿਆਸ ਦੇ ਆਰਡਰ: ਗੋਦਾਮ, ਭਾਅ ਅਤੇ ਤਰਪਾਲਾਂ ਕਾਲਪਨਿਕ ਹਨ, ਕੁਝ ਬੁੱਕ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਆਰਡਰ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ।
+The whole week at a glance | पूरा हफ़्ता एक नज़र में | ਪੂਰਾ ਹਫ਼ਤਾ ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ
+Each day is assumed to have the same work as the simulated day chosen at the top. We call part of a day wet from a #% chance and # mm. Bales still in the field when the first rain comes count as at risk, and trucks stop only while it is wet. A bale is taken as # kg. The forecast is for the area, not one field, and gets less sure further ahead. | माना गया है कि हर दिन का काम ऊपर चुने काल्पनिक दिन जैसा है। #% संभावना और # मिमी से हम दिन के हिस्से को गीला मानते हैं। पहली बारिश के समय खेत में पड़ी गांठें खतरे में गिनी जाती हैं, और ट्रक सिर्फ़ बारिश के दौरान रुकते हैं। एक गांठ # किलो मानी गई है। अनुमान पूरे इलाके का है, एक खेत का नहीं, और आगे के दिनों में कम पक्का होता है। | ਮੰਨਿਆ ਗਿਆ ਹੈ ਕਿ ਹਰ ਦਿਨ ਦਾ ਕੰਮ ਉੱਪਰ ਚੁਣੇ ਕਾਲਪਨਿਕ ਦਿਨ ਵਰਗਾ ਹੈ। #% ਸੰਭਾਵਨਾ ਅਤੇ # ਮਿਮੀ ਤੋਂ ਅਸੀਂ ਦਿਨ ਦੇ ਹਿੱਸੇ ਨੂੰ ਗਿੱਲਾ ਮੰਨਦੇ ਹਾਂ। ਪਹਿਲੇ ਮੀਂਹ ਵੇਲੇ ਖੇਤ ਵਿੱਚ ਪਈਆਂ ਗੰਢਾਂ ਖਤਰੇ ਵਿੱਚ ਗਿਣੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਅਤੇ ਟਰੱਕ ਸਿਰਫ਼ ਮੀਂਹ ਦੌਰਾਨ ਰੁਕਦੇ ਹਨ। ਇੱਕ ਗੰਢ # ਕਿਲੋ ਮੰਨੀ ਗਈ ਹੈ। ਅਨੁਮਾਨ ਪੂਰੇ ਇਲਾਕੇ ਦਾ ਹੈ, ਇੱਕ ਖੇਤ ਦਾ ਨਹੀਂ, ਅਤੇ ਅੱਗੇ ਦੇ ਦਿਨਾਂ ਵਿੱਚ ਘੱਟ ਪੱਕਾ ਹੁੰਦਾ ਹੈ।
+"At risk" counts the whole load at an invented INR # a tonne. We do not model how much of a wet bale is really lost. | "खतरे में" पूरे लोड को काल्पनिक ₹# प्रति टन पर गिनता है। गीली गांठ का असल में कितना नुकसान होता है, यह हम नहीं गिनते। | "ਖਤਰੇ ਵਿੱਚ" ਪੂਰੇ ਲੋਡ ਨੂੰ ਕਾਲਪਨਿਕ ₹# ਪ੍ਰਤੀ ਟਨ 'ਤੇ ਗਿਣਦਾ ਹੈ। ਗਿੱਲੀ ਗੰਢ ਦਾ ਅਸਲ ਵਿੱਚ ਕਿੰਨਾ ਨੁਕਸਾਨ ਹੁੰਦਾ ਹੈ, ਇਹ ਅਸੀਂ ਨਹੀਂ ਗਿਣਦੇ।
+How the dispatcher would do it | डिस्पैचर इसे कैसे करेगा | ਡਿਸਪੈਚਰ ਇਹ ਕਿਵੇਂ ਕਰੇਗਾ
+What if the dispatcher plans around the rain? | अगर डिस्पैचर बारिश देखकर योजना बनाए तो? | ਜੇ ਡਿਸਪੈਚਰ ਮੀਂਹ ਦੇਖ ਕੇ ਯੋਜਨਾ ਬਣਾਵੇ ਤਾਂ?
+Today's plan already leaves no bales outside. | आज की योजना में पहले से कोई गांठ बाहर नहीं छूटती। | ਅੱਜ ਦੀ ਯੋਜਨਾ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਕੋਈ ਗੰਢ ਬਾਹਰ ਨਹੀਂ ਛੁੱਟਦੀ।
+Today's plan leaves <> in the open, heaviest first: @. | आज की योजना <> खुले में छोड़ती है, सबसे भारी पहले: @। | ਅੱਜ ਦੀ ਯੋਜਨਾ <> ਖੁੱਲ੍ਹੇ ਵਿੱਚ ਛੱਡਦੀ ਹੈ, ਸਭ ਤੋਂ ਭਾਰੀ ਪਹਿਲਾਂ: @।
+Best option: <>. It leaves # t outside. | सबसे अच्छा विकल्प: <>। इसमें # टन बाहर छूटती है। | ਸਭ ਤੋਂ ਵਧੀਆ ਵਿਕਲਪ: <>। ਇਸ ਵਿੱਚ # ਟਨ ਬਾਹਰ ਛੁੱਟਦੀ ਹੈ।
+Best option: <>. It leaves # t outside. The extra truck does it: every load goes to a plant, so the store is not needed. | सबसे अच्छा विकल्प: <>। इसमें # टन बाहर छूटती है। यह अतिरिक्त ट्रक से होता है: हर लोड प्लांट जाता है, इसलिए गोदाम की ज़रूरत नहीं। | ਸਭ ਤੋਂ ਵਧੀਆ ਵਿਕਲਪ: <>। ਇਸ ਵਿੱਚ # ਟਨ ਬਾਹਰ ਛੁੱਟਦੀ ਹੈ। ਇਹ ਵਾਧੂ ਟਰੱਕ ਨਾਲ ਹੁੰਦਾ ਹੈ: ਹਰ ਲੋਡ ਪਲਾਂਟ ਜਾਂਦਾ ਹੈ, ਇਸ ਲਈ ਗੋਦਾਮ ਦੀ ਲੋੜ ਨਹੀਂ।
+Use the covered store | ढका गोदाम इस्तेमाल करें | ਢਕਿਆ ਗੋਦਾਮ ਵਰਤੋ
+use the covered store | ढका गोदाम इस्तेमाल करें | ਢਕਿਆ ਗੋਦਾਮ ਵਰਤੋ
+Store and one hired truck | गोदाम और किराए का एक ट्रक | ਗੋਦਾਮ ਅਤੇ ਕਿਰਾਏ ਦਾ ਇੱਕ ਟਰੱਕ
+store and one hired truck | गोदाम और किराए का एक ट्रक | ਗੋਦਾਮ ਅਤੇ ਕਿਰਾਏ ਦਾ ਇੱਕ ਟਰੱਕ
+Into the store | गोदाम में | ਗੋਦਾਮ ਵਿੱਚ
+Left outside | बाहर छूटी | ਬਾਹਰ ਛੁੱਟੀ
+Left in the field | खेत में छूटी | ਖੇਤ ਵਿੱਚ ਛੁੱਟੀ
+Driving | सफ़र | ਸਫ਼ਰ
+Move <> (# t) to the covered store with @ in block # | <> (# टन) को ढके गोदाम भेजें, @ से, ब्लॉक # में | <> (# ਟਨ) ਨੂੰ ਢਕੇ ਗੋਦਾਮ ਭੇਜੋ, @ ਨਾਲ, ਬਲਾਕ # ਵਿੱਚ
+What it could cost | कितना नुकसान हो सकता है | ਕਿੰਨਾ ਨੁਕਸਾਨ ਹੋ ਸਕਦਾ ਹੈ
+If we act | अगर कदम उठाएँ | ਜੇ ਕਦਮ ਚੁੱਕੀਏ
+If we do nothing | अगर कुछ न करें | ਜੇ ਕੁਝ ਨਾ ਕਰੀਏ
+Straw that would get wet | पराली जो भीगेगी | ਪਰਾਲੀ ਜੋ ਭਿੱਜੇਗੀ
+Straw sold or under cover | बिकी या ढकी हुई पराली | ਵਿਕੀ ਜਾਂ ਢਕੀ ਹੋਈ ਪਰਾਲੀ
+Extra truck hire | अतिरिक्त ट्रक का किराया | ਵਾਧੂ ਟਰੱਕ ਦਾ ਕਿਰਾਇਆ
+Acting keeps <> more straw out of the rain, worth about <> for INR # of truck hire. | कदम उठाने से <> ज़्यादा पराली बारिश से बचती है, कीमत करीब <>, ट्रक किराया ₹#। | ਕਦਮ ਚੁੱਕਣ ਨਾਲ <> ਵੱਧ ਪਰਾਲੀ ਮੀਂਹ ਤੋਂ ਬਚਦੀ ਹੈ, ਕੀਮਤ ਲਗਭਗ <>, ਟਰੱਕ ਕਿਰਾਇਆ ₹#।
+Acting keeps <> more straw out of the rain, worth about <> with no truck to hire. | कदम उठाने से <> ज़्यादा पराली बारिश से बचती है, कीमत करीब <>, और ट्रक किराए पर नहीं लेना पड़ता। | ਕਦਮ ਚੁੱਕਣ ਨਾਲ <> ਵੱਧ ਪਰਾਲੀ ਮੀਂਹ ਤੋਂ ਬਚਦੀ ਹੈ, ਕੀਮਤ ਲਗਭਗ <>, ਅਤੇ ਟਰੱਕ ਕਿਰਾਏ 'ਤੇ ਨਹੀਂ ਲੈਣਾ ਪੈਂਦਾ।
+This counts loads no truck collects on the day. Farms, trucks and the store are invented. The store holds # t and starts with # t. Straw a plant can take is still sold; the store gets only the rest. | इसमें वे लोड गिने हैं जिन्हें उस दिन कोई ट्रक नहीं उठाता। खेत, ट्रक और गोदाम काल्पनिक हैं। गोदाम में # टन आता है और शुरू में # टन रखा है। जो पराली प्लांट ले सकता है वह बिकती ही है; गोदाम को सिर्फ़ बाकी मिलती है। | ਇਸ ਵਿੱਚ ਉਹ ਲੋਡ ਗਿਣੇ ਹਨ ਜਿਨ੍ਹਾਂ ਨੂੰ ਉਸ ਦਿਨ ਕੋਈ ਟਰੱਕ ਨਹੀਂ ਚੁੱਕਦਾ। ਖੇਤ, ਟਰੱਕ ਅਤੇ ਗੋਦਾਮ ਕਾਲਪਨਿਕ ਹਨ। ਗੋਦਾਮ ਵਿੱਚ # ਟਨ ਆਉਂਦੀ ਹੈ ਅਤੇ ਸ਼ੁਰੂ ਵਿੱਚ # ਟਨ ਰੱਖੀ ਹੈ। ਜੋ ਪਰਾਲੀ ਪਲਾਂਟ ਲੈ ਸਕਦਾ ਹੈ ਉਹ ਵਿਕਦੀ ਹੀ ਹੈ; ਗੋਦਾਮ ਨੂੰ ਸਿਰਫ਼ ਬਾਕੀ ਮਿਲਦੀ ਹੈ।
+
+Dispatcher
+The dispatcher has the last word | आखिरी फ़ैसला डिस्पैचर का | ਆਖਰੀ ਫ਼ੈਸਲਾ ਡਿਸਪੈਚਰ ਦਾ
+Tick a farm to collect it first, or lock it to a truck and time, with the reason. Limits on windows, trucks and buyers still apply, so an impossible lock is refused. | किसी खेत को पहले उठाने के लिए टिक करें, या कारण लिखकर उसे ट्रक और समय से पक्का करें। समय, ट्रक और खरीदारों की सीमाएँ फिर भी लागू हैं, इसलिए नामुमकिन बात मना हो जाती है। | ਕਿਸੇ ਖੇਤ ਨੂੰ ਪਹਿਲਾਂ ਚੁੱਕਣ ਲਈ ਟਿੱਕ ਕਰੋ, ਜਾਂ ਕਾਰਨ ਲਿਖ ਕੇ ਉਸਨੂੰ ਟਰੱਕ ਅਤੇ ਸਮੇਂ ਨਾਲ ਪੱਕਾ ਕਰੋ। ਸਮੇਂ, ਟਰੱਕ ਅਤੇ ਖਰੀਦਦਾਰਾਂ ਦੀਆਂ ਹੱਦਾਂ ਫਿਰ ਵੀ ਲਾਗੂ ਹਨ, ਇਸ ਲਈ ਨਾਮੁਮਕਿਨ ਗੱਲ ਮਨ੍ਹਾ ਹੋ ਜਾਂਦੀ ਹੈ।
+Free to plan | खाली है | ਖਾਲੀ ਹੈ
+lock a farm to it below | नीचे कोई खेत इससे पक्का करें | ਹੇਠਾਂ ਕੋਈ ਖੇਤ ਇਸ ਨਾਲ ਪੱਕਾ ਕਰੋ
+Lock a farm to a truck in the table and its bale appears inside that truck's ring. | तालिका में किसी खेत को ट्रक से पक्का करें, उसकी गांठ उस ट्रक के घेरे में दिखेगी। | ਸਾਰਣੀ ਵਿੱਚ ਕਿਸੇ ਖੇਤ ਨੂੰ ਟਰੱਕ ਨਾਲ ਪੱਕਾ ਕਰੋ, ਉਸਦੀ ਗੰਢ ਉਸ ਟਰੱਕ ਦੇ ਘੇਰੇ ਵਿੱਚ ਦਿਸੇਗੀ।
+Which farms come first? | कौन से खेत पहले? | ਕਿਹੜੇ ਖੇਤ ਪਹਿਲਾਂ?
+First | पहले | ਪਹਿਲਾਂ
+Lock to truck | ट्रक से पक्का करें | ਟਰੱਕ ਨਾਲ ਪੱਕਾ ਕਰੋ
+Not locked | पक्का नहीं | ਪੱਕਾ ਨਹੀਂ
+In block | किस ब्लॉक में | ਕਿਸ ਬਲਾਕ ਵਿੱਚ
+Reason for lock | पक्का करने का कारण | ਪੱਕਾ ਕਰਨ ਦਾ ਕਾਰਨ
+Reason for locking @ | @ को पक्का करने का कारण | @ ਨੂੰ ਪੱਕਾ ਕਰਨ ਦਾ ਕਾਰਨ
+Collect @ first | @ को पहले उठाएँ | @ ਨੂੰ ਪਹਿਲਾਂ ਚੁੱਕੋ
+Truck for @ | @ का ट्रक | @ ਦਾ ਟਰੱਕ
+Replan with these | इनके साथ फिर योजना बनाएँ | ਇਹਨਾਂ ਨਾਲ ਫਿਰ ਯੋਜਨਾ ਬਣਾਓ
+What your choices change | आपके चुनाव से क्या बदलता है | ਤੁਹਾਡੀ ਚੋਣ ਨਾਲ ਕੀ ਬਦਲਦਾ ਹੈ
+(was # t) and <> of driving (was # km). | (पहले # टन) और <> का सफ़र (पहले # किमी)। | (ਪਹਿਲਾਂ # ਟਨ) ਅਤੇ <> ਦਾ ਸਫ਼ਰ (ਪਹਿਲਾਂ # ਕਿਮੀ)।
+Straw left | छूटी पराली | ਛੁੱਟੀ ਪਰਾਲੀ
+
+Extra truck or baler
+How much more could you make? | आप कितना ज़्यादा कमा सकते हैं? | ਤੁਸੀਂ ਕਿੰਨਾ ਵੱਧ ਕਮਾ ਸਕਦੇ ਹੋ?
+Hire one more truck, one more baler, or both, for the day. More straw reaches a buyer before the deadline, and that is extra income. | दिन भर के लिए एक और ट्रक, एक और बेलर, या दोनों किराए पर लें। ज़्यादा पराली समय-सीमा से पहले खरीदार तक पहुँचती है, और वही अतिरिक्त कमाई है। | ਦਿਨ ਭਰ ਲਈ ਇੱਕ ਹੋਰ ਟਰੱਕ, ਇੱਕ ਹੋਰ ਬੇਲਰ, ਜਾਂ ਦੋਵੇਂ ਕਿਰਾਏ 'ਤੇ ਲਓ। ਵੱਧ ਪਰਾਲੀ ਸਮਾਂ-ਸੀਮਾ ਤੋਂ ਪਹਿਲਾਂ ਖਰੀਦਦਾਰ ਤੱਕ ਪਹੁੰਚਦੀ ਹੈ, ਅਤੇ ਇਹੀ ਵਾਧੂ ਕਮਾਈ ਹੈ।
+Best choice: both. It makes INR # more after paying the hire. A truck and a baler together do more than the two apart. | सबसे अच्छा: दोनों। किराया देने के बाद ₹# ज़्यादा कमाई। ट्रक और बेलर साथ मिलकर अलग-अलग से ज़्यादा काम करते हैं। | ਸਭ ਤੋਂ ਵਧੀਆ: ਦੋਵੇਂ। ਕਿਰਾਇਆ ਦੇਣ ਤੋਂ ਬਾਅਦ ₹# ਵੱਧ ਕਮਾਈ। ਟਰੱਕ ਅਤੇ ਬੇਲਰ ਮਿਲ ਕੇ ਵੱਖ-ਵੱਖ ਨਾਲੋਂ ਵੱਧ ਕੰਮ ਕਰਦੇ ਹਨ।
+On this day an extra machine would not move any more straw. | इस दिन अतिरिक्त मशीन से ज़्यादा पराली नहीं उठेगी। | ਇਸ ਦਿਨ ਵਾਧੂ ਮਸ਼ੀਨ ਨਾਲ ਵੱਧ ਪਰਾਲੀ ਨਹੀਂ ਚੁੱਕੀ ਜਾਵੇਗੀ।
+As today | जैसा आज है | ਜਿਵੇਂ ਅੱਜ ਹੈ
+No change | कोई बदलाव नहीं | ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ
+One more truck | एक और ट्रक | ਇੱਕ ਹੋਰ ਟਰੱਕ
+One more baler | एक और बेलर | ਇੱਕ ਹੋਰ ਬੇਲਰ
+One bale is # t of extra straw. One coin is INR # made after the hire; red coins are money lost. | एक गांठ यानी # टन ज़्यादा पराली। एक सिक्का यानी किराए के बाद ₹# की कमाई; लाल सिक्के यानी घाटा। | ਇੱਕ ਗੰਢ ਭਾਵ # ਟਨ ਵੱਧ ਪਰਾਲੀ। ਇੱਕ ਸਿੱਕਾ ਭਾਵ ਕਿਰਾਏ ਤੋਂ ਬਾਅਦ ₹# ਦੀ ਕਮਾਈ; ਲਾਲ ਸਿੱਕੇ ਭਾਵ ਘਾਟਾ।
+Where does the money come from? | पैसा कहाँ से आता है? | ਪੈਸਾ ਕਿੱਥੋਂ ਆਉਂਦਾ ਹੈ?
+Straw sold | बिकी पराली | ਵਿਕੀ ਪਰਾਲੀ
+Extra straw | ज़्यादा पराली | ਵੱਧ ਪਰਾਲੀ
+Extra income | ज़्यादा कमाई | ਵੱਧ ਕਮਾਈ
+Made after hire | किराए के बाद कमाई | ਕਿਰਾਏ ਤੋਂ ਬਾਅਦ ਕਮਾਈ
+A tonne leaves the farmer INR # when sold direct to a plant: INR # less INR # of preparation, transport and handling. All prices are invented. Here none of the straw is baled yet, so figures differ from the Schedule tab. Two balers bale # t an hour each, start # hours before the first truck and take farms by deadline. A block is # hours. | सीधे प्लांट को बेचने पर किसान को एक टन के ₹# बचते हैं: ₹# में से तैयारी, ढुलाई और उठाई-रखाई के ₹# घटाकर। सब दाम काल्पनिक हैं। यहाँ पराली की गांठें अभी नहीं बनीं, इसलिए आँकड़े समय-सारणी टैब से अलग हैं। दो बेलर # टन प्रति घंटा गांठें बनाते हैं, पहले ट्रक से # घंटे पहले शुरू करते हैं और समय-सीमा के क्रम से खेत लेते हैं। एक ब्लॉक # घंटे का है। | ਸਿੱਧਾ ਪਲਾਂਟ ਨੂੰ ਵੇਚਣ 'ਤੇ ਕਿਸਾਨ ਨੂੰ ਇੱਕ ਟਨ ਦੇ ₹# ਬਚਦੇ ਹਨ: ₹# ਵਿੱਚੋਂ ਤਿਆਰੀ, ਢੁਆਈ ਅਤੇ ਚੁੱਕਣ-ਰੱਖਣ ਦੇ ₹# ਘਟਾ ਕੇ। ਸਾਰੇ ਭਾਅ ਕਾਲਪਨਿਕ ਹਨ। ਇੱਥੇ ਪਰਾਲੀ ਦੀਆਂ ਗੰਢਾਂ ਹਾਲੇ ਨਹੀਂ ਬਣੀਆਂ, ਇਸ ਲਈ ਅੰਕੜੇ ਸਮਾਂ-ਸਾਰਣੀ ਟੈਬ ਤੋਂ ਵੱਖਰੇ ਹਨ। ਦੋ ਬੇਲਰ # ਟਨ ਪ੍ਰਤੀ ਘੰਟਾ ਗੰਢਾਂ ਬਣਾਉਂਦੇ ਹਨ, ਪਹਿਲੇ ਟਰੱਕ ਤੋਂ # ਘੰਟੇ ਪਹਿਲਾਂ ਸ਼ੁਰੂ ਕਰਦੇ ਹਨ ਅਤੇ ਸਮਾਂ-ਸੀਮਾ ਦੇ ਕ੍ਰਮ ਨਾਲ ਖੇਤ ਲੈਂਦੇ ਹਨ। ਇੱਕ ਬਲਾਕ # ਘੰਟਿਆਂ ਦਾ ਹੈ।
+
+Request a pickup
+Get your straw picked up | अपनी पराली उठवाएँ | ਆਪਣੀ ਪਰਾਲੀ ਚੁਕਵਾਓ
+Four short steps. We find the truck and the buyer, and tell you when they come. This is a practice request: nothing is booked or paid. | चार छोटे चरण। ट्रक और खरीदार हम ढूँढते हैं और बताते हैं कि वे कब आएँगे। यह अभ्यास है: कुछ बुक नहीं होता, कोई पैसा नहीं लगता। | ਚਾਰ ਛੋਟੇ ਕਦਮ। ਟਰੱਕ ਅਤੇ ਖਰੀਦਦਾਰ ਅਸੀਂ ਲੱਭਦੇ ਹਾਂ ਅਤੇ ਦੱਸਦੇ ਹਾਂ ਕਿ ਉਹ ਕਦੋਂ ਆਉਣਗੇ। ਇਹ ਅਭਿਆਸ ਹੈ: ਕੁਝ ਬੁੱਕ ਨਹੀਂ ਹੁੰਦਾ, ਕੋਈ ਪੈਸਾ ਨਹੀਂ ਲੱਗਦਾ।
+Your field | आपका खेत | ਤੁਹਾਡਾ ਖੇਤ
+The straw | पराली | ਪਰਾਲੀ
+Pickup time | उठाने का समय | ਚੁੱਕਣ ਦਾ ਸਮਾਂ
+Selling | बिक्री | ਵਿਕਰੀ
+Which field is yours? | आपका खेत कौन सा है? | ਤੁਹਾਡਾ ਖੇਤ ਕਿਹੜਾ ਹੈ?
+Press your field on the map. Orange and pink fields can ask for a pickup. | नक्शे पर अपना खेत दबाएँ। नारंगी और गुलाबी खेत पराली उठवा सकते हैं। | ਨਕਸ਼ੇ 'ਤੇ ਆਪਣਾ ਖੇਤ ਦਬਾਓ। ਸੰਤਰੀ ਅਤੇ ਗੁਲਾਬੀ ਖੇਤ ਪਰਾਲੀ ਚੁਕਵਾ ਸਕਦੇ ਹਨ।
+Or find it by coordinates | या निर्देशांक से ढूँढें | ਜਾਂ ਨਿਰਦੇਸ਼ਾਂਕ ਨਾਲ ਲੱਭੋ
+Find my field | मेरा खेत ढूँढें | ਮੇਰਾ ਖੇਤ ਲੱਭੋ
+Use my location | मेरी जगह इस्तेमाल करें | ਮੇਰੀ ਥਾਂ ਵਰਤੋ
+Next: the straw | आगे: पराली | ਅੱਗੇ: ਪਰਾਲੀ
+Next: pickup time | आगे: उठाने का समय | ਅੱਗੇ: ਚੁੱਕਣ ਦਾ ਸਮਾਂ
+Next: selling | आगे: बिक्री | ਅੱਗੇ: ਵਿਕਰੀ
+Your request so far | अब तक का आपका अनुरोध | ਹੁਣ ਤੱਕ ਦੀ ਤੁਹਾਡੀ ਬੇਨਤੀ
+Not chosen yet | अभी चुना नहीं | ਹਾਲੇ ਚੁਣਿਆ ਨਹੀਂ
+Not said yet | अभी बताया नहीं | ਹਾਲੇ ਦੱਸਿਆ ਨਹੀਂ
+Fields come from the real satellite image of @. Trucks, buyers and prices are invented. Your requests stay in this browser. | खेत @ की असली सैटेलाइट तस्वीर से हैं। ट्रक, खरीदार और दाम काल्पनिक हैं। आपके अनुरोध इसी ब्राउज़र में रहते हैं। | ਖੇਤ @ ਦੀ ਅਸਲੀ ਸੈਟੇਲਾਈਟ ਤਸਵੀਰ ਤੋਂ ਹਨ। ਟਰੱਕ, ਖਰੀਦਦਾਰ ਅਤੇ ਭਾਅ ਕਾਲਪਨਿਕ ਹਨ। ਤੁਹਾਡੀਆਂ ਬੇਨਤੀਆਂ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ।
+Field @: # acres, about # t of straw. | खेत @: # एकड़, करीब # टन पराली। | ਖੇਤ @: # ਏਕੜ, ਲਗਭਗ # ਟਨ ਪਰਾਲੀ।
+Field @ | खेत @ | ਖੇਤ @
+Field @, # acres | खेत @, # एकड़ | ਖੇਤ @, # ਏਕੜ
+Field @, # ha | खेत @, # हेक्टेयर | ਖੇਤ @, # ਹੈਕਟੇਅਰ
+How big is the field? | खेत कितना बड़ा है? | ਖੇਤ ਕਿੰਨਾ ਵੱਡਾ ਹੈ?
+From space it looks like # acres. Change it if you know better. | अंतरिक्ष से यह # एकड़ दिखता है। सही पता हो तो बदल दें। | ਪੁਲਾੜ ਤੋਂ ਇਹ # ਏਕੜ ਦਿਸਦਾ ਹੈ। ਸਹੀ ਪਤਾ ਹੋਵੇ ਤਾਂ ਬਦਲ ਦਿਓ।
+Size in acres | एकड़ में आकार | ਏਕੜ ਵਿੱਚ ਆਕਾਰ
+Is the straw ready? | क्या पराली तैयार है? | ਕੀ ਪਰਾਲੀ ਤਿਆਰ ਹੈ?
+Baled and ready | गांठें बनी हैं, तैयार | ਗੰਢਾਂ ਬਣੀਆਂ ਹਨ, ਤਿਆਰ
+Yes, it is baled | हाँ, गांठें बनी हैं | ਹਾਂ, ਗੰਢਾਂ ਬਣੀਆਂ ਹਨ
+The field is cut and the bales are waiting | फ़सल कट गई है और गांठें रखी हैं | ਫ਼ਸਲ ਵੱਢੀ ਗਈ ਹੈ ਅਤੇ ਗੰਢਾਂ ਰੱਖੀਆਂ ਹਨ
+Cut, but not baled | कटी है, पर गांठें नहीं बनीं | ਵੱਢੀ ਹੈ, ਪਰ ਗੰਢਾਂ ਨਹੀਂ ਬਣੀਆਂ
+Cut, needs a baler | कटी है, बेलर चाहिए | ਵੱਢੀ ਹੈ, ਬੇਲਰ ਚਾਹੀਦਾ ਹੈ
+We book one of two shared balers before the truck | हम ट्रक से पहले दो साझा बेलरों में से एक बुक करते हैं | ਅਸੀਂ ਟਰੱਕ ਤੋਂ ਪਹਿਲਾਂ ਦੋ ਸਾਂਝੇ ਬੇਲਰਾਂ ਵਿੱਚੋਂ ਇੱਕ ਬੁੱਕ ਕਰਦੇ ਹਾਂ
+Not cut yet | अभी कटी नहीं | ਹਾਲੇ ਵੱਢੀ ਨਹੀਂ
+The crop is still standing | फ़सल अभी खड़ी है | ਫ਼ਸਲ ਹਾਲੇ ਖੜ੍ਹੀ ਹੈ
+When can a truck come? | ट्रक कब आ सकता है? | ਟਰੱਕ ਕਦੋਂ ਆ ਸਕਦਾ ਹੈ?
+Press the times that suit you. More time makes it easier to find a truck. | जो समय आपको ठीक लगे वे दबाएँ। ज़्यादा समय देने से ट्रक मिलना आसान होता है। | ਜੋ ਸਮਾਂ ਤੁਹਾਨੂੰ ਠੀਕ ਲੱਗੇ ਉਹ ਦਬਾਓ। ਵੱਧ ਸਮਾਂ ਦੇਣ ਨਾਲ ਟਰੱਕ ਮਿਲਣਾ ਸੌਖਾ ਹੁੰਦਾ ਹੈ।
+When must the field be empty | खेत कब तक खाली चाहिए | ਖੇਤ ਕਦੋਂ ਤੱਕ ਖਾਲੀ ਚਾਹੀਦਾ ਹੈ
+When must the field be empty? | खेत कब तक खाली चाहिए? | ਖੇਤ ਕਦੋਂ ਤੱਕ ਖਾਲੀ ਚਾਹੀਦਾ ਹੈ?
+No hurry | कोई जल्दी नहीं | ਕੋਈ ਕਾਹਲੀ ਨਹੀਂ
+How do you want to sell it? | आप इसे कैसे बेचना चाहते हैं? | ਤੁਸੀਂ ਇਸਨੂੰ ਕਿਵੇਂ ਵੇਚਣਾ ਚਾਹੁੰਦੇ ਹੋ?
+What matters most to you? | आपके लिए सबसे ज़रूरी क्या है? | ਤੁਹਾਡੇ ਲਈ ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ ਕੀ ਹੈ?
+What matters most | सबसे ज़रूरी क्या है | ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ ਕੀ ਹੈ
+A bit of everything | सब कुछ थोड़ा-थोड़ा | ਸਭ ਕੁਝ ਥੋੜ੍ਹਾ-ਥੋੜ੍ਹਾ
+More money | ज़्यादा पैसा | ਵੱਧ ਪੈਸਾ
+Field clear sooner | खेत जल्दी खाली | ਖੇਤ ਛੇਤੀ ਖਾਲੀ
+Paid sooner | पैसा जल्दी | ਪੈਸਾ ਛੇਤੀ
+Best match | सबसे सही | ਸਭ ਤੋਂ ਢੁਕਵਾਂ
+Local pickup | स्थानीय खरीदार | ਸਥਾਨਕ ਖਰੀਦਦਾਰ
+Direct to a plant | सीधे प्लांट को | ਸਿੱਧਾ ਪਲਾਂਟ ਨੂੰ
+Through @ | @ के ज़रिए | @ ਰਾਹੀਂ
+in your pocket | आपकी जेब में | ਤੁਹਾਡੀ ਜੇਬ ਵਿੱਚ
+Field clear in # day, paid in # days | खेत # दिन में खाली, पैसा # दिन में | ਖੇਤ # ਦਿਨ ਵਿੱਚ ਖਾਲੀ, ਪੈਸਾ # ਦਿਨਾਂ ਵਿੱਚ
+Field clear in # days, paid in # days | खेत # दिन में खाली, पैसा # दिन में | ਖੇਤ # ਦਿਨਾਂ ਵਿੱਚ ਖਾਲੀ, ਪੈਸਾ # ਦਿਨਾਂ ਵਿੱਚ
+Mock prices. The costs are preparation, transport and handling. | दाम काल्पनिक हैं। खर्च यानी तैयारी, ढुलाई और उठाई-रखाई। | ਭਾਅ ਕਾਲਪਨਿਕ ਹਨ। ਖਰਚਾ ਭਾਵ ਤਿਆਰੀ, ਢੁਆਈ ਅਤੇ ਚੁੱਕਣਾ-ਰੱਖਣਾ।
+Send my request | मेरा अनुरोध भेजें | ਮੇਰੀ ਬੇਨਤੀ ਭੇਜੋ
+Your requests | आपके अनुरोध | ਤੁਹਾਡੀਆਂ ਬੇਨਤੀਆਂ
+# acres, direct to a plant | # एकड़, सीधे प्लांट को | # ਏਕੜ, ਸਿੱਧਾ ਪਲਾਂਟ ਨੂੰ
+# acres, local pickup | # एकड़, स्थानीय खरीदार | # ਏਕੜ, ਸਥਾਨਕ ਖਰੀਦਦਾਰ
+# acres, through @ | # एकड़, @ के ज़रिए | # ਏਕੜ, @ ਰਾਹੀਂ
+Truck found | ट्रक मिल गया | ਟਰੱਕ ਮਿਲ ਗਿਆ
+Baler # works on your field, @ | बेलर # आपके खेत पर काम करेगा, @ | ਬੇਲਰ # ਤੁਹਾਡੇ ਖੇਤ 'ਤੇ ਕੰਮ ਕਰੇਗਾ, @
+: truck @ takes # t to @ | : ट्रक @ # टन @ ले जाएगा | : ਟਰੱਕ @ # ਟਨ @ ਲੈ ਜਾਵੇਗਾ
+A local buyer comes with their own transport for # t | स्थानीय खरीदार अपनी गाड़ी से # टन लेने आएगा | ਸਥਾਨਕ ਖਰੀਦਦਾਰ ਆਪਣੀ ਗੱਡੀ ਨਾਲ # ਟਨ ਲੈਣ ਆਵੇਗਾ
+Cancel the request for field @ | खेत @ का अनुरोध रद्द करें | ਖੇਤ @ ਦੀ ਬੇਨਤੀ ਰੱਦ ਕਰੋ
+The dispatcher sees the same requests, with inspections and the drivers' trip sheet, on the <>. | डिस्पैचर यही अनुरोध, जाँच और ड्राइवरों की सूची के साथ, यहाँ देखता है: <>। | ਡਿਸਪੈਚਰ ਇਹੀ ਬੇਨਤੀਆਂ, ਜਾਂਚ ਅਤੇ ਡਰਾਈਵਰਾਂ ਦੀ ਸੂਚੀ ਨਾਲ, ਇੱਥੇ ਦੇਖਦਾ ਹੈ: <>।
+That place is outside the # km square our satellite images cover. Choose a field on the map instead. | वह जगह हमारी सैटेलाइट तस्वीरों के # किमी के इलाके से बाहर है। नक्शे पर कोई खेत चुनें। | ਉਹ ਥਾਂ ਸਾਡੀਆਂ ਸੈਟੇਲਾਈਟ ਤਸਵੀਰਾਂ ਦੇ # ਕਿਮੀ ਦੇ ਇਲਾਕੇ ਤੋਂ ਬਾਹਰ ਹੈ। ਨਕਸ਼ੇ 'ਤੇ ਕੋਈ ਖੇਤ ਚੁਣੋ।
+Type two numbers, latitude first, like #, #. | दो अंक लिखें, पहले अक्षांश, जैसे #, #। | ਦੋ ਅੰਕ ਲਿਖੋ, ਪਹਿਲਾਂ ਅਕਸ਼ਾਂਸ਼, ਜਿਵੇਂ #, #।
+Your location is not available. Type the coordinates instead. | आपकी जगह नहीं मिल रही। निर्देशांक लिखें। | ਤੁਹਾਡੀ ਥਾਂ ਨਹੀਂ ਮਿਲ ਰਹੀ। ਨਿਰਦੇਸ਼ਾਂਕ ਲਿਖੋ।
+
+Crop map
+The harvest, seen from space | अंतरिक्ष से दिखती कटाई | ਪੁਲਾੜ ਤੋਂ ਦਿਸਦੀ ਵਾਢੀ
+# real fields in a # km square near @, watched by satellite from September to December. | @ के पास #2 किमी के इलाके में #1 असली खेत, सितंबर से दिसंबर तक सैटेलाइट से देखे गए। | @ ਨੇੜੇ #2 ਕਿਮੀ ਦੇ ਇਲਾਕੇ ਵਿੱਚ #1 ਅਸਲੀ ਖੇਤ, ਸਤੰਬਰ ਤੋਂ ਦਸੰਬਰ ਤੱਕ ਸੈਟੇਲਾਈਟ ਤੋਂ ਦੇਖੇ ਗਏ।
+@: # ha close to harvest, # ha already cut. | @: # हेक्टेयर कटाई के करीब, # हेक्टेयर कट चुकी। | @: # ਹੈਕਟੇਅਰ ਵਾਢੀ ਦੇ ਨੇੜੇ, # ਹੈਕਟੇਅਰ ਵੱਢੀ ਗਈ।
+The real image of @. It changes as you move through the season below. | @ की असली तस्वीर। नीचे मौसम में आगे बढ़ने पर यह बदलती है। | @ ਦੀ ਅਸਲੀ ਤਸਵੀਰ। ਹੇਠਾਂ ਰੁੱਤ ਵਿੱਚ ਅੱਗੇ ਵਧਣ 'ਤੇ ਇਹ ਬਦਲਦੀ ਹੈ।
+Watch the season pass | मौसम को बदलते देखें | ਰੁੱਤ ਬਦਲਦੀ ਦੇਖੋ
+Play season | मौसम चलाएँ | ਰੁੱਤ ਚਲਾਓ
+Colour the fields | खेतों को रंग दें | ਖੇਤਾਂ ਨੂੰ ਰੰਗ ਦਿਓ
+Show one stage only | सिर्फ़ एक अवस्था दिखाएँ | ਸਿਰਫ਼ ਇੱਕ ਅਵਸਥਾ ਦਿਖਾਓ
+Download farmer visit list (CSV) | किसानों से मिलने की सूची डाउनलोड करें (CSV) | ਕਿਸਾਨਾਂ ਨੂੰ ਮਿਲਣ ਦੀ ਸੂਚੀ ਡਾਊਨਲੋਡ ਕਰੋ (CSV)
+# maturing fields, largest first. A satellite sign only: ask the farmer. | # पकते खेत, सबसे बड़ा पहले। यह सिर्फ़ सैटेलाइट का इशारा है: किसान से पूछें। | # ਪੱਕਦੇ ਖੇਤ, ਸਭ ਤੋਂ ਵੱਡਾ ਪਹਿਲਾਂ। ਇਹ ਸਿਰਫ਼ ਸੈਟੇਲਾਈਟ ਦਾ ਇਸ਼ਾਰਾ ਹੈ: ਕਿਸਾਨ ਨੂੰ ਪੁੱਛੋ।
+Choose a field | एक खेत चुनें | ਇੱਕ ਖੇਤ ਚੁਣੋ
+Press a field to see its season, then ask for a pickup of its straw. | किसी खेत को दबाकर उसका मौसम देखें, फिर उसकी पराली उठवाएँ। | ਕਿਸੇ ਖੇਤ ਨੂੰ ਦਬਾ ਕੇ ਉਸਦੀ ਰੁੱਤ ਦੇਖੋ, ਫਿਰ ਉਸਦੀ ਪਰਾਲੀ ਚੁਕਵਾਓ।
+on @. Losing its green, but still standing. Time to ask the farmer about a harvest date. | , @ को। हरियाली घट रही है, पर फ़सल खड़ी है। किसान से कटाई की तारीख पूछने का समय। | , @ ਨੂੰ। ਹਰਿਆਲੀ ਘਟ ਰਹੀ ਹੈ, ਪਰ ਫ਼ਸਲ ਖੜ੍ਹੀ ਹੈ। ਕਿਸਾਨ ਤੋਂ ਵਾਢੀ ਦੀ ਤਾਰੀਖ ਪੁੱਛਣ ਦਾ ਸਮਾਂ।
+on @. No longer green, and dry. Any loose straw needs collecting soon, so ask the farmer. | , @ को। अब हरी नहीं, और सूखी है। खुली पराली जल्दी उठनी चाहिए, इसलिए किसान से पूछें। | , @ ਨੂੰ। ਹੁਣ ਹਰੀ ਨਹੀਂ, ਅਤੇ ਸੁੱਕੀ ਹੈ। ਖੁੱਲ੍ਹੀ ਪਰਾਲੀ ਛੇਤੀ ਚੁੱਕੀ ਜਾਣੀ ਚਾਹੀਦੀ ਹੈ, ਇਸ ਲਈ ਕਿਸਾਨ ਨੂੰ ਪੁੱਛੋ।
+Straw estimate: <> (# to # t) | पराली का अनुमान: <> (# से # टन) | ਪਰਾਲੀ ਦਾ ਅੰਦਾਜ਼ਾ: <> (# ਤੋਂ # ਟਨ)
+Assumes # to # t of straw per hectare, of which a baler picks up #% to #%. On a truck it weighs about # t, with #% water. Only the area comes from the satellite. | माना गया है: प्रति हेक्टेयर # से # टन पराली, जिसमें से बेलर #% से #% उठाता है। #6% पानी के साथ ट्रक पर वज़न करीब #5 टन। सैटेलाइट से सिर्फ़ क्षेत्रफल आता है। | ਮੰਨਿਆ ਗਿਆ ਹੈ: ਪ੍ਰਤੀ ਹੈਕਟੇਅਰ # ਤੋਂ # ਟਨ ਪਰਾਲੀ, ਜਿਸ ਵਿੱਚੋਂ ਬੇਲਰ #% ਤੋਂ #% ਚੁੱਕਦਾ ਹੈ। #6% ਪਾਣੀ ਨਾਲ ਟਰੱਕ 'ਤੇ ਵਜ਼ਨ ਲਗਭਗ #5 ਟਨ। ਸੈਟੇਲਾਈਟ ਤੋਂ ਸਿਰਫ਼ ਰਕਬਾ ਆਉਂਦਾ ਹੈ।
+Greenness and moisture of field @ over the season. The same numbers are in the table below. | पूरे मौसम में खेत @ की हरियाली और नमी। यही आँकड़े नीचे तालिका में हैं। | ਪੂਰੀ ਰੁੱਤ ਵਿੱਚ ਖੇਤ @ ਦੀ ਹਰਿਆਲੀ ਅਤੇ ਨਮੀ। ਇਹੀ ਅੰਕੜੇ ਹੇਠਾਂ ਸਾਰਣੀ ਵਿੱਚ ਹਨ।
+Show the numbers | आँकड़े दिखाएँ | ਅੰਕੜੇ ਦਿਖਾਓ
+Ask for a pickup of field @ | खेत @ की पराली उठवाएँ | ਖੇਤ @ ਦੀ ਪਰਾਲੀ ਚੁਕਵਾਓ
+Map of fields near @ on @ | @ के पास के खेतों का नक्शा, @ | @ ਨੇੜੇ ਖੇਤਾਂ ਦਾ ਨਕਸ਼ਾ, @
+Can the buyers take all this straw? | क्या खरीदार इतनी पराली ले सकते हैं? | ਕੀ ਖਰੀਦਦਾਰ ਇੰਨੀ ਪਰਾਲੀ ਲੈ ਸਕਦੇ ਹਨ?
+Our invented buyers can take # t a day. In the harvest rush, about <> more straw is freed than they could take in the same days, so it needs storage, more buyers or a longer collection window. | हमारे काल्पनिक खरीदार रोज़ # टन ले सकते हैं। कटाई के ज़ोर में करीब <> ज़्यादा पराली निकलती है जितनी वे उन दिनों में ले सकें, इसलिए गोदाम, और खरीदार या ज़्यादा दिन चाहिए। | ਸਾਡੇ ਕਾਲਪਨਿਕ ਖਰੀਦਦਾਰ ਰੋਜ਼ # ਟਨ ਲੈ ਸਕਦੇ ਹਨ। ਵਾਢੀ ਦੇ ਜ਼ੋਰ ਵਿੱਚ ਲਗਭਗ <> ਵੱਧ ਪਰਾਲੀ ਨਿਕਲਦੀ ਹੈ ਜਿੰਨੀ ਉਹ ਉਹਨਾਂ ਦਿਨਾਂ ਵਿੱਚ ਲੈ ਸਕਣ, ਇਸ ਲਈ ਗੋਦਾਮ, ਹੋਰ ਖਰੀਦਦਾਰ ਜਾਂ ਵੱਧ ਦਿਨ ਚਾਹੀਦੇ ਹਨ।
+Cut by | कब तक कटी | ਕਦੋਂ ਤੱਕ ਵੱਢੀ
+Estimated new straw | नई पराली का अनुमान | ਨਵੀਂ ਪਰਾਲੀ ਦਾ ਅੰਦਾਜ਼ਾ
+Buyers could take | खरीदार ले सकते थे | ਖਰੀਦਦਾਰ ਲੈ ਸਕਦੇ ਸਨ
+Difference | अंतर | ਫ਼ਰਕ
+Loaded tonnes estimated from field area, for this # km square only. A field counts on the first image where it looks cut. Buyers are assumed to take straw every day. This table counts every field; the alerts below count only the farmers who sell to us. | लदे टन खेत के क्षेत्रफल से अंदाज़े गए हैं, सिर्फ़ इस # किमी के इलाके के लिए। खेत उस पहली तस्वीर में गिना जाता है जिसमें वह कटा दिखे। माना गया है कि खरीदार रोज़ पराली लेते हैं। इस तालिका में हर खेत है; नीचे की चेतावनियों में सिर्फ़ वे किसान हैं जो हमें बेचते हैं। | ਲੱਦੇ ਟਨ ਖੇਤ ਦੇ ਰਕਬੇ ਤੋਂ ਅੰਦਾਜ਼ੇ ਗਏ ਹਨ, ਸਿਰਫ਼ ਇਸ # ਕਿਮੀ ਦੇ ਇਲਾਕੇ ਲਈ। ਖੇਤ ਉਸ ਪਹਿਲੀ ਤਸਵੀਰ ਵਿੱਚ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਉਹ ਵੱਢਿਆ ਦਿਸੇ। ਮੰਨਿਆ ਗਿਆ ਹੈ ਕਿ ਖਰੀਦਦਾਰ ਰੋਜ਼ ਪਰਾਲੀ ਲੈਂਦੇ ਹਨ। ਇਸ ਸਾਰਣੀ ਵਿੱਚ ਹਰ ਖੇਤ ਹੈ; ਹੇਠਾਂ ਦੀਆਂ ਚੇਤਾਵਨੀਆਂ ਵਿੱਚ ਸਿਰਫ਼ ਉਹ ਕਿਸਾਨ ਹਨ ਜੋ ਸਾਨੂੰ ਵੇਚਦੇ ਹਨ।
+Will the buyers have enough next week? | क्या अगले हफ़्ते खरीदारों के पास काफ़ी होगी? | ਕੀ ਅਗਲੇ ਹਫ਼ਤੇ ਖਰੀਦਦਾਰਾਂ ਕੋਲ ਕਾਫ਼ੀ ਹੋਵੇਗੀ?
+Share of farmers who sell to our buyers | हमारे खरीदारों को बेचने वाले किसानों का हिस्सा | ਸਾਡੇ ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਵੇਚਣ ਵਾਲੇ ਕਿਸਾਨਾਂ ਦਾ ਹਿੱਸਾ
+Buyer alerts for the three weeks after @ | @ के बाद के तीन हफ़्तों की खरीदार चेतावनियाँ | @ ਤੋਂ ਬਾਅਦ ਦੇ ਤਿੰਨ ਹਫ਼ਤਿਆਂ ਦੀਆਂ ਖਰੀਦਦਾਰ ਚੇਤਾਵਨੀਆਂ
+Expected straw | संभावित पराली | ਸੰਭਾਵਿਤ ਪਰਾਲੀ
+Buyers need | खरीदारों की ज़रूरत | ਖਰੀਦਦਾਰਾਂ ਦੀ ਲੋੜ
+No field is marked maturing on this image, so there is nothing to forecast from it. | इस तस्वीर में कोई खेत पकता हुआ नहीं दिखता, इसलिए आगे का अनुमान नहीं है। | ਇਸ ਤਸਵੀਰ ਵਿੱਚ ਕੋਈ ਖੇਤ ਪੱਕਦਾ ਨਹੀਂ ਦਿਸਦਾ, ਇਸ ਲਈ ਅੱਗੇ ਦਾ ਅਨੁਮਾਨ ਨਹੀਂ ਹੈ।
+An estimate on assumed chances, not a forecast: #%, #% and #% that a maturing field is cut in the first, second and third week. Buyers need their invented minimum orders every day. Fields already cut are left out. | मानी हुई संभावनाओं पर अंदाज़ा, भविष्यवाणी नहीं: पकता खेत पहले, दूसरे और तीसरे हफ़्ते में कटने की संभावना #%, #% और #%। खरीदारों को अपने काल्पनिक न्यूनतम ऑर्डर रोज़ चाहिए। कट चुके खेत शामिल नहीं हैं। | ਮੰਨੀਆਂ ਸੰਭਾਵਨਾਵਾਂ 'ਤੇ ਅੰਦਾਜ਼ਾ, ਭਵਿੱਖਬਾਣੀ ਨਹੀਂ: ਪੱਕਦਾ ਖੇਤ ਪਹਿਲੇ, ਦੂਜੇ ਅਤੇ ਤੀਜੇ ਹਫ਼ਤੇ ਵਿੱਚ ਵੱਢੇ ਜਾਣ ਦੀ ਸੰਭਾਵਨਾ #%, #% ਅਤੇ #%। ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਆਪਣੇ ਕਾਲਪਨਿਕ ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਰੋਜ਼ ਚਾਹੀਦੇ ਹਨ। ਵੱਢੇ ਜਾ ਚੁੱਕੇ ਖੇਤ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ।
+Can we trust the word "maturing"? | क्या "पक रही" पर भरोसा कर सकते हैं? | ਕੀ "ਪੱਕ ਰਹੀ" 'ਤੇ ਭਰੋਸਾ ਕਰ ਸਕਦੇ ਹਾਂ?
+For each image date we looked at the following images, about two weeks on, to see which fields were cut. A calendar cannot tell fields apart, so its guess covers every field still standing. | हर तस्वीर के बाद हमने करीब दो हफ़्ते आगे की तस्वीरें देखीं कि कौन से खेत कटे। कैलेंडर खेतों में फ़र्क नहीं कर सकता, इसलिए उसका अंदाज़ा हर खड़े खेत पर है। | ਹਰ ਤਸਵੀਰ ਤੋਂ ਬਾਅਦ ਅਸੀਂ ਲਗਭਗ ਦੋ ਹਫ਼ਤੇ ਅੱਗੇ ਦੀਆਂ ਤਸਵੀਰਾਂ ਦੇਖੀਆਂ ਕਿ ਕਿਹੜੇ ਖੇਤ ਵੱਢੇ ਗਏ। ਕੈਲੰਡਰ ਖੇਤਾਂ ਵਿੱਚ ਫ਼ਰਕ ਨਹੀਂ ਕਰ ਸਕਦਾ, ਇਸ ਲਈ ਉਸਦਾ ਅੰਦਾਜ਼ਾ ਹਰ ਖੜ੍ਹੇ ਖੇਤ 'ਤੇ ਹੈ।
+Image date | तस्वीर की तारीख | ਤਸਵੀਰ ਦੀ ਤਾਰੀਖ
+Looked ahead | कितना आगे देखा | ਕਿੰਨਾ ਅੱਗੇ ਦੇਖਿਆ
+Maturing fields that were cut | पकते खेत जो कटे | ਪੱਕਦੇ ਖੇਤ ਜੋ ਵੱਢੇ ਗਏ
+All standing fields that were cut | सब खड़े खेत जो कटे | ਸਾਰੇ ਖੜ੍ਹੇ ਖੇਤ ਜੋ ਵੱਢੇ ਗਏ
+The label helps most before the harvest peak. Once nearly every field is being cut, it adds nothing. This is not ground truth: "cut" is judged from the same satellite images, with limits chosen after looking at this season. | यह नाम कटाई के ज़ोर से पहले सबसे ज़्यादा काम आता है। जब लगभग हर खेत कट रहा हो तब इससे कुछ नया पता नहीं चलता। यह ज़मीनी सच नहीं है: "कटा" भी उन्हीं सैटेलाइट तस्वीरों से तय होता है, और सीमाएँ यही मौसम देखकर चुनी गईं। | ਇਹ ਨਾਮ ਵਾਢੀ ਦੇ ਜ਼ੋਰ ਤੋਂ ਪਹਿਲਾਂ ਸਭ ਤੋਂ ਵੱਧ ਕੰਮ ਆਉਂਦਾ ਹੈ। ਜਦੋਂ ਲਗਭਗ ਹਰ ਖੇਤ ਵੱਢਿਆ ਜਾ ਰਿਹਾ ਹੋਵੇ ਤਾਂ ਇਸ ਤੋਂ ਕੁਝ ਨਵਾਂ ਪਤਾ ਨਹੀਂ ਲੱਗਦਾ। ਇਹ ਜ਼ਮੀਨੀ ਸੱਚ ਨਹੀਂ ਹੈ: "ਵੱਢਿਆ" ਵੀ ਉਹਨਾਂ ਹੀ ਸੈਟੇਲਾਈਟ ਤਸਵੀਰਾਂ ਤੋਂ ਤੈਅ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਹੱਦਾਂ ਇਹੀ ਰੁੱਤ ਦੇਖ ਕੇ ਚੁਣੀਆਂ ਗਈਆਂ।
+How to read this map | यह नक्शा कैसे पढ़ें | ਇਹ ਨਕਸ਼ਾ ਕਿਵੇਂ ਪੜ੍ਹੀਏ
+Field borders are worked out from the images and are not surveyed. Stages come from simple rules on how green and how moist a field looks, and have not been checked on the ground. Each date uses only images taken up to that day. A satellite cannot tell that straw is ready to collect, so a farmer must confirm before a truck is booked. | खेतों की सीमाएँ तस्वीरों से निकाली गई हैं, नापी नहीं गईं। अवस्थाएँ सरल नियमों से आती हैं कि खेत कितना हरा और नम दिखता है, और ज़मीन पर जाँची नहीं गईं। हर तारीख में सिर्फ़ उस दिन तक की तस्वीरें इस्तेमाल होती हैं। सैटेलाइट यह नहीं बता सकता कि पराली उठाने को तैयार है, इसलिए ट्रक बुक होने से पहले किसान की हाँ ज़रूरी है। | ਖੇਤਾਂ ਦੀਆਂ ਹੱਦਾਂ ਤਸਵੀਰਾਂ ਤੋਂ ਕੱਢੀਆਂ ਗਈਆਂ ਹਨ, ਮਿਣੀਆਂ ਨਹੀਂ ਗਈਆਂ। ਅਵਸਥਾਵਾਂ ਸਰਲ ਨਿਯਮਾਂ ਤੋਂ ਆਉਂਦੀਆਂ ਹਨ ਕਿ ਖੇਤ ਕਿੰਨਾ ਹਰਾ ਅਤੇ ਨਮ ਦਿਸਦਾ ਹੈ, ਅਤੇ ਜ਼ਮੀਨ 'ਤੇ ਜਾਂਚੀਆਂ ਨਹੀਂ ਗਈਆਂ। ਹਰ ਤਾਰੀਖ ਵਿੱਚ ਸਿਰਫ਼ ਉਸ ਦਿਨ ਤੱਕ ਦੀਆਂ ਤਸਵੀਰਾਂ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਸੈਟੇਲਾਈਟ ਇਹ ਨਹੀਂ ਦੱਸ ਸਕਦਾ ਕਿ ਪਰਾਲੀ ਚੁੱਕਣ ਲਈ ਤਿਆਰ ਹੈ, ਇਸ ਲਈ ਟਰੱਕ ਬੁੱਕ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿਸਾਨ ਦੀ ਹਾਂ ਜ਼ਰੂਰੀ ਹੈ।
+Images: Copernicus Sentinel-# L#A, from Element # Earth Search on AWS. Contains modified Copernicus Sentinel data #. | तस्वीरें: Copernicus Sentinel-# L#A, स्रोत Element # Earth Search, AWS। इसमें बदला हुआ Copernicus Sentinel डेटा # शामिल है। | ਤਸਵੀਰਾਂ: Copernicus Sentinel-# L#A, ਸਰੋਤ Element # Earth Search, AWS। ਇਸ ਵਿੱਚ ਬਦਲਿਆ Copernicus Sentinel ਡਾਟਾ # ਸ਼ਾਮਲ ਹੈ।
+@: Growing, # ha | @: बढ़ रही, # हेक्टेयर | @: ਵਧ ਰਹੀ, # ਹੈਕਟੇਅਰ
+@: Maturing, # ha | @: पक रही, # हेक्टेयर | @: ਪੱਕ ਰਹੀ, # ਹੈਕਟੇਅਰ
+@: Harvested, # ha | @: कट चुकी, # हेक्टेयर | @: ਵੱਢੀ ਗਈ, # ਹੈਕਟੇਅਰ
+@: Next crop, # ha | @: अगली फ़सल, # हेक्टेयर | @: ਅਗਲੀ ਫ਼ਸਲ, # ਹੈਕਟੇਅਰ
+@: Unknown, # ha | @: पता नहीं, # हेक्टेयर | @: ਪਤਾ ਨਹੀਂ, # ਹੈਕਟੇਅਰ
+@: Growing, greenness #, moisture # | @: बढ़ रही, हरियाली #, नमी # | @: ਵਧ ਰਹੀ, ਹਰਿਆਲੀ #, ਨਮੀ #
+@: Maturing, greenness #, moisture # | @: पक रही, हरियाली #, नमी # | @: ਪੱਕ ਰਹੀ, ਹਰਿਆਲੀ #, ਨਮੀ #
+@: Harvested, greenness #, moisture # | @: कट चुकी, हरियाली #, नमी # | @: ਵੱਢੀ ਗਈ, ਹਰਿਆਲੀ #, ਨਮੀ #
+@: Harvested, greenness #, moisture -# | @: कट चुकी, हरियाली #, नमी -# | @: ਵੱਢੀ ਗਈ, ਹਰਿਆਲੀ #, ਨਮੀ -#
+@: Next crop, greenness #, moisture # | @: अगली फ़सल, हरियाली #, नमी # | @: ਅਗਲੀ ਫ਼ਸਲ, ਹਰਿਆਲੀ #, ਨਮੀ #
+@: Next crop, greenness #, moisture -# | @: अगली फ़सल, हरियाली #, नमी -# | @: ਅਗਲੀ ਫ਼ਸਲ, ਹਰਿਆਲੀ #, ਨਮੀ -#
+@: Unknown, greenness #, moisture # | @: पता नहीं, हरियाली #, नमी # | @: ਪਤਾ ਨਹੀਂ, ਹਰਿਆਲੀ #, ਨਮੀ #
+@: Unknown, greenness #, moisture #, hazy | @: पता नहीं, हरियाली #, नमी #, धुंध | @: ਪਤਾ ਨਹੀਂ, ਹਰਿਆਲੀ #, ਨਮੀ #, ਧੁੰਦ
+Farmers' requests from the @ image. | @ की तस्वीर से किसानों के अनुरोध। | @ ਦੀ ਤਸਵੀਰ ਤੋਂ ਕਿਸਾਨਾਂ ਦੀਆਂ ਬੇਨਤੀਆਂ।
+Field @, # ha, blocks # to #, direct to a plant | खेत @, # हेक्टेयर, ब्लॉक # से #, सीधे प्लांट को | ਖੇਤ @, # ਹੈਕਟੇਅਰ, ਬਲਾਕ # ਤੋਂ #, ਸਿੱਧਾ ਪਲਾਂਟ ਨੂੰ
+Field @, # ha, blocks # to #, direct to a plant, not yet baled | खेत @, # हेक्टेयर, ब्लॉक # से #, सीधे प्लांट को, गांठें नहीं बनीं | ਖੇਤ @, # ਹੈਕਟੇਅਰ, ਬਲਾਕ # ਤੋਂ #, ਸਿੱਧਾ ਪਲਾਂਟ ਨੂੰ, ਗੰਢਾਂ ਨਹੀਂ ਬਣੀਆਂ
+Field @, # ha, blocks # to #, local pickup | खेत @, # हेक्टेयर, ब्लॉक # से #, स्थानीय खरीदार | ਖੇਤ @, # ਹੈਕਟੇਅਰ, ਬਲਾਕ # ਤੋਂ #, ਸਥਾਨਕ ਖਰੀਦਦਾਰ
+Field @, # ha, blocks # to #, local pickup, not yet baled | खेत @, # हेक्टेयर, ब्लॉक # से #, स्थानीय खरीदार, गांठें नहीं बनीं | ਖੇਤ @, # ਹੈਕਟੇਅਰ, ਬਲਾਕ # ਤੋਂ #, ਸਥਾਨਕ ਖਰੀਦਦਾਰ, ਗੰਢਾਂ ਨਹੀਂ ਬਣੀਆਂ
+Field @, # ha, blocks # to #, through @ | खेत @, # हेक्टेयर, ब्लॉक # से #, @ के ज़रिए | ਖੇਤ @, # ਹੈਕਟੇਅਰ, ਬਲਾਕ # ਤੋਂ #, @ ਰਾਹੀਂ
+Field @, # ha, blocks # to #, through @, not yet baled | खेत @, # हेक्टेयर, ब्लॉक # से #, @ के ज़रिए, गांठें नहीं बनीं | ਖੇਤ @, # ਹੈਕਟੇਅਰ, ਬਲਾਕ # ਤੋਂ #, @ ਰਾਹੀਂ, ਗੰਢਾਂ ਨਹੀਂ ਬਣੀਆਂ
+Your pickup plan | आपकी उठान की योजना | ਤੁਹਾਡੀ ਚੁਕਾਈ ਦੀ ਯੋਜਨਾ
+Download trip sheet (CSV) | चक्करों की सूची डाउनलोड करें (CSV) | ਗੇੜਿਆਂ ਦੀ ਸੂਚੀ ਡਾਊਨਲੋਡ ਕਰੋ (CSV)
+The list is kept in this browser, so it is still here after a refresh. | सूची इसी ब्राउज़र में रहती है, इसलिए पेज दोबारा खोलने पर भी मिलेगी। | ਸੂਚੀ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ, ਇਸ ਲਈ ਪੰਨਾ ਦੁਬਾਰਾ ਖੋਲ੍ਹਣ 'ਤੇ ਵੀ ਮਿਲੇਗੀ।
+Trucks, buyers and the yard are invented. Tonnes are loaded weights estimated from field area, and each field's straw is split into loads of up to # t. | ट्रक, खरीदार और यार्ड काल्पनिक हैं। टन लदा हुआ वज़न है जो खेत के क्षेत्रफल से अंदाज़ा गया है, और हर खेत की पराली # टन तक के लोड में बाँटी जाती है। | ਟਰੱਕ, ਖਰੀਦਦਾਰ ਅਤੇ ਯਾਰਡ ਕਾਲਪਨਿਕ ਹਨ। ਟਨ ਲੱਦਿਆ ਵਜ਼ਨ ਹੈ ਜੋ ਖੇਤ ਦੇ ਰਕਬੇ ਤੋਂ ਅੰਦਾਜ਼ਿਆ ਗਿਆ ਹੈ, ਅਤੇ ਹਰ ਖੇਤ ਦੀ ਪਰਾਲੀ # ਟਨ ਤੱਕ ਦੇ ਲੋਡਾਂ ਵਿੱਚ ਵੰਡੀ ਜਾਂਦੀ ਹੈ।
+(# t) goes to the local buyer, who brings their own transport. | (# टन) स्थानीय खरीदार को जाती है, जो अपनी गाड़ी लाता है। | (# ਟਨ) ਸਥਾਨਕ ਖਰੀਦਦਾਰ ਨੂੰ ਜਾਂਦੀ ਹੈ, ਜੋ ਆਪਣੀ ਗੱਡੀ ਲਿਆਉਂਦਾ ਹੈ।
+, # km of driving. | , # किमी का सफ़र। | , # ਕਿਮੀ ਦਾ ਸਫ਼ਰ।
+
+Hire a baler
+Which side are you on? | आप किस तरफ़ हैं? | ਤੁਸੀਂ ਕਿਸ ਪਾਸੇ ਹੋ?
+I need a baler | मुझे बेलर चाहिए | ਮੈਨੂੰ ਬੇਲਰ ਚਾਹੀਦਾ ਹੈ
+I own the shared balers | साझा बेलर मेरे हैं | ਸਾਂਝੇ ਬੇਲਰ ਮੇਰੇ ਹਨ
+Hire a baler near you | अपने पास का बेलर किराए पर लें | ਆਪਣੇ ਨੇੜੇ ਦਾ ਬੇਲਰ ਕਿਰਾਏ 'ਤੇ ਲਓ
+# balers around @. Say where your field is and how big it is, and see what each would cost you and when it is free. | @ के आसपास # बेलर। बताएँ कि खेत कहाँ और कितना बड़ा है, और देखें कि हर बेलर कितने का पड़ेगा और कब खाली है। | @ ਦੇ ਆਸ-ਪਾਸ # ਬੇਲਰ। ਦੱਸੋ ਕਿ ਖੇਤ ਕਿੱਥੇ ਅਤੇ ਕਿੰਨਾ ਵੱਡਾ ਹੈ, ਅਤੇ ਦੇਖੋ ਕਿ ਹਰ ਬੇਲਰ ਕਿੰਨੇ ਦਾ ਪਵੇਗਾ ਅਤੇ ਕਦੋਂ ਖਾਲੀ ਹੈ।
+Field near | खेत के पास का कस्बा | ਖੇਤ ਨੇੜਲਾ ਕਸਬਾ
+Sort by | क्रम | ਤਰਤੀਬ
+Cheapest | सबसे सस्ता | ਸਭ ਤੋਂ ਸਸਤਾ
+Nearest | सबसे पास | ਸਭ ਤੋਂ ਨੇੜੇ
+Free soonest | सबसे जल्दी खाली | ਸਭ ਤੋਂ ਛੇਤੀ ਖਾਲੀ
+@, # km away in @ | @, # किमी दूर, @ में | @, # ਕਿਮੀ ਦੂਰ, @ ਵਿੱਚ
+@ from @, # km away | @, @ से, # किमी दूर | @, @ ਤੋਂ, # ਕਿਮੀ ਦੂਰ
+free @ | @ खाली | @ ਖਾਲੀ
+Free @ | @ खाली | @ ਖਾਲੀ
+The four spots before each baler are tomorrow's blocks: a bale means another farmer has it, a flag is yours. | हर बेलर के आगे की चार जगहें कल के ब्लॉक हैं: गांठ यानी किसी और किसान के पास है, झंडा यानी आपका। | ਹਰ ਬੇਲਰ ਅੱਗੇ ਦੀਆਂ ਚਾਰ ਥਾਵਾਂ ਭਲਕ ਦੇ ਬਲਾਕ ਹਨ: ਗੰਢ ਭਾਵ ਕਿਸੇ ਹੋਰ ਕਿਸਾਨ ਕੋਲ ਹੈ, ਝੰਡਾ ਭਾਵ ਤੁਹਾਡਾ।
+Every baler, and what it would cost you | हर बेलर और उसका खर्च | ਹਰ ਬੇਲਰ ਅਤੇ ਉਸਦਾ ਖਰਚਾ
+For # acres near @, about # t of straw. Press one to see its week. | @ के पास # एकड़ के लिए, करीब # टन पराली। किसी को दबाकर उसका हफ़्ता देखें। | @ ਨੇੜੇ # ਏਕੜ ਲਈ, ਲਗਭਗ # ਟਨ ਪਰਾਲੀ। ਕਿਸੇ ਨੂੰ ਦਬਾ ਕੇ ਉਸਦਾ ਹਫ਼ਤਾ ਦੇਖੋ।
+For # acres near #, #, about # t of straw. Press one to see its week. | #2, #3 के पास #1 एकड़ के लिए, करीब #4 टन पराली। किसी को दबाकर उसका हफ़्ता देखें। | #2, #3 ਨੇੜੇ #1 ਏਕੜ ਲਈ, ਲਗਭਗ #4 ਟਨ ਪਰਾਲੀ। ਕਿਸੇ ਨੂੰ ਦਬਾ ਕੇ ਉਸਦਾ ਹਫ਼ਤਾ ਦੇਖੋ।
+Who has @ baler this week? | इस हफ़्ते @ का बेलर किसके पास है? | ਇਸ ਹਫ਼ਤੇ @ ਦਾ ਬੇਲਰ ਕਿਸ ਕੋਲ ਹੈ?
+Your job takes # block of # hours with the drive. Press a free time to book it. | आपका काम आने-जाने समेत #2 घंटे के #1 ब्लॉक में होगा। बुक करने के लिए कोई खाली समय दबाएँ। | ਤੁਹਾਡਾ ਕੰਮ ਆਉਣ-ਜਾਣ ਸਮੇਤ #2 ਘੰਟਿਆਂ ਦੇ #1 ਬਲਾਕ ਵਿੱਚ ਹੋਵੇਗਾ। ਬੁੱਕ ਕਰਨ ਲਈ ਕੋਈ ਖਾਲੀ ਸਮਾਂ ਦਬਾਓ।
+Your job takes # blocks of # hours with the drive. Press a free time to book it. | आपका काम आने-जाने समेत #2 घंटे के #1 ब्लॉक में होगा। बुक करने के लिए कोई खाली समय दबाएँ। | ਤੁਹਾਡਾ ਕੰਮ ਆਉਣ-ਜਾਣ ਸਮੇਤ #2 ਘੰਟਿਆਂ ਦੇ #1 ਬਲਾਕਾਂ ਵਿੱਚ ਹੋਵੇਗਾ। ਬੁੱਕ ਕਰਨ ਲਈ ਕੋਈ ਖਾਲੀ ਸਮਾਂ ਦਬਾਓ।
+Book @ from @ | @ को @ से बुक करें | @ ਨੂੰ @ ਤੋਂ ਬੁੱਕ ਕਰੋ
+Farm in @, # acres | @ का खेत, # एकड़ | @ ਦਾ ਖੇਤ, # ਏਕੜ
+of straw baled | पराली की गांठें | ਪਰਾਲੀ ਦੀਆਂ ਗੰਢਾਂ
+, and INR # for each km there and back | , और आने-जाने के हर किमी के ₹# | , ਅਤੇ ਆਉਣ-ਜਾਣ ਦੇ ਹਰ ਕਿਮੀ ਦੇ ₹#
+Comes with | साथ में | ਨਾਲ
+tractor, driver and twine | ट्रैक्टर, ड्राइवर और रस्सी | ਟਰੈਕਟਰ, ਡਰਾਈਵਰ ਅਤੇ ਰੱਸੀ
+driver and twine, bring your own tractor | ड्राइवर और रस्सी, ट्रैक्टर अपना लाएँ | ਡਰਾਈਵਰ ਅਤੇ ਰੱਸੀ, ਟਰੈਕਟਰ ਆਪਣਾ ਲਿਆਓ
+tractor and driver, twine is extra | ट्रैक्टर और ड्राइवर, रस्सी के अलग पैसे | ਟਰੈਕਟਰ ਅਤੇ ਡਰਾਈਵਰ, ਰੱਸੀ ਦੇ ਵੱਖਰੇ ਪੈਸੇ
+tractor, driver, twine and raking | ट्रैक्टर, ड्राइवर, रस्सी और रेकिंग | ਟਰੈਕਟਰ, ਡਰਾਈਵਰ, ਰੱਸੀ ਅਤੇ ਰੇਕਿੰਗ
+Up to #% moisture | #% नमी तक | #% ਨਮੀ ਤੱਕ
+, wetter straw blocks it | , इससे गीली पराली इसे जाम कर देती है | , ਇਸ ਤੋਂ ਗਿੱਲੀ ਪਰਾਲੀ ਇਸਨੂੰ ਜਾਮ ਕਰ ਦਿੰਦੀ ਹੈ
+for each tonne of yours | आपके हर टन के | ਤੁਹਾਡੇ ਹਰ ਟਨ ਦੇ
+Where do they come from? | ये कहाँ से आते हैं? | ਇਹ ਕਿੱਥੋਂ ਆਉਂਦੇ ਹਨ?
+Green is your field, brown is where a baler stands. Click the map to move your field, or press a baler. | हरा आपका खेत है, भूरा जहाँ बेलर खड़ा है। खेत बदलने के लिए नक्शे पर क्लिक करें, या कोई बेलर दबाएँ। | ਹਰਾ ਤੁਹਾਡਾ ਖੇਤ ਹੈ, ਭੂਰਾ ਜਿੱਥੇ ਬੇਲਰ ਖੜ੍ਹਾ ਹੈ। ਖੇਤ ਬਦਲਣ ਲਈ ਨਕਸ਼ੇ 'ਤੇ ਕਲਿੱਕ ਕਰੋ, ਜਾਂ ਕੋਈ ਬੇਲਰ ਦਬਾਓ।
+Or type your field's coordinates | या अपने खेत के निर्देशांक लिखें | ਜਾਂ ਆਪਣੇ ਖੇਤ ਦੇ ਨਿਰਦੇਸ਼ਾਂਕ ਲਿਖੋ
+Put it there | वहाँ रखें | ਉੱਥੇ ਰੱਖੋ
+Map for choosing locations | जगह चुनने का नक्शा | ਥਾਂ ਚੁਣਨ ਦਾ ਨਕਸ਼ਾ
+The balers, their prices and other farmers' bookings are invented; the towns are real. Distance is the straight line times #. Your bookings stay in this browser. | बेलर, उनके दाम और दूसरे किसानों की बुकिंग काल्पनिक हैं; कस्बे असली हैं। दूरी सीधी लकीर × # है। आपकी बुकिंग इसी ब्राउज़र में रहती है। | ਬੇਲਰ, ਉਹਨਾਂ ਦੇ ਭਾਅ ਅਤੇ ਦੂਜੇ ਕਿਸਾਨਾਂ ਦੀ ਬੁਕਿੰਗ ਕਾਲਪਨਿਕ ਹਨ; ਕਸਬੇ ਅਸਲੀ ਹਨ। ਦੂਰੀ ਸਿੱਧੀ ਲਕੀਰ × # ਹੈ। ਤੁਹਾਡੀ ਬੁਕਿੰਗ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ।
+Your bookings | आपकी बुकिंग | ਤੁਹਾਡੀ ਬੁਕਿੰਗ
+The baler owner's day | बेलर मालिक का दिन | ਬੇਲਰ ਮਾਲਕ ਦਾ ਦਿਨ
+Press a block to keep the baler for your own fields, and press again to release it. Farmers' baling is booked only into free blocks, and their pickups move to match. | बेलर अपने खेतों के लिए रखना हो तो ब्लॉक दबाएँ, छोड़ने के लिए फिर दबाएँ। किसानों का काम सिर्फ़ खाली ब्लॉकों में बुक होता है, और उनकी उठान उसी हिसाब से बदलती है। | ਬੇਲਰ ਆਪਣੇ ਖੇਤਾਂ ਲਈ ਰੱਖਣਾ ਹੋਵੇ ਤਾਂ ਬਲਾਕ ਦਬਾਓ, ਛੱਡਣ ਲਈ ਫਿਰ ਦਬਾਓ। ਕਿਸਾਨਾਂ ਦਾ ਕੰਮ ਸਿਰਫ਼ ਖਾਲੀ ਬਲਾਕਾਂ ਵਿੱਚ ਬੁੱਕ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਉਹਨਾਂ ਦੀ ਚੁਕਾਈ ਉਸੇ ਹਿਸਾਬ ਨਾਲ ਬਦਲਦੀ ਹੈ।
+No hire yet | अभी कोई बुकिंग नहीं | ਹਾਲੇ ਕੋਈ ਬੁਕਿੰਗ ਨਹੀਂ
+Not hired yet | अभी किराए पर नहीं | ਹਾਲੇ ਕਿਰਾਏ 'ਤੇ ਨਹੀਂ
+# hired, # for your own use, # free | # किराए पर, # आपके अपने काम के, # खाली | # ਕਿਰਾਏ 'ਤੇ, # ਤੁਹਾਡੇ ਆਪਣੇ ਕੰਮ ਦੇ, # ਖਾਲੀ
+The four spots before each baler are its blocks: a bale is a hired block, a flag is one you keep. | हर बेलर के आगे की चार जगहें उसके ब्लॉक हैं: गांठ यानी किराए पर दिया ब्लॉक, झंडा यानी जो आपने रखा। | ਹਰ ਬੇਲਰ ਅੱਗੇ ਦੀਆਂ ਚਾਰ ਥਾਵਾਂ ਉਸਦੇ ਬਲਾਕ ਹਨ: ਗੰਢ ਭਾਵ ਕਿਰਾਏ 'ਤੇ ਦਿੱਤਾ ਬਲਾਕ, ਝੰਡਾ ਭਾਵ ਜੋ ਤੁਸੀਂ ਰੱਖਿਆ।
+Your calendar | आपका कैलेंडर | ਤੁਹਾਡਾ ਕੈਲੰਡਰ
+My own use | मेरे अपने काम के लिए | ਮੇਰੇ ਆਪਣੇ ਕੰਮ ਲਈ
+Keep baler # in block # | बेलर # को ब्लॉक # में अपने पास रखें | ਬੇਲਰ # ਨੂੰ ਬਲਾਕ # ਵਿੱਚ ਆਪਣੇ ਕੋਲ ਰੱਖੋ
+Farm list | खेतों की सूची | ਖੇਤਾਂ ਦੀ ਸੂਚੀ
+No farmer has asked for baling yet. On <>, choose "Cut, but not baled". | अभी किसी किसान ने बेलिंग नहीं माँगी। <> पर "कटी है, पर गांठें नहीं बनीं" चुनें। | ਹਾਲੇ ਕਿਸੇ ਕਿਸਾਨ ਨੇ ਬੇਲਿੰਗ ਨਹੀਂ ਮੰਗੀ। <> 'ਤੇ "ਵੱਢੀ ਹੈ, ਪਰ ਗੰਢਾਂ ਨਹੀਂ ਬਣੀਆਂ" ਚੁਣੋ।
+These are the two shared balers that serve pickup requests, hired at an invented INR # a block. Travel and baling both use the baler's time. Kept blocks are saved in this browser only. | ये दो साझा बेलर पराली उठवाने के अनुरोधों के लिए हैं, काल्पनिक किराया ₹# प्रति ब्लॉक। आना-जाना और बेलिंग दोनों बेलर का समय लेते हैं। रखे हुए ब्लॉक सिर्फ़ इसी ब्राउज़र में सेव होते हैं। | ਇਹ ਦੋ ਸਾਂਝੇ ਬੇਲਰ ਪਰਾਲੀ ਚੁਕਵਾਉਣ ਦੀਆਂ ਬੇਨਤੀਆਂ ਲਈ ਹਨ, ਕਾਲਪਨਿਕ ਕਿਰਾਇਆ ₹# ਪ੍ਰਤੀ ਬਲਾਕ। ਆਉਣਾ-ਜਾਣਾ ਅਤੇ ਬੇਲਿੰਗ ਦੋਵੇਂ ਬੇਲਰ ਦਾ ਸਮਾਂ ਲੈਂਦੇ ਹਨ। ਰੱਖੇ ਹੋਏ ਬਲਾਕ ਸਿਰਫ਼ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਹੁੰਦੇ ਹਨ।
+# of # blocks taken | #2 में से #1 ब्लॉक बुक | #2 ਵਿੱਚੋਂ #1 ਬਲਾਕ ਬੁੱਕ
+# of # blocks taken this week | इस हफ़्ते #2 में से #1 ब्लॉक बुक | ਇਸ ਹਫ਼ਤੇ #2 ਵਿੱਚੋਂ #1 ਬਲਾਕ ਬੁੱਕ
+Which week | कौन सा हफ़्ता | ਕਿਹੜਾ ਹਫ਼ਤਾ
+
+Your own day
+Plan your own day | अपने दिन की योजना बनाएँ | ਆਪਣੇ ਦਿਨ ਦੀ ਯੋਜਨਾ ਬਣਾਓ
+Enter your farms, trucks and buyers, then compare a manual schedule with the optimised one. The form starts with the four-plant example, so you can change a few numbers and plan straight away. | अपने खेत, ट्रक और खरीदार भरें, फिर हाथ से बनी योजना की सर्वोत्तम योजना से तुलना करें। फ़ॉर्म चार प्लांट वाले उदाहरण से शुरू होता है, इसलिए कुछ आँकड़े बदलकर तुरंत योजना बना सकते हैं। | ਆਪਣੇ ਖੇਤ, ਟਰੱਕ ਅਤੇ ਖਰੀਦਦਾਰ ਭਰੋ, ਫਿਰ ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਦੀ ਸਰਵੋਤਮ ਯੋਜਨਾ ਨਾਲ ਤੁਲਨਾ ਕਰੋ। ਫ਼ਾਰਮ ਚਾਰ ਪਲਾਂਟ ਵਾਲੀ ਮਿਸਾਲ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ ਕੁਝ ਅੰਕੜੇ ਬਦਲ ਕੇ ਤੁਰੰਤ ਯੋਜਨਾ ਬਣਾ ਸਕਦੇ ਹੋ।
+a trip | एक चक्कर में | ਇੱਕ ਗੇੜੇ ਵਿੱਚ
+These are your trucks. Change one below and it changes here. | ये आपके ट्रक हैं। नीचे बदलें तो यहाँ भी बदलेगा। | ਇਹ ਤੁਹਾਡੇ ਟਰੱਕ ਹਨ। ਹੇਠਾਂ ਬਦਲੋ ਤਾਂ ਇੱਥੇ ਵੀ ਬਦਲੇਗਾ।
+Farms with straw to clear | खेत जिनसे पराली उठानी है | ਖੇਤ ਜਿਨ੍ਹਾਂ ਤੋਂ ਪਰਾਲੀ ਚੁੱਕਣੀ ਹੈ
+Upload CSV | CSV अपलोड करें | CSV ਅਪਲੋਡ ਕਰੋ
+Download CSV | CSV डाउनलोड करें | CSV ਡਾਊਨਲੋਡ ਕਰੋ
+From block | किस ब्लॉक से | ਕਿਸ ਬਲਾਕ ਤੋਂ
+To block | किस ब्लॉक तक | ਕਿਸ ਬਲਾਕ ਤੱਕ
+Add a farm | खेत जोड़ें | ਖੇਤ ਜੋੜੋ
+Add a buyer | खरीदार जोड़ें | ਖਰੀਦਦਾਰ ਜੋੜੋ
+Add a truck | ट्रक जोड़ें | ਟਰੱਕ ਜੋੜੋ
+Buyers for the straw | पराली के खरीदार | ਪਰਾਲੀ ਦੇ ਖਰੀਦਦਾਰ
+Takes up to (t) | कितना लेता है (टन) | ਕਿੰਨੀ ਲੈਂਦਾ ਹੈ (ਟਨ)
+Needs at least (t) | कम से कम चाहिए (टन) | ਘੱਟੋ-ਘੱਟ ਚਾਹੀਦੀ (ਟਨ)
+Wettest it takes (%) | सबसे ज़्यादा नमी (%) | ਸਭ ਤੋਂ ਵੱਧ ਨਮੀ (%)
+@ (simulated) | @ (काल्पनिक) | @ (ਕਾਲਪਨਿਕ)
+Trucks you can send | ट्रक जो आप भेज सकते हैं | ਟਰੱਕ ਜੋ ਤੁਸੀਂ ਭੇਜ ਸਕਦੇ ਹੋ
+Where everything is | सब कुछ कहाँ है | ਸਭ ਕੁਝ ਕਿੱਥੇ ਹੈ
+Place on the map | नक्शे पर रखें | ਨਕਸ਼ੇ 'ਤੇ ਰੱਖੋ
+by clicking where it stands. | जहाँ यह है वहाँ क्लिक करके। | ਜਿੱਥੇ ਇਹ ਹੈ ਉੱਥੇ ਕਲਿੱਕ ਕਰਕੇ।
+Or type the coordinates of Yard | या यार्ड के निर्देशांक लिखें | ਜਾਂ ਯਾਰਡ ਦੇ ਨਿਰਦੇਸ਼ਾਂਕ ਲਿਖੋ
+Or type the coordinates of @ | या @ के निर्देशांक लिखें | ਜਾਂ @ ਦੇ ਨਿਰਦੇਸ਼ਾਂਕ ਲਿਖੋ
+Or type the coordinates of @ (simulated) | या @ (काल्पनिक) के निर्देशांक लिखें | ਜਾਂ @ (ਕਾਲਪਨਿਕ) ਦੇ ਨਿਰਦੇਸ਼ਾਂਕ ਲਿਖੋ
+@ (no place yet) | @ (अभी जगह नहीं) | @ (ਹਾਲੇ ਥਾਂ ਨਹੀਂ)
+Plan this day | इस दिन की योजना बनाएँ | ਇਸ ਦਿਨ ਦੀ ਯੋਜਨਾ ਬਣਾਓ
+Back to the example | वापस उदाहरण पर | ਵਾਪਸ ਮਿਸਾਲ 'ਤੇ
+Up to # truck loads, # trucks and # buyers. A farm with more straw than the largest truck carries is split into loads. A plant that takes #% accepts any straw. The largest days take about # seconds. Your day is kept only in this browser; the server plans it and forgets it. | # ट्रक लोड, # ट्रक और # खरीदार तक। जिस खेत में सबसे बड़े ट्रक से ज़्यादा पराली हो, उसे लोड में बाँटा जाता है। #% लेने वाला प्लांट कोई भी पराली लेता है। सबसे बड़े दिनों में करीब # सेकंड लगते हैं। आपका दिन सिर्फ़ इसी ब्राउज़र में रहता है; सर्वर योजना बनाकर भूल जाता है। | # ਟਰੱਕ ਲੋਡ, # ਟਰੱਕ ਅਤੇ # ਖਰੀਦਦਾਰ ਤੱਕ। ਜਿਸ ਖੇਤ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਡੇ ਟਰੱਕ ਤੋਂ ਵੱਧ ਪਰਾਲੀ ਹੋਵੇ, ਉਸਨੂੰ ਲੋਡਾਂ ਵਿੱਚ ਵੰਡਿਆ ਜਾਂਦਾ ਹੈ। #% ਲੈਣ ਵਾਲਾ ਪਲਾਂਟ ਕੋਈ ਵੀ ਪਰਾਲੀ ਲੈਂਦਾ ਹੈ। ਸਭ ਤੋਂ ਵੱਡੇ ਦਿਨਾਂ ਵਿੱਚ ਲਗਭਗ # ਸਕਿੰਟ ਲੱਗਦੇ ਹਨ। ਤੁਹਾਡਾ ਦਿਨ ਸਿਰਫ਼ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ; ਸਰਵਰ ਯੋਜਨਾ ਬਣਾ ਕੇ ਭੁੱਲ ਜਾਂਦਾ ਹੈ।
+@, first block | @, पहला ब्लॉक | @, ਪਹਿਲਾ ਬਲਾਕ
+@, last block | @, आखिरी ब्लॉक | @, ਆਖਰੀ ਬਲਾਕ
+@, latitude | @, अक्षांश | @, ਅਕਸ਼ਾਂਸ਼
+@, longitude | @, देशांतर | @, ਦੇਸ਼ਾਂਤਰ
+@, moisture | @, नमी | @, ਨਮੀ
+@, tonnes | @, टन | @, ਟਨ
+@, needs at least | @, कम से कम चाहिए | @, ਘੱਟੋ-ਘੱਟ ਚਾਹੀਦੀ
+@, takes up to | @, कितना लेता है | @, ਕਿੰਨੀ ਲੈਂਦਾ ਹੈ
+@, wettest straw | @, सबसे गीली पराली | @, ਸਭ ਤੋਂ ਗਿੱਲੀ ਪਰਾਲੀ
+@ (simulated), latitude | @ (काल्पनिक), अक्षांश | @ (ਕਾਲਪਨਿਕ), ਅਕਸ਼ਾਂਸ਼
+@ (simulated), longitude | @ (काल्पनिक), देशांतर | @ (ਕਾਲਪਨਿਕ), ਦੇਸ਼ਾਂਤਰ
+@ (simulated), needs at least | @ (काल्पनिक), कम से कम चाहिए | @ (ਕਾਲਪਨਿਕ), ਘੱਟੋ-ਘੱਟ ਚਾਹੀਦੀ
+@ (simulated), takes up to | @ (काल्पनिक), कितना लेता है | @ (ਕਾਲਪਨਿਕ), ਕਿੰਨੀ ਲੈਂਦਾ ਹੈ
+@ (simulated), wettest straw | @ (काल्पनिक), सबसे गीली पराली | @ (ਕਾਲਪਨਿਕ), ਸਭ ਤੋਂ ਗਿੱਲੀ ਪਰਾਲੀ
+
+Said less often
+Our plan collects # t more straw than the manual one for # km more driving. | हमारी योजना हाथ से बनी योजना से # टन ज़्यादा पराली उठाती है, # किमी ज़्यादा चलकर। | ਸਾਡੀ ਯੋਜਨਾ ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਨਾਲੋਂ # ਟਨ ਵੱਧ ਪਰਾਲੀ ਚੁੱਕਦੀ ਹੈ, # ਕਿਮੀ ਵੱਧ ਚੱਲ ਕੇ।
+Our plan collects # t more straw than the manual one with # km less driving. | हमारी योजना हाथ से बनी योजना से # टन ज़्यादा पराली उठाती है, # किमी कम चलकर। | ਸਾਡੀ ਯੋਜਨਾ ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਨਾਲੋਂ # ਟਨ ਵੱਧ ਪਰਾਲੀ ਚੁੱਕਦੀ ਹੈ, # ਕਿਮੀ ਘੱਟ ਚੱਲ ਕੇ।
+Our plan collects # t more straw than the manual one. | हमारी योजना हाथ से बनी योजना से # टन ज़्यादा पराली उठाती है। | ਸਾਡੀ ਯੋਜਨਾ ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਨਾਲੋਂ # ਟਨ ਵੱਧ ਪਰਾਲੀ ਚੁੱਕਦੀ ਹੈ।
+Our plan collects as much straw as the manual one for # km more driving. | हमारी योजना हाथ से बनी योजना जितनी ही पराली उठाती है, # किमी ज़्यादा चलकर। | ਸਾਡੀ ਯੋਜਨਾ ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਜਿੰਨੀ ਹੀ ਪਰਾਲੀ ਚੁੱਕਦੀ ਹੈ, # ਕਿਮੀ ਵੱਧ ਚੱਲ ਕੇ।
+Our plan collects as much straw as the manual one with # km less driving. | हमारी योजना हाथ से बनी योजना जितनी ही पराली उठाती है, # किमी कम चलकर। | ਸਾਡੀ ਯੋਜਨਾ ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਜਿੰਨੀ ਹੀ ਪਰਾਲੀ ਚੁੱਕਦੀ ਹੈ, # ਕਿਮੀ ਘੱਟ ਚੱਲ ਕੇ।
+Our plan collects as much straw as the manual one. | हमारी योजना हाथ से बनी योजना जितनी ही पराली उठाती है। | ਸਾਡੀ ਯੋਜਨਾ ਹੱਥੀਂ ਬਣੀ ਯੋਜਨਾ ਜਿੰਨੀ ਹੀ ਪਰਾਲੀ ਚੁੱਕਦੀ ਹੈ।
+It is proven best for this model. | इस मॉडल के लिए यह सबसे अच्छी साबित हुई है। | ਇਸ ਮਾਡਲ ਲਈ ਇਹ ਸਭ ਤੋਂ ਵਧੀਆ ਸਾਬਤ ਹੋਈ ਹੈ।
+It is the best found in the time limit. | तय समय में मिली यह सबसे अच्छी योजना है। | ਤੈਅ ਸਮੇਂ ਵਿੱਚ ਮਿਲੀ ਇਹ ਸਭ ਤੋਂ ਵਧੀਆ ਯੋਜਨਾ ਹੈ।
+This is the best plan found in the time limit, not proven best. | यह तय समय में मिली सबसे अच्छी योजना है, सबसे अच्छी साबित नहीं हुई। | ਇਹ ਤੈਅ ਸਮੇਂ ਵਿੱਚ ਮਿਲੀ ਸਭ ਤੋਂ ਵਧੀਆ ਯੋਜਨਾ ਹੈ, ਸਭ ਤੋਂ ਵਧੀਆ ਸਾਬਤ ਨਹੀਂ ਹੋਈ।
+Some plans are the best found in the time limit, not proven best. | कुछ योजनाएँ तय समय में मिली सबसे अच्छी हैं, साबित नहीं हुईं। | ਕੁਝ ਯੋਜਨਾਵਾਂ ਤੈਅ ਸਮੇਂ ਵਿੱਚ ਮਿਲੀਆਂ ਸਭ ਤੋਂ ਵਧੀਆ ਹਨ, ਸਾਬਤ ਨਹੀਂ ਹੋਈਆਂ।
+Do nothing means cancelling the rest of @'s trips. | "कुछ न करें" यानी @ के बाकी चक्कर रद्द। | "ਕੁਝ ਨਾ ਕਰੋ" ਭਾਵ @ ਦੇ ਬਾਕੀ ਗੇੜੇ ਰੱਦ।
+The repair keeps # of the # later trips that still had a truck. | जिन #2 बाद के चक्करों का ट्रक ठीक था, सुधार उनमें से #1 वैसे ही रखता है। | ਜਿਨ੍ਹਾਂ #2 ਬਾਅਦ ਦੇ ਗੇੜਿਆਂ ਦਾ ਟਰੱਕ ਠੀਕ ਸੀ, ਸੁਧਾਰ ਉਹਨਾਂ ਵਿੱਚੋਂ #1 ਉਵੇਂ ਹੀ ਰੱਖਦਾ ਹੈ।
+The # t lost with @ cannot be saved without dropping another farm. | @ के साथ छूटी # टन को बचाने के लिए कोई और खेत छोड़ना पड़ेगा। | @ ਨਾਲ ਛੁੱਟੀ # ਟਨ ਨੂੰ ਬਚਾਉਣ ਲਈ ਕੋਈ ਹੋਰ ਖੇਤ ਛੱਡਣਾ ਪਵੇਗਾ।
+New pickup in block # | ब्लॉक # में नई उठान | ਬਲਾਕ # ਵਿੱਚ ਨਵੀਂ ਚੁਕਾਈ
+Same time, straw goes to @ | वही समय, पराली @ जाएगी | ਉਹੀ ਸਮਾਂ, ਪਰਾਲੀ @ ਜਾਵੇਗੀ
+Not needed | ज़रूरत नहीं | ਲੋੜ ਨਹੀਂ
+@ in block # | @, ब्लॉक # में | @, ਬਲਾਕ # ਵਿੱਚ
+: too hazy to judge any field. | : धुंध इतनी है कि किसी खेत का पता नहीं चलता। | : ਧੁੰਦ ਇੰਨੀ ਹੈ ਕਿ ਕਿਸੇ ਖੇਤ ਦਾ ਪਤਾ ਨਹੀਂ ਲੱਗਦਾ।
+@: too hazy to judge any field. | @: धुंध इतनी है कि किसी खेत का पता नहीं चलता। | @: ਧੁੰਦ ਇੰਨੀ ਹੈ ਕਿ ਕਿਸੇ ਖੇਤ ਦਾ ਪਤਾ ਨਹੀਂ ਲੱਗਦਾ।
+Field @ is in the pickup plan below. | खेत @ नीचे की उठान योजना में है। | ਖੇਤ @ ਹੇਠਾਂ ਚੁਕਾਈ ਦੀ ਯੋਜਨਾ ਵਿੱਚ ਹੈ।
+Booked | बुक | ਬੁੱਕ
+Booking the balers… | बेलर बुक हो रहे हैं… | ਬੇਲਰ ਬੁੱਕ ਹੋ ਰਹੇ ਹਨ…
+Looking for balers… | बेलर ढूँढे जा रहे हैं… | ਬੇਲਰ ਲੱਭੇ ਜਾ ਰਹੇ ਹਨ…
+Loading… | खुल रहा है… | ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…
+Loading results… | नतीजे आ रहे हैं… | ਨਤੀਜੇ ਆ ਰਹੇ ਹਨ…
+the baler cannot finish it inside its pickup window | बेलर इसे उठाने के तय समय में पूरा नहीं कर सकता | ਬੇਲਰ ਇਸਨੂੰ ਚੁੱਕਣ ਦੇ ਤੈਅ ਸਮੇਂ ਵਿੱਚ ਪੂਰਾ ਨਹੀਂ ਕਰ ਸਕਦਾ
+# block hired out, INR # | # ब्लॉक किराए पर, ₹# | # ਬਲਾਕ ਕਿਰਾਏ 'ਤੇ, ₹#
+# blocks hired out, INR # | # ब्लॉक किराए पर, ₹# | # ਬਲਾਕ ਕਿਰਾਏ 'ਤੇ, ₹#
+for pickups from the @ image. | , @ की तस्वीर वाली उठानों के लिए। | , @ ਦੀ ਤਸਵੀਰ ਵਾਲੀਆਂ ਚੁਕਾਈਆਂ ਲਈ।
+: manual left # t, our plan # t, so <>. | : हाथ से बनी ने # टन छोड़ी, हमारी योजना ने # टन, यानी <>। | : ਹੱਥੀਂ ਬਣੀ ਨੇ # ਟਨ ਛੱਡੀ, ਸਾਡੀ ਯੋਜਨਾ ਨੇ # ਟਨ, ਭਾਵ <>।
+# t more collected | # टन ज़्यादा उठी | # ਟਨ ਵੱਧ ਚੁੱਕੀ
+The worst served village gets <>. | सबसे कम सेवा पाने वाले गाँव को मिलता है <>। | ਸਭ ਤੋਂ ਘੱਟ ਸੇਵਾ ਵਾਲੇ ਪਿੰਡ ਨੂੰ ਮਿਲਦਾ ਹੈ <>।
+No plan that leaves as little straw can do better for it. | इतनी ही कम पराली छोड़ने वाली कोई योजना इसके लिए बेहतर नहीं कर सकती। | ਇੰਨੀ ਹੀ ਘੱਟ ਪਰਾਲੀ ਛੱਡਣ ਵਾਲੀ ਕੋਈ ਯੋਜਨਾ ਇਸ ਲਈ ਬਿਹਤਰ ਨਹੀਂ ਕਰ ਸਕਦੀ।
+We found no fairer plan in the time allowed. | तय समय में इससे ज़्यादा निष्पक्ष योजना नहीं मिली। | ਤੈਅ ਸਮੇਂ ਵਿੱਚ ਇਸ ਤੋਂ ਵੱਧ ਨਿਰਪੱਖ ਯੋਜਨਾ ਨਹੀਂ ਮਿਲੀ।
+The worst served village gets <> in the optimised plan and <> in the fair one, for # km less driving and no extra straw left. | सबसे कम सेवा पाने वाले गाँव को मिलता है <> सर्वोत्तम योजना में और <> निष्पक्ष योजना में, # किमी कम चलकर और बिना ज़्यादा पराली छोड़े। | ਸਭ ਤੋਂ ਘੱਟ ਸੇਵਾ ਵਾਲੇ ਪਿੰਡ ਨੂੰ ਮਿਲਦਾ ਹੈ <> ਸਰਵੋਤਮ ਯੋਜਨਾ ਵਿੱਚ ਅਤੇ <> ਨਿਰਪੱਖ ਯੋਜਨਾ ਵਿੱਚ, # ਕਿਮੀ ਘੱਟ ਚੱਲ ਕੇ ਅਤੇ ਬਿਨਾਂ ਵੱਧ ਪਰਾਲੀ ਛੱਡੇ।
+on @. Still close to the greenest it has been. | , @ को। अब भी लगभग उतनी ही हरी जितनी सबसे ज़्यादा थी। | , @ ਨੂੰ। ਹਾਲੇ ਵੀ ਲਗਭਗ ਓਨੀ ਹੀ ਹਰੀ ਜਿੰਨੀ ਸਭ ਤੋਂ ਵੱਧ ਸੀ।
+on @. Green again after the harvest, so the pickup window has passed. | , @ को। कटाई के बाद फिर हरा है, इसलिए पराली उठाने का समय निकल चुका है। | , @ ਨੂੰ। ਵਾਢੀ ਤੋਂ ਬਾਅਦ ਫਿਰ ਹਰਾ ਹੈ, ਇਸ ਲਈ ਪਰਾਲੀ ਚੁੱਕਣ ਦਾ ਸਮਾਂ ਲੰਘ ਚੁੱਕਾ ਹੈ।
+on @. The image is too hazy, or the signs disagree. We do not guess. | , @ को। तस्वीर धुंधली है, या संकेत मेल नहीं खाते। हम अंदाज़ा नहीं लगाते। | , @ ਨੂੰ। ਤਸਵੀਰ ਧੁੰਦਲੀ ਹੈ, ਜਾਂ ਸੰਕੇਤ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ। ਅਸੀਂ ਅੰਦਾਜ਼ਾ ਨਹੀਂ ਲਾਉਂਦੇ।
+hidden | छिपा | ਲੁਕਿਆ
+Your field, @ | आपका खेत, @ | ਤੁਹਾਡਾ ਖੇਤ, @
+Your job needs # blocks in a row, and they are not all free from @ on @ | आपके काम को लगातार # ब्लॉक चाहिए, और वे @2 को @1 से सब खाली नहीं हैं | ਤੁਹਾਡੇ ਕੰਮ ਨੂੰ ਲਗਾਤਾਰ # ਬਲਾਕ ਚਾਹੀਦੇ ਹਨ, ਅਤੇ ਉਹ @2 ਨੂੰ @1 ਤੋਂ ਸਾਰੇ ਖਾਲੀ ਨਹੀਂ ਹਨ
+too long for one day | एक दिन से ज़्यादा का काम | ਇੱਕ ਦਿਨ ਤੋਂ ਵੱਧ ਦਾ ਕੰਮ
+Longer than one day | एक दिन से ज़्यादा | ਇੱਕ ਦਿਨ ਤੋਂ ਵੱਧ
+no free time this week | इस हफ़्ते खाली नहीं | ਇਸ ਹਫ਼ਤੇ ਖਾਲੀ ਨਹੀਂ
+Full this week | इस हफ़्ते भरा है | ਇਸ ਹਫ਼ਤੇ ਭਰਿਆ ਹੈ
+This baler would need # h, more than one day. Enter a smaller area, or choose a faster baler. | इस बेलर को # घंटे लगेंगे, एक दिन से ज़्यादा। कम क्षेत्रफल भरें, या तेज़ बेलर चुनें। | ਇਸ ਬੇਲਰ ਨੂੰ # ਘੰਟੇ ਲੱਗਣਗੇ, ਇੱਕ ਦਿਨ ਤੋਂ ਵੱਧ। ਘੱਟ ਰਕਬਾ ਭਰੋ, ਜਾਂ ਤੇਜ਼ ਬੇਲਰ ਚੁਣੋ।
+This baler would need # hours, more than one day. Enter a smaller area, or choose a faster baler. | इस बेलर को # घंटे लगेंगे, एक दिन से ज़्यादा। कम क्षेत्रफल भरें, या तेज़ बेलर चुनें। | ਇਸ ਬੇਲਰ ਨੂੰ # ਘੰਟੇ ਲੱਗਣਗੇ, ਇੱਕ ਦਿਨ ਤੋਂ ਵੱਧ। ਘੱਟ ਰਕਬਾ ਭਰੋ, ਜਾਂ ਤੇਜ਼ ਬੇਲਰ ਚੁਣੋ।
+, @, for the field near @: INR # | , @, @ के पास के खेत के लिए: ₹# | , @, @ ਨੇੜੇ ਦੇ ਖੇਤ ਲਈ: ₹#
+Inspections | जाँच | ਜਾਂਚ
+held | रोका गया | ਰੋਕਿਆ ਗਿਆ
+passed | पास | ਪਾਸ
+failed | फ़ेल | ਫ਼ੇਲ
+, # t, INR #: | , # टन, ₹#: | , # ਟਨ, ₹#:
+Needed because the order is # t or more; it is worth INR # or more. | ज़रूरी है क्योंकि ऑर्डर # टन या ज़्यादा का है; कीमत ₹# या ज़्यादा है। | ਜ਼ਰੂਰੀ ਹੈ ਕਿਉਂਕਿ ਆਰਡਰ # ਟਨ ਜਾਂ ਵੱਧ ਦਾ ਹੈ; ਕੀਮਤ ₹# ਜਾਂ ਵੱਧ ਹੈ।
+Needed because the order is # t or more. | ज़रूरी है क्योंकि ऑर्डर # टन या ज़्यादा का है। | ਜ਼ਰੂਰੀ ਹੈ ਕਿਉਂਕਿ ਆਰਡਰ # ਟਨ ਜਾਂ ਵੱਧ ਦਾ ਹੈ।
+Needed because it is worth INR # or more. | ज़रूरी है क्योंकि कीमत ₹# या ज़्यादा है। | ਜ਼ਰੂਰੀ ਹੈ ਕਿਉਂਕਿ ਕੀਮਤ ₹# ਜਾਂ ਵੱਧ ਹੈ।
+Record pass | पास दर्ज करें | ਪਾਸ ਦਰਜ ਕਰੋ
+Record fail | फ़ेल दर्ज करें | ਫ਼ੇਲ ਦਰਜ ਕਰੋ
+Release good to block | किस ब्लॉक तक मंज़ूरी | ਕਿਸ ਬਲਾਕ ਤੱਕ ਮਨਜ਼ੂਰੀ
+takes any straw, # t | कोई भी पराली लेता है, # टन | ਕੋਈ ਵੀ ਪਰਾਲੀ ਲੈਂਦਾ ਹੈ, # ਟਨ
+Not possible: | संभव नहीं: | ਸੰਭਵ ਨਹੀਂ:
+the store has only # t of room left on @ | @ को गोदाम में सिर्फ़ # टन जगह बची है | @ ਨੂੰ ਗੋਦਾਮ ਵਿੱਚ ਸਿਰਫ਼ # ਟਨ ਥਾਂ ਬਚੀ ਹੈ
+clears the field on day #, after day # | खेत दिन # को खाली होगा, दिन # के बाद | ਖੇਤ ਦਿਨ # ਨੂੰ ਖਾਲੀ ਹੋਵੇਗਾ, ਦਿਨ # ਤੋਂ ਬਾਅਦ
+The file was not used. | फ़ाइल इस्तेमाल नहीं हुई। | ਫ਼ਾਈਲ ਵਰਤੀ ਨਹੀਂ ਗਈ।
+This day could not be planned. | इस दिन की योजना नहीं बन सकी। | ਇਸ ਦਿਨ ਦੀ ਯੋਜਨਾ ਨਹੀਂ ਬਣ ਸਕੀ।
+You changed the day. Plan it again to see new schedules. | आपने दिन बदला है। नई योजनाएँ देखने के लिए फिर से योजना बनाएँ। | ਤੁਸੀਂ ਦਿਨ ਬਦਲਿਆ ਹੈ। ਨਵੀਆਂ ਯੋਜਨਾਵਾਂ ਦੇਖਣ ਲਈ ਫਿਰ ਯੋਜਨਾ ਬਣਾਓ।
+Your day, planned three ways | आपका दिन, तीन तरीकों से | ਤੁਹਾਡਾ ਦਿਨ, ਤਿੰਨ ਤਰੀਕਿਆਂ ਨਾਲ
+Or type its coordinates | या इसके निर्देशांक लिखें | ਜਾਂ ਇਸਦੇ ਨਿਰਦੇਸ਼ਾਂਕ ਲਿਖੋ
+Size in hectares | हेक्टेयर में आकार | ਹੈਕਟੇਅਰ ਵਿੱਚ ਆਕਾਰ
+None of our trucks is needed for this list. | इस सूची के लिए हमारे किसी ट्रक की ज़रूरत नहीं। | ਇਸ ਸੂਚੀ ਲਈ ਸਾਡੇ ਕਿਸੇ ਟਰੱਕ ਦੀ ਲੋੜ ਨਹੀਂ।
+, # km of driving. Of the scheduled straw, <> for inspection. | , # किमी का सफ़र। तय पराली में से <>, जाँच के लिए। | , # ਕਿਮੀ ਦਾ ਸਫ਼ਰ। ਤੈਅ ਪਰਾਲੀ ਵਿੱਚੋਂ <>, ਜਾਂਚ ਲਈ।
+# t is held | # टन रोकी गई है | # ਟਨ ਰੋਕੀ ਗਈ ਹੈ
+Baling works around # block the owner has kept. See the <> tab. | मालिक के रखे # ब्लॉक छोड़कर बेलिंग होती है। <> टैब देखें। | ਮਾਲਕ ਦੇ ਰੱਖੇ # ਬਲਾਕ ਛੱਡ ਕੇ ਬੇਲਿੰਗ ਹੁੰਦੀ ਹੈ। <> ਟੈਬ ਦੇਖੋ।
+Baling works around # blocks the owner has kept. See the <> tab. | मालिक के रखे # ब्लॉक छोड़कर बेलिंग होती है। <> टैब देखें। | ਮਾਲਕ ਦੇ ਰੱਖੇ # ਬਲਾਕ ਛੱਡ ਕੇ ਬੇਲਿੰਗ ਹੁੰਦੀ ਹੈ। <> ਟੈਬ ਦੇਖੋ।
+Balers | बेलर | ਬੇਲਰ
+The trip sheet could not be downloaded. Please try again. | चक्करों की सूची डाउनलोड नहीं हुई। फिर कोशिश करें। | ਗੇੜਿਆਂ ਦੀ ਸੂਚੀ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋਈ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+@ stock, room for # t | @ का भंडार, जगह # टन | @ ਦਾ ਭੰਡਾਰ, ਥਾਂ # ਟਨ
+In | आया | ਆਇਆ
+Fullest | सबसे ज़्यादा | ਸਭ ਤੋਂ ਵੱਧ
+Out | गया | ਗਿਆ
+Left | बचा | ਬਚਿਆ
+Held loads are counted as arriving, to keep their room. | रोके गए लोड भी आते हुए गिने जाते हैं, ताकि उनकी जगह बनी रहे। | ਰੋਕੇ ਗਏ ਲੋਡ ਵੀ ਆਉਂਦੇ ਗਿਣੇ ਜਾਂਦੇ ਹਨ, ਤਾਂ ਜੋ ਉਹਨਾਂ ਦੀ ਥਾਂ ਬਣੀ ਰਹੇ।
+(# t) goes to the local buyer, who brings their own transport, after it passes inspection. | (# टन) जाँच पास होने के बाद स्थानीय खरीदार को जाती है, जो अपनी गाड़ी लाता है। | (# ਟਨ) ਜਾਂਚ ਪਾਸ ਹੋਣ ਤੋਂ ਬਾਅਦ ਸਥਾਨਕ ਖਰੀਦਦਾਰ ਨੂੰ ਜਾਂਦੀ ਹੈ, ਜੋ ਆਪਣੀ ਗੱਡੀ ਲਿਆਉਂਦਾ ਹੈ।
+(# t) is not scheduled: | (# टन) की योजना नहीं बनी: | (# ਟਨ) ਦੀ ਯੋਜਨਾ ਨਹੀਂ ਬਣੀ:
+(# t) is not scheduled: no truck big enough is free in its pickup window. | (# टन) की योजना नहीं बनी: इसके समय में इतना बड़ा कोई ट्रक खाली नहीं है। | (# ਟਨ) ਦੀ ਯੋਜਨਾ ਨਹੀਂ ਬਣੀ: ਇਸਦੇ ਸਮੇਂ ਵਿੱਚ ਇੰਨਾ ਵੱਡਾ ਕੋਈ ਟਰੱਕ ਖਾਲੀ ਨਹੀਂ ਹੈ।
+(# t) is not scheduled: no buyer has room left for it. | (# टन) की योजना नहीं बनी: किसी खरीदार के पास इसकी जगह नहीं बची। | (# ਟਨ) ਦੀ ਯੋਜਨਾ ਨਹੀਂ ਬਣੀ: ਕਿਸੇ ਖਰੀਦਦਾਰ ਕੋਲ ਇਸਦੀ ਥਾਂ ਨਹੀਂ ਬਚੀ।
+(# t) is not scheduled: other loads made better use of the trucks and buyers. | (# टन) की योजना नहीं बनी: दूसरे लोड ट्रकों और खरीदारों का बेहतर इस्तेमाल करते हैं। | (# ਟਨ) ਦੀ ਯੋਜਨਾ ਨਹੀਂ ਬਣੀ: ਦੂਜੇ ਲੋਡ ਟਰੱਕਾਂ ਅਤੇ ਖਰੀਦਦਾਰਾਂ ਦੀ ਬਿਹਤਰ ਵਰਤੋਂ ਕਰਦੇ ਹਨ।
+(# t) is not scheduled: the baler cannot finish it inside its pickup window. | (# टन) की योजना नहीं बनी: बेलर इसे तय समय में पूरा नहीं कर सकता। | (# ਟਨ) ਦੀ ਯੋਜਨਾ ਨਹੀਂ ਬਣੀ: ਬੇਲਰ ਇਸਨੂੰ ਤੈਅ ਸਮੇਂ ਵਿੱਚ ਪੂਰਾ ਨਹੀਂ ਕਰ ਸਕਦਾ।
+(# t) cannot be baled in time: the baler cannot finish it inside its pickup window. | (# टन) की गांठें समय पर नहीं बन सकतीं: बेलर इसे तय समय में पूरा नहीं कर सकता। | (# ਟਨ) ਦੀਆਂ ਗੰਢਾਂ ਸਮੇਂ ਸਿਰ ਨਹੀਂ ਬਣ ਸਕਦੀਆਂ: ਬੇਲਰ ਇਸਨੂੰ ਤੈਅ ਸਮੇਂ ਵਿੱਚ ਪੂਰਾ ਨਹੀਂ ਕਰ ਸਕਦਾ।
+# t cannot go: no truck big enough is free in its pickup window | # टन नहीं जा सकती: इसके समय में इतना बड़ा कोई ट्रक खाली नहीं है | # ਟਨ ਨਹੀਂ ਜਾ ਸਕਦੀ: ਇਸਦੇ ਸਮੇਂ ਵਿੱਚ ਇੰਨਾ ਵੱਡਾ ਕੋਈ ਟਰੱਕ ਖਾਲੀ ਨਹੀਂ ਹੈ
+# t cannot go: no buyer has room left for it | # टन नहीं जा सकती: किसी खरीदार के पास इसकी जगह नहीं बची | # ਟਨ ਨਹੀਂ ਜਾ ਸਕਦੀ: ਕਿਸੇ ਖਰੀਦਦਾਰ ਕੋਲ ਇਸਦੀ ਥਾਂ ਨਹੀਂ ਬਚੀ
+# t cannot go: other loads made better use of the trucks and buyers | # टन नहीं जा सकती: दूसरे लोड ट्रकों और खरीदारों का बेहतर इस्तेमाल करते हैं | # ਟਨ ਨਹੀਂ ਜਾ ਸਕਦੀ: ਦੂਜੇ ਲੋਡ ਟਰੱਕਾਂ ਅਤੇ ਖਰੀਦਦਾਰਾਂ ਦੀ ਬਿਹਤਰ ਵਰਤੋਂ ਕਰਦੇ ਹਨ
+# t cannot go: the baler cannot finish it inside its pickup window | # टन नहीं जा सकती: बेलर इसे तय समय में पूरा नहीं कर सकता | # ਟਨ ਨਹੀਂ ਜਾ ਸਕਦੀ: ਬੇਲਰ ਇਸਨੂੰ ਤੈਅ ਸਮੇਂ ਵਿੱਚ ਪੂਰਾ ਨਹੀਂ ਕਰ ਸਕਦਾ
+Truck found, after an inspection | ट्रक मिला, जाँच के बाद | ਟਰੱਕ ਮਿਲਿਆ, ਜਾਂਚ ਤੋਂ ਬਾਅਦ
+Truck found for part of it | कुछ हिस्से के लिए ट्रक मिला | ਕੁਝ ਹਿੱਸੇ ਲਈ ਟਰੱਕ ਮਿਲਿਆ
+No truck found yet | अभी ट्रक नहीं मिला | ਹਾਲੇ ਟਰੱਕ ਨਹੀਂ ਮਿਲਿਆ
+It is a large order, so an inspector checks it before the trucks leave | यह बड़ा ऑर्डर है, इसलिए ट्रक निकलने से पहले इंस्पेक्टर जाँच करेगा | ਇਹ ਵੱਡਾ ਆਰਡਰ ਹੈ, ਇਸ ਲਈ ਟਰੱਕ ਨਿਕਲਣ ਤੋਂ ਪਹਿਲਾਂ ਇੰਸਪੈਕਟਰ ਜਾਂਚ ਕਰੇਗਾ
+Field @ has already asked for a pickup. | खेत @ का अनुरोध पहले ही आ चुका है। | ਖੇਤ @ ਦੀ ਬੇਨਤੀ ਪਹਿਲਾਂ ਹੀ ਆ ਚੁੱਕੀ ਹੈ।
+Field @ looks growing from space, so it cannot ask yet. | अंतरिक्ष से खेत @ की फ़सल बढ़ती दिखती है, इसलिए अभी अनुरोध नहीं हो सकता। | ਪੁਲਾੜ ਤੋਂ ਖੇਤ @ ਦੀ ਫ਼ਸਲ ਵਧਦੀ ਦਿਸਦੀ ਹੈ, ਇਸ ਲਈ ਹਾਲੇ ਬੇਨਤੀ ਨਹੀਂ ਹੋ ਸਕਦੀ।
+Field @ looks unknown from space, so it cannot ask yet. | अंतरिक्ष से खेत @ की हालत साफ़ नहीं दिखती, इसलिए अभी अनुरोध नहीं हो सकता। | ਪੁਲਾੜ ਤੋਂ ਖੇਤ @ ਦੀ ਹਾਲਤ ਸਾਫ਼ ਨਹੀਂ ਦਿਸਦੀ, ਇਸ ਲਈ ਹਾਲੇ ਬੇਨਤੀ ਨਹੀਂ ਹੋ ਸਕਦੀ।
+Field @ looks next crop from space, so it cannot ask yet. | अंतरिक्ष से खेत @ में अगली फ़सल दिखती है, इसलिए अनुरोध नहीं हो सकता। | ਪੁਲਾੜ ਤੋਂ ਖੇਤ @ ਵਿੱਚ ਅਗਲੀ ਫ਼ਸਲ ਦਿਸਦੀ ਹੈ, ਇਸ ਲਈ ਬੇਨਤੀ ਨਹੀਂ ਹੋ ਸਕਦੀ।
+Field @ needs # truck loads and only # are free today. | खेत @ को # ट्रक लोड चाहिए और आज सिर्फ़ # खाली हैं। | ਖੇਤ @ ਨੂੰ # ਟਰੱਕ ਲੋਡ ਚਾਹੀਦੇ ਹਨ ਅਤੇ ਅੱਜ ਸਿਰਫ਼ # ਖਾਲੀ ਹਨ।
+Come back once the field is cut. A truck can only be sent for straw that is on the ground. | खेत कटने के बाद आएँ। ट्रक सिर्फ़ ज़मीन पर पड़ी पराली के लिए भेजा जा सकता है। | ਖੇਤ ਵੱਢਣ ਤੋਂ ਬਾਅਦ ਆਓ। ਟਰੱਕ ਸਿਰਫ਼ ਜ਼ਮੀਨ 'ਤੇ ਪਈ ਪਰਾਲੀ ਲਈ ਭੇਜਿਆ ਜਾ ਸਕਦਾ ਹੈ।
+Carry on | जारी रखें | ਜਾਰੀ ਰੱਖੋ
+@, # t, not collected | @, # टन, नहीं उठी | @, # ਟਨ, ਨਹੀਂ ਚੁੱਕੀ
+@, block #: @ to @, # km | @, ब्लॉक #: @ से @, # किमी | @, ਬਲਾਕ #: @ ਤੋਂ @, # ਕਿਮੀ
+@: receives # t, takes up to # t | @: # टन मिलती है, # टन तक लेता है | @: # ਟਨ ਮਿਲਦੀ ਹੈ, # ਟਨ ਤੱਕ ਲੈਂਦਾ ਹੈ
+# t is not collected | # टन नहीं उठती | # ਟਨ ਨਹੀਂ ਚੁੱਕੀ ਜਾਂਦੀ
+in this plan. It could be served in block # only. | , इस योजना में। यहाँ सिर्फ़ ब्लॉक # में जा सकते थे। | , ਇਸ ਯੋਜਨਾ ਵਿੱਚ। ਇੱਥੇ ਸਿਰਫ਼ ਬਲਾਕ # ਵਿੱਚ ਜਾ ਸਕਦੇ ਸੀ।
+in this plan. It could be served in blocks # to #. | , इस योजना में। यहाँ ब्लॉक # से # में जा सकते थे। | , ਇਸ ਯੋਜਨਾ ਵਿੱਚ। ਇੱਥੇ ਬਲਾਕ # ਤੋਂ # ਵਿੱਚ ਜਾ ਸਕਦੇ ਸੀ।
+, # t, could be collected in block # only, #% moisture. Too wet for every plant: dry it or find another use | , # टन, सिर्फ़ ब्लॉक # में उठ सकती थी, नमी #%। हर प्लांट के लिए ज़्यादा गीली: सुखाएँ या कोई और इस्तेमाल ढूँढें | , # ਟਨ, ਸਿਰਫ਼ ਬਲਾਕ # ਵਿੱਚ ਚੁੱਕੀ ਜਾ ਸਕਦੀ ਸੀ, ਨਮੀ #%। ਹਰ ਪਲਾਂਟ ਲਈ ਬਹੁਤ ਗਿੱਲੀ: ਸੁਕਾਓ ਜਾਂ ਕੋਈ ਹੋਰ ਵਰਤੋਂ ਲੱਭੋ
+, # t, could be collected in blocks # to #, #% moisture. Too wet for every plant: dry it or find another use | , # टन, ब्लॉक # से # में उठ सकती थी, नमी #%। हर प्लांट के लिए ज़्यादा गीली: सुखाएँ या कोई और इस्तेमाल ढूँढें | , # ਟਨ, ਬਲਾਕ # ਤੋਂ # ਵਿੱਚ ਚੁੱਕੀ ਜਾ ਸਕਦੀ ਸੀ, ਨਮੀ #%। ਹਰ ਪਲਾਂਟ ਲਈ ਬਹੁਤ ਗਿੱਲੀ: ਸੁਕਾਓ ਜਾਂ ਕੋਈ ਹੋਰ ਵਰਤੋਂ ਲੱਭੋ
+Rain is expected tomorrow | कल बारिश की संभावना है | ਭਲਕੇ ਮੀਂਹ ਦੀ ਸੰਭਾਵਨਾ ਹੈ
+Rain is expected tomorrow and @ | कल और @ को बारिश की संभावना है | ਭਲਕੇ ਅਤੇ @ ਨੂੰ ਮੀਂਹ ਦੀ ਸੰਭਾਵਨਾ ਹੈ
+Rain is expected tomorrow, @ | कल, @ को बारिश की संभावना है | ਭਲਕੇ, @ ਨੂੰ ਮੀਂਹ ਦੀ ਸੰਭਾਵਨਾ ਹੈ
+A dry week: # dry days to collect straw | सूखा हफ़्ता: पराली उठाने के # सूखे दिन | ਸੁੱਕਾ ਹਫ਼ਤਾ: ਪਰਾਲੀ ਚੁੱਕਣ ਲਈ # ਸੁੱਕੇ ਦਿਨ
+No truck or storage is free to move them. | इन्हें हटाने के लिए कोई ट्रक या गोदाम खाली नहीं है। | ਇਹਨਾਂ ਨੂੰ ਹਟਾਉਣ ਲਈ ਕੋਈ ਟਰੱਕ ਜਾਂ ਗੋਦਾਮ ਖਾਲੀ ਨਹੀਂ ਹੈ।
+Cover these where they stand, raised off the ground: @. | इन्हें वहीं ज़मीन से ऊपर रखकर ढकें: @। | ਇਹਨਾਂ ਨੂੰ ਉੱਥੇ ਹੀ ਜ਼ਮੀਨ ਤੋਂ ਉੱਚਾ ਰੱਖ ਕੇ ਢਕੋ: @।
+This day has no map locations, so trips to the store cannot be planned. Choose another day above. | इस दिन की जगहें नक्शे पर नहीं हैं, इसलिए गोदाम के चक्कर तय नहीं हो सकते। ऊपर कोई और दिन चुनें। | ਇਸ ਦਿਨ ਦੀਆਂ ਥਾਵਾਂ ਨਕਸ਼ੇ 'ਤੇ ਨਹੀਂ ਹਨ, ਇਸ ਲਈ ਗੋਦਾਮ ਦੇ ਗੇੜੇ ਤੈਅ ਨਹੀਂ ਹੋ ਸਕਦੇ। ਉੱਪਰ ਕੋਈ ਹੋਰ ਦਿਨ ਚੁਣੋ।
+On this day the hire costs more than the extra straw earns. | इस दिन किराया, अतिरिक्त पराली की कमाई से ज़्यादा है। | ਇਸ ਦਿਨ ਕਿਰਾਇਆ, ਵਾਧੂ ਪਰਾਲੀ ਦੀ ਕਮਾਈ ਤੋਂ ਵੱਧ ਹੈ।
+Best choice: one more truck. | सबसे अच्छा: एक और ट्रक। | ਸਭ ਤੋਂ ਵਧੀਆ: ਇੱਕ ਹੋਰ ਟਰੱਕ।
+Best choice: one more baler. | सबसे अच्छा: एक और बेलर। | ਸਭ ਤੋਂ ਵਧੀਆ: ਇੱਕ ਹੋਰ ਬੇਲਰ।
+Best choice: both. | सबसे अच्छा: दोनों। | ਸਭ ਤੋਂ ਵਧੀਆ: ਦੋਵੇਂ।
+Best choice: | सबसे अच्छा: | ਸਭ ਤੋਂ ਵਧੀਆ:
+both. | दोनों। | ਦੋਵੇਂ।
+It makes INR # more after paying the hire. | किराया देने के बाद ₹# ज़्यादा कमाई। | ਕਿਰਾਇਆ ਦੇਣ ਤੋਂ ਬਾਅਦ ₹# ਵੱਧ ਕਮਾਈ।
+A truck and a baler together do more than the two apart. | ट्रक और बेलर साथ मिलकर अलग-अलग से ज़्यादा काम करते हैं। | ਟਰੱਕ ਅਤੇ ਬੇਲਰ ਮਿਲ ਕੇ ਵੱਖ-ਵੱਖ ਨਾਲੋਂ ਵੱਧ ਕੰਮ ਕਰਦੇ ਹਨ।
+
+When something goes wrong
+Could not load this day. | यह दिन नहीं खुल सका। | ਇਹ ਦਿਨ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ।
+Is the Python server running? | क्या Python सर्वर चल रहा है? | ਕੀ Python ਸਰਵਰ ਚੱਲ ਰਿਹਾ ਹੈ?
+Could not load the alerts. | चेतावनियाँ नहीं खुल सकीं। | ਚੇਤਾਵਨੀਆਂ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕੀਆਂ।
+Could not book the balers. | बेलर बुक नहीं हो सके। | ਬੇਲਰ ਬੁੱਕ ਨਹੀਂ ਹੋ ਸਕੇ।
+Could not load the test results. | जाँच के नतीजे नहीं खुल सके। | ਜਾਂਚ ਦੇ ਨਤੀਜੇ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕੇ।
+Could not load the breakdown results. | खराबी के नतीजे नहीं खुल सके। | ਖਰਾਬੀ ਦੇ ਨਤੀਜੇ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕੇ।
+Could not repair the plan. | योजना सुधारी नहीं जा सकी। | ਯੋਜਨਾ ਸੁਧਾਰੀ ਨਹੀਂ ਜਾ ਸਕੀ।
+Could not load the crop map. | फ़सल का नक्शा नहीं खुल सका। | ਫ਼ਸਲ ਦਾ ਨਕਸ਼ਾ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ।
+Could not load field @. | खेत @ नहीं खुल सका। | ਖੇਤ @ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ।
+Could not load the balers. | बेलर नहीं खुल सके। | ਬੇਲਰ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕੇ।
+Could not load the large days. | बड़े दिनों के नतीजे नहीं खुल सके। | ਵੱਡੇ ਦਿਨਾਂ ਦੇ ਨਤੀਜੇ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕੇ।
+Could not load the offers. | पेशकशें नहीं खुल सकीं। | ਪੇਸ਼ਕਸ਼ਾਂ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕੀਆਂ।
+Could not load the starting example. | शुरुआती उदाहरण नहीं खुल सका। | ਸ਼ੁਰੂਆਤੀ ਮਿਸਾਲ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕੀ।
+Could not load the forecast. | मौसम का अनुमान नहीं मिला। | ਮੌਸਮ ਦਾ ਅਨੁਮਾਨ ਨਹੀਂ ਮਿਲਿਆ।
+Could not work out the effect of the rain. | बारिश का असर नहीं निकाला जा सका। | ਮੀਂਹ ਦਾ ਅਸਰ ਨਹੀਂ ਕੱਢਿਆ ਜਾ ਸਕਿਆ।
+Could not price the order. | ऑर्डर का दाम नहीं निकल सका। | ਆਰਡਰ ਦਾ ਭਾਅ ਨਹੀਂ ਨਿਕਲ ਸਕਿਆ।
+Could not load the fields. | खेत नहीं खुल सके। | ਖੇਤ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕੇ।
+Could not compare the options. | विकल्पों की तुलना नहीं हो सकी। | ਵਿਕਲਪਾਂ ਦੀ ਤੁਲਨਾ ਨਹੀਂ ਹੋ ਸਕੀ।
+The server answered # | सर्वर का जवाब: # | ਸਰਵਰ ਦਾ ਜਵਾਬ: #
+Failed to fetch | सर्वर से संपर्क नहीं हुआ | ਸਰਵਰ ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਹੋਇਆ
+Not saved. | सेव नहीं हुआ। | ਸੇਵ ਨਹੀਂ ਹੋਇਆ।
+@: write down why it is locked | @: पक्का करने का कारण लिखें | @: ਪੱਕਾ ਕਰਨ ਦਾ ਕਾਰਨ ਲਿਖੋ
+@ is locked twice | @ दो बार पक्का किया गया है | @ ਦੋ ਵਾਰ ਪੱਕਾ ਕੀਤਾ ਗਿਆ ਹੈ
+@ can only be collected in blocks # to # | @ सिर्फ़ ब्लॉक # से # में उठ सकता है | @ ਸਿਰਫ਼ ਬਲਾਕ # ਤੋਂ # ਵਿੱਚ ਚੁੱਕਿਆ ਜਾ ਸਕਦਾ ਹੈ
+@ is not working in block # | @ ब्लॉक # में काम नहीं कर रहा | @ ਬਲਾਕ # ਵਿੱਚ ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ
+@ weighs # t and @ carries # t | @ का वज़न # टन है और @ सिर्फ़ # टन ले जाता है | @ ਦਾ ਵਜ਼ਨ # ਟਨ ਹੈ ਅਤੇ @ ਸਿਰਫ਼ # ਟਨ ਲੈ ਜਾਂਦਾ ਹੈ
+@ cannot take both @ in block # | @ ब्लॉक # में दोनों नहीं ले जा सकता: @ | @ ਬਲਾਕ # ਵਿੱਚ ਦੋਵੇਂ ਨਹੀਂ ਲੈ ਜਾ ਸਕਦਾ: @
+The locked loads cannot all be delivered: the buyers do not have room for them, or they are too wet | पक्के किए सब लोड नहीं पहुँच सकते: खरीदारों के पास जगह नहीं है, या वे ज़्यादा गीले हैं | ਪੱਕੇ ਕੀਤੇ ਸਾਰੇ ਲੋਡ ਨਹੀਂ ਪਹੁੰਚ ਸਕਦੇ: ਖਰੀਦਦਾਰਾਂ ਕੋਲ ਥਾਂ ਨਹੀਂ ਹੈ, ਜਾਂ ਉਹ ਬਹੁਤ ਗਿੱਲੇ ਹਨ
+Now collected: @. | अब उठेंगे: @। | ਹੁਣ ਚੁੱਕੇ ਜਾਣਗੇ: @।
+No longer collected: @. | अब नहीं उठेंगे: @। | ਹੁਣ ਨਹੀਂ ਚੁੱਕੇ ਜਾਣਗੇ: @।
+(was # t) and <> of driving (was # km). Now collected: @. | (पहले # टन) और <> का सफ़र (पहले # किमी)। अब उठेंगे: @। | (ਪਹਿਲਾਂ # ਟਨ) ਅਤੇ <> ਦਾ ਸਫ਼ਰ (ਪਹਿਲਾਂ # ਕਿਮੀ)। ਹੁਣ ਚੁੱਕੇ ਜਾਣਗੇ: @।
+(was # t) and <> of driving (was # km). No longer collected: @. | (पहले # टन) और <> का सफ़र (पहले # किमी)। अब नहीं उठेंगे: @। | (ਪਹਿਲਾਂ # ਟਨ) ਅਤੇ <> ਦਾ ਸਫ਼ਰ (ਪਹਿਲਾਂ # ਕਿਮੀ)। ਹੁਣ ਨਹੀਂ ਚੁੱਕੇ ਜਾਣਗੇ: @।
+That is # truck loads. One day takes at most # | यह # ट्रक लोड हैं। एक दिन में ज़्यादा से ज़्यादा # हो सकते हैं | ਇਹ # ਟਰੱਕ ਲੋਡ ਹਨ। ਇੱਕ ਦਿਨ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ # ਹੋ ਸਕਦੇ ਹਨ
+That is # truck loads. One planning day takes at most # | यह # ट्रक लोड हैं। एक दिन में ज़्यादा से ज़्यादा # हो सकते हैं | ਇਹ # ਟਰੱਕ ਲੋਡ ਹਨ। ਇੱਕ ਦਿਨ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ # ਹੋ ਸਕਦੇ ਹਨ
+That is # truck loads. | यह # ट्रक लोड हैं। | ਇਹ # ਟਰੱਕ ਲੋਡ ਹਨ।
+One day takes at most # | एक दिन में ज़्यादा से ज़्यादा # हो सकते हैं | ਇੱਕ ਦਿਨ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ # ਹੋ ਸਕਦੇ ਹਨ
+@: the pickup window ends before it starts | @: उठाने का समय शुरू होने से पहले ही खत्म हो जाता है | @: ਚੁੱਕਣ ਦਾ ਸਮਾਂ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਖਤਮ ਹੋ ਜਾਂਦਾ ਹੈ
+@: the minimum order is larger than what they can take | @: न्यूनतम ऑर्डर उनकी क्षमता से ज़्यादा है | @: ਘੱਟੋ-ਘੱਟ ਆਰਡਰ ਉਹਨਾਂ ਦੀ ਸਮਰੱਥਾ ਤੋਂ ਵੱਧ ਹੈ
+The yard, a farm and a buyer are all at the same spot. | यार्ड, एक खेत और एक खरीदार एक ही जगह पर हैं। | ਯਾਰਡ, ਇੱਕ ਖੇਤ ਅਤੇ ਇੱਕ ਖਰੀਦਦਾਰ ਇੱਕੋ ਥਾਂ 'ਤੇ ਹਨ।
+Move one of them | इनमें से एक को हटाएँ | ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਨੂੰ ਹਟਾਓ
+@ is over # km from the yard. | @ यार्ड से # किमी से ज़्यादा दूर है। | @ ਯਾਰਡ ਤੋਂ # ਕਿਮੀ ਤੋਂ ਵੱਧ ਦੂਰ ਹੈ।
+Check that latitude and longitude are not swapped | देखें कि अक्षांश और देशांतर बदल न गए हों | ਦੇਖੋ ਕਿ ਅਕਸ਼ਾਂਸ਼ ਅਤੇ ਦੇਸ਼ਾਂਤਰ ਬਦਲ ਨਾ ਗਏ ਹੋਣ
+The file has more than # farms | फ़ाइल में # से ज़्यादा खेत हैं | ਫ਼ਾਈਲ ਵਿੱਚ # ਤੋਂ ਵੱਧ ਖੇਤ ਹਨ
+The file has no farms in it | फ़ाइल में कोई खेत नहीं है | ਫ਼ਾਈਲ ਵਿੱਚ ਕੋਈ ਖੇਤ ਨਹੀਂ ਹੈ
+Field @: # ha is too far from the # ha outline. | खेत @: # हेक्टेयर, # हेक्टेयर की सीमा से बहुत अलग है। | ਖੇਤ @: # ਹੈਕਟੇਅਰ, # ਹੈਕਟੇਅਰ ਦੀ ਹੱਦ ਤੋਂ ਬਹੁਤ ਵੱਖਰਾ ਹੈ।
+Enter # to # ha, or choose another field | # से # हेक्टेयर भरें, या कोई और खेत चुनें | # ਤੋਂ # ਹੈਕਟੇਅਰ ਭਰੋ, ਜਾਂ ਕੋਈ ਹੋਰ ਖੇਤ ਚੁਣੋ
