@@ -166,3 +166,4 @@ button:disabled { opacity: 0.5; cursor: default; }
 .locks tbody th { font-weight: 500; }
 .locks input[type="checkbox"] { width: 1.125rem; height: 1.125rem; accent-color: var(--green); }
 .locks input:not([type="checkbox"]) { width: 100%; min-width: 10rem; min-height: 2.5rem; padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.grid button { width: 100%; }

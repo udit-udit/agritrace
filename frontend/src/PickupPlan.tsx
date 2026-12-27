@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { type Day, shortDate, type Trip } from "./api";
 import Inspections, { type Inspection } from "./Inspections";
+import { savedBusy } from "./balers";
 import { OFFER_NAMES } from "./Offers";
 import type { PickupAsk } from "./PickupForm";
 
@@ -23,7 +24,8 @@ type Props = {
 
 /** The dispatcher's side: which truck collects each confirmed field, and what is left. */
 export default function PickupPlan({ date, requests, onRemove, onRecord, onClear }: Props) {
-  const body = JSON.stringify({ date, requests });
+  const [busy] = useState(savedBusy); // set on the Balers tab
+  const body = JSON.stringify({ date, requests, baler_busy: busy });
   const [answer, setAnswer] = useState<{ body: string; result?: Result; error?: string }>({ body: "" });
 
   useEffect(() => {
@@ -95,6 +97,11 @@ export default function PickupPlan({ date, requests, onRemove, onRecord, onClear
               </b>
               , {result.plan.travel_km} km of driving.
               {result.plan.held_t > 0 && <> Of the scheduled straw, <b>{result.plan.held_t.toFixed(1)} t is held</b> for inspection.</>}
+            </p>
+          )}
+          {busy.length > 0 && requests.some((ask) => !ask.baled) && (
+            <p className="note">
+              Baling works around {busy.length} {busy.length === 1 ? "block" : "blocks"} the owner has kept. See the <a href="#balers">Balers</a> tab.
             </p>
           )}
           <Inspections orders={result.inspections} requests={requests} onRecord={onRecord} />

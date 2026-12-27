@@ -55,6 +55,9 @@ farmer's confirmed field into truck trips.
   (heaviest first), and the day planned again with a covered store and one hired truck. Straw
   a plant can take is still sold; the store gets only the rest. On the "Two trucks only" day
   this takes the straw left outside from 9.9 t to none, all from the extra truck
+- a calendar for the baler owner: keep a block for your own fields, and farmers' baling and
+  pickups move to match. It shows blocks hired out and the income, at an invented INR 1,500
+  a block
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test
@@ -338,7 +341,8 @@ key. Only the coordinates of the Sangrur area are sent. We call it rain from a 5
 - A pickup plan covers a single day of four time blocks, with one trip per truck per block.
   Truck breakdown repair works on the simulated planning days only, not on pickup plans.
 - The rain forecast is for the area, not one field. Rain advice changes no plan by itself.
-- There are no logins or database. A pickup list is lost when the page is left or reloaded.
+- There are no logins or database. The pickup list and the baler
+  calendar are kept only in one browser, so a farmer and a baler owner do not share them yet.
 
 ## AI contribution
 

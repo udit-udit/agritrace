@@ -32,7 +32,7 @@ from .models import Place, Plan, Scenario, Trip, Truck
 from .offers import BANK, DIRECT, LOCAL, compare
 from .own_day import BadDay, OwnDay, build, plans, read_farms
 from .pickup_plan import pickup_day, schedule, why_left
-from .pickups import AREA_LIMITS, MAX_LOAD_KG, MAX_LOADS, Refused, Request, make_lots, order_kg
+from .pickups import AREA_LIMITS, MAX_LOAD_KG, MAX_LOADS, Refused, Request, baler_calendar, busy_blocks, make_lots, order_kg
 from .planner import optimise
 from .rain import STORE, outside, shelter_plans
 from .repair import Breakdown, repair
@@ -472,6 +472,8 @@ class PickupAsk(BaseModel):
 class PickupAsks(BaseModel):
     date: str = Limit(max_length=10)
     requests: list[PickupAsk] = Limit(max_length=MAX_LOADS)
+    # (baler, block) pairs the machine owner keeps for their own work
+    baler_busy: list[tuple[int, int]] = Limit(default=[], max_length=20)
 
 
 def inspections(requests: tuple[Request, ...]) -> dict[str, dict]:
@@ -505,8 +507,9 @@ def bank_arrivals(plan: Plan) -> Counter:
 
 
 @lru_cache(maxsize=100)
-def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
-    lots, late = make_lots(list(requests), load_season(), season_stages(), date)
+def pickups_json(date: str, requests: tuple[Request, ...], busy: tuple[frozenset[int], ...] = ()) -> dict:
+    season = load_season()
+    lots, late = make_lots(list(requests), season, season_stages(), date, busy)
     checks = inspections(requests)
     allowed = tuple(lot for lot in lots if checks[field_of(lot.id)]["status"] != FAILED)
     ours = tuple(lot for lot in allowed if lot.channel != LOCAL)  # a local buyer brings their own transport
@@ -522,6 +525,7 @@ def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
         "day": day_json(day),
         "plan": answer,
         "inspections": list(checks.values()),
+        "bookings": baler_calendar(list(requests), {field.id: field for field in season.fields}, busy),
         "bank": {"capacity_t": BANK_KG / 1000, "blocks": ledger(bank_arrivals(plan))}
         if any(lot.channel == BANK for lot in ours)
         else None,
@@ -550,7 +554,7 @@ def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
 def planned_pickups(body: PickupAsks) -> dict:
     requests = tuple(Request(a.field, a.confirmed, a.first_block, a.last_block, a.hectares, a.inspection, a.release_until, a.offer, a.clear_by, a.baled) for a in body.requests)
     try:
-        return pickups_json(body.date, requests)
+        return pickups_json(body.date, requests, busy_blocks(body.baler_busy))
     except Refused as reason:
         raise HTTPException(422, str(reason))
 

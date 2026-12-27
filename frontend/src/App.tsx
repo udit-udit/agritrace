@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { type Comparison, useApi } from "./api";
+import BalersView from "./BalersView";
 import BenchmarkView from "./BenchmarkView";
 import BreakdownView from "./BreakdownView";
 import BuyerView from "./BuyerView";
@@ -10,7 +11,7 @@ import RainView from "./RainView";
 import ScheduleView from "./ScheduleView";
 import SupportView from "./SupportView";
 
-const VIEWS = { schedule: "Schedule", own: "Your own day", dispatcher: "Dispatcher", support: "Extra support", rain: "Rain", breakdown: "Truck breakdown", buyers: "Buyers", crops: "Crop map", benchmark: "500-day test" };
+const VIEWS = { schedule: "Schedule", own: "Your own day", dispatcher: "Dispatcher", support: "Extra support", rain: "Rain", balers: "Balers", breakdown: "Truck breakdown", buyers: "Buyers", crops: "Crop map", benchmark: "500-day test" };
 type View = keyof typeof VIEWS;
 
 /** The tab named in the address, as in /#crops, so each one can be linked and survives a refresh. */
@@ -45,7 +46,7 @@ export default function App() {
             {VIEWS[key]}
           </button>
         ))}
-        {view !== "benchmark" && view !== "crops" && view !== "own" && (
+        {view !== "benchmark" && view !== "crops" && view !== "own" && view !== "balers" && (
           <label>
             Day{" "}
             <select value={dayId} onChange={(event) => setDayId(event.target.value)}>
@@ -63,6 +64,8 @@ export default function App() {
           <BenchmarkView />
         ) : view === "crops" ? (
           <CropView />
+        ) : view === "balers" ? (
+          <BalersView />
         ) : view === "own" ? (
           <OwnDay />
         ) : error ? (

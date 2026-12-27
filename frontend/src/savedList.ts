@@ -20,6 +20,16 @@ export function savedList(crops: Crops): PickupList {
   }
 }
 
+/** The saved list without checking it against the map; the server still checks every request. */
+export function rawList(): PickupList {
+  try {
+    const list = JSON.parse(localStorage.getItem(SAVED) ?? "null") as PickupList;
+    return typeof list?.date === "string" && Array.isArray(list.requests) ? list : EMPTY;
+  } catch {
+    return EMPTY;
+  }
+}
+
 export function keepList(list: PickupList) {
   try {
     localStorage.setItem(SAVED, JSON.stringify(list));

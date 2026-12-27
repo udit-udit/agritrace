@@ -9,7 +9,7 @@ weight is split into equal truck loads.
 from dataclasses import dataclass, replace
 from math import ceil
 
-from .baling import Job, first_block_after, ready_hours
+from .baling import BALERS, BLOCK_H, Job, book, first_block_after
 from .inspection import PASSED, RECORDS
 from .models import Lot, Place
 from .offers import DIRECT, OFFERS
@@ -86,10 +86,42 @@ def loads(request: Request, field: Field) -> list[Lot]:
     ]
 
 
-def after_baling(orders: list[tuple[Request, float, list[Lot]]]) -> tuple[list[Lot], list[Lot]]:
+def baling_jobs(waiting: list[tuple[Request, float, list[Lot]]]) -> list[Job]:
+    return [Job(area, tuple(lot.mass_kg for lot in lots)) for _, area, lots in waiting]
+
+
+def baler_calendar(requests: list[Request], fields: dict[str, Field], busy: tuple[frozenset[int], ...]) -> list[dict]:
+    """Which field each baler works on in which block, for the owner's calendar."""
+    waiting = [(r, r.hectares or fields[r.field_id].hectares, loads(r, fields[r.field_id])) for r in requests if not r.baled]
+    rows = []
+    for (request, _, _), turn in zip(waiting, book(baling_jobs(waiting), busy=busy)):
+        kept = busy[turn.baler] if turn.baler < len(busy) else frozenset()
+        blocks = [
+            b for b in BLOCKS if b not in kept and turn.start < b * BLOCK_H - 1e-9 and turn.end > (b - 1) * BLOCK_H + 1e-9
+        ]
+        rows.append({
+            "field": request.field_id,
+            "baler": turn.baler + 1,
+            "blocks": blocks,
+            "past_day": turn.end > BLOCKS[-1] * BLOCK_H + 1e-9,
+        })
+    return rows
+
+
+def busy_blocks(kept: list[tuple[int, int]]) -> tuple[frozenset[int], ...]:
+    """(baler, block) pairs from the owner, checked, as one set of blocks for each baler."""
+    for baler, block in kept:
+        if not (1 <= baler <= BALERS and block in BLOCKS):
+            raise Refused(f"There is no baler {baler} in block {block}")
+    return tuple(frozenset(block for baler, block in kept if baler == n) for n in range(1, BALERS + 1))
+
+
+def after_baling(
+    orders: list[tuple[Request, float, list[Lot]]], busy: tuple[frozenset[int], ...] = ()
+) -> tuple[list[Lot], list[Lot]]:
     """Move pickup windows to when the baler is done; loads it cannot finish in time are late."""
     waiting = [order for order in orders if not order[0].baled]
-    hours = ready_hours([Job(area, tuple(lot.mass_kg for lot in lots)) for _, area, lots in waiting])
+    hours = [turn.ready for turn in book(baling_jobs(waiting), busy=busy)]
     ready = {lot.id: first_block_after(hour) for (_, _, lots), times in zip(waiting, hours) for lot, hour in zip(lots, times)}
     on_time, late = [], []
     for _, _, lots in orders:
@@ -103,7 +135,11 @@ def after_baling(orders: list[tuple[Request, float, list[Lot]]]) -> tuple[list[L
 
 
 def make_lots(
-    requests: list[Request], season: Season, stage_of: dict[str, list[str]], date: str
+    requests: list[Request],
+    season: Season,
+    stage_of: dict[str, list[str]],
+    date: str,
+    busy: tuple[frozenset[int], ...] = (),
 ) -> tuple[tuple[Lot, ...], tuple[Lot, ...]]:
     """Check every request against what was known on the date, and turn it into truck loads.
 
@@ -152,5 +188,5 @@ def make_lots(
     count = sum(len(lots) for _, _, lots in orders)
     if count > MAX_LOADS:
         raise Refused(f"That is {count} truck loads. One planning day takes at most {MAX_LOADS}")
-    on_time, late = after_baling(orders)
+    on_time, late = after_baling(orders, busy)
     return tuple(on_time), tuple(late)

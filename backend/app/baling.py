@@ -27,23 +27,58 @@ class Job:
     loads_kg: tuple[int, ...]
 
 
-def ready_hours(jobs: list[Job], balers: int = BALERS) -> list[list[float]]:
-    """For each job in turn, the hour at which each of its loads can leave the field.
+@dataclass(frozen=True)
+class Booking:
+    """One field's turn on a baler, in hours from the start of the day."""
 
-    Jobs are served in the order given, each by the baler that is free first.
+    baler: int
+    start: float  # when the baler sets off
+    end: float
+    ready: tuple[float, ...]  # when each load can leave
+
+
+def work(time: float, hours: float, busy: frozenset[int]) -> float:
+    """When a task ends if the baler stops during every block its owner has kept."""
+    while hours > 1e-9:
+        block = int(time // BLOCK_H + 1e-9) + 1
+        end = block * BLOCK_H
+        if block in busy:
+            time = end
+            continue
+        step = min(hours, end - time)
+        time, hours = time + step, hours - step
+    return time
+
+
+def book(jobs: list[Job], balers: int = BALERS, busy: tuple[frozenset[int], ...] = ()) -> list[Booking]:
+    """Give each job in turn to the baler that would finish it first.
+
+    busy holds, for each baler, the blocks its owner needs it. Work stops then and goes on after.
     """
+    kept = [busy[n] if n < len(busy) else frozenset() for n in range(balers)]
     free = [0.0] * balers
     result = []
     for job in jobs:
-        baler = free.index(min(free))
-        time = max(job.hectares / RAKE_HA_PER_H, free[baler] + TRAVEL_H)
-        hours = []
-        for kg in job.loads_kg:
-            time += kg / BALE_KG_PER_H
-            hours.append(time + CHECK_AND_LOAD_H)
-        free[baler] = time
-        result.append(hours)
+        options = []
+        for baler in range(balers):
+            start = free[baler]
+            while int(start // BLOCK_H) + 1 in kept[baler]:  # it cannot set off in the owner's time
+                start = (int(start // BLOCK_H) + 1) * BLOCK_H
+            time = max(job.hectares / RAKE_HA_PER_H, work(start, TRAVEL_H, kept[baler]))
+            ready = []
+            for kg in job.loads_kg:
+                time = work(time, kg / BALE_KG_PER_H, kept[baler])
+                ready.append(time + CHECK_AND_LOAD_H)
+            options.append((time, free[baler], Booking(baler, start, time, tuple(ready))))
+        time, _, booking = min(options, key=lambda option: (round(option[0], 6), option[1], option[2].baler))
+        free[booking.baler] = time
+        result.append(booking)
     return result
+
+
+def ready_hours(jobs: list[Job], balers: int = BALERS) -> list[list[float]]:
+    """For each job in turn, the hour at which each of its loads can leave the field."""
+    return [list(booking.ready) for booking in book(jobs, balers)]
 
 
 def first_block_after(hour: float) -> int:
