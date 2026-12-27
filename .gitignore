@@ -16,3 +16,7 @@ data/raw/
 checkpoints/
 
 .DS_Store
+
+# downloaded training data and model checkpoints
+ml/data/
+ml/runs/

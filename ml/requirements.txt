@@ -1,0 +1,7 @@
+# Only for training the field finder. The live site does not need these.
+-r ../backend/requirements-satellite.txt
+torch>=2.6,<3
+pyarrow>=17
+onnx>=1.17
+onnxruntime>=1.20
+onnxscript>=0.3

@@ -1,0 +1,29 @@
+{
+ "train": {
+  "chips": 1261,
+  "pixels": {
+   "background": 0,
+   "field": 543488,
+   "boundary": 255741,
+   "unlabelled": 81841667
+  }
+ },
+ "val": {
+  "chips": 300,
+  "pixels": {
+   "background": 0,
+   "field": 166008,
+   "boundary": 71142,
+   "unlabelled": 19423650
+  }
+ },
+ "test": {
+  "chips": 399,
+  "pixels": {
+   "background": 0,
+   "field": 204853,
+   "boundary": 88720,
+   "unlabelled": 25855291
+  }
+ }
+}
