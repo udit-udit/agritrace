@@ -79,13 +79,17 @@ export default function App() {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="16" />
+              <path d="M18 18c0-3 4-3 4 .5s-4.500 5.500-8 3-3.500-9 1-11 11 1 11.500 6.500-4 11-10 11.500" />
+            </svg>
             AgriTrace
           </a>
         </h1>
-        <p>{NAMES.get(view)}</p>
+        <p className="sign">{NAMES.get(view)}</p>
         {view !== "benchmark" && view !== "crops" && view !== "own" && view !== "balers" && view !== "request" && (
           <label className="day">
-            Day{" "}
+            <span>Example day</span>
             <select value={dayId} onChange={(event) => setDayId(event.target.value)}>
               {(days.data ?? [{ id: "sangrur", name: "Sangrur day" }]).map((day) => (
                 <option key={day.id} value={day.id}>

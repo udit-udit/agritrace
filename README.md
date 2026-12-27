@@ -76,7 +76,9 @@ farmer's confirmed field into truck trips.
 - buyer results: how much arrives in each block, played as silos filling up, which farms
   supply each plant, share of capacity used, and a warning when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test. The
-  tabs slide in from the left edge
+  tabs slide in from the left edge, and the top bar names the page, the example day and
+  whether its numbers are simulated or real. The bar's font is
+  [Bricolage Grotesque](https://fontsource.org/fonts/bricolage-grotesque) (OFL)
 - 3D pictures ([Three.js](https://threejs.org)) drawn from the same figures, which the page
   also gives in words. If frames come late, the pictures lose detail first and then hold still
 - on the schedule page: the day played on the map, the three plans as a race, and what the

@@ -15,19 +15,30 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; overflow-x: clip; }
-header { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 0.75rem 1rem; min-height: 4rem; padding: 0.5rem 1.5rem; background: var(--dark); color: #fff; }
-header h1 { margin: 0; font: 700 1.5rem Georgia, serif; }
-header h1 a { color: #fff; text-decoration: none; transition: color 0.15s; }
-header h1 a:hover { color: #f0c987; }
-header > p { margin: 0; padding-left: 1rem; border-left: 1px solid #ffffff40; color: #cfe0d9; }
-header .day { margin-left: auto; }
+
+/* The bar: a straw panel with the name, a signpost for the page, the day and a ticket saying where the numbers come from */
+header { --cream: #faf4e6; --panel: #ecc06c; position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 0.75rem 1rem; min-height: 4rem; padding: 0.5rem 1.5rem; background: var(--cream); box-shadow: inset 0 -3px 0 var(--green); color: var(--deep); font-family: "Bricolage Grotesque Variable", system-ui, sans-serif; }
+header > :focus-visible, header h1 a:focus-visible { outline-color: var(--deep); }
+header h1 { position: relative; align-self: stretch; display: flex; margin: -0.5rem 0; padding-right: 0.75rem; font-size: 1.625rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+header h1::before { content: ""; position: absolute; inset: 0 -0.5rem 3px -100vw; z-index: -1; background: var(--panel); transform: skewX(-18deg); transform-origin: 100% 100%; }
+header h1 a { display: flex; align-items: center; gap: 0.55rem; color: inherit; text-decoration: none; }
+header h1 svg { width: 2.25rem; height: 2.25rem; fill: #f8dfa8; stroke: var(--deep); stroke-width: 2.6; stroke-linecap: round; transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1); }
+header h1 path { fill: none; }
+header h1 a:hover svg { transform: rotate(360deg); }
+.sign { min-width: 0; margin: 0 0 0 0.75rem; padding: 0.35rem 1.9rem 0.35rem 1.1rem; overflow: hidden; background: var(--green); color: #fff; font-size: 1.0625rem; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; border-radius: 0.6rem 0 0 0.6rem; clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%); }
+header .day { position: relative; flex: none; margin-left: auto; }
+header .day span { position: absolute; left: 1.3rem; top: 0.3rem; color: #4d5f57; font-size: 0.75rem; line-height: 1; pointer-events: none; }
+header .day::after { content: ""; position: absolute; right: 1.1rem; top: 50%; width: 0.5rem; height: 0.5rem; border: solid var(--green); border-width: 0 2.5px 2.5px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+header select { height: 2.75rem; padding: 1rem 2.4rem 0.15rem 1.1rem; appearance: none; border: 2px solid var(--green); border-radius: 0.6rem 1.4rem; background: #fff; color: var(--deep); font-weight: 600; line-height: 1.2; cursor: pointer; transition: background 0.15s; }
+header select:hover { background: var(--wash); }
 header .day + .tag { margin-left: 0; }
-header select { border-color: #ffffff40; background-color: var(--deep); color: #fff; }
-.tag { margin-left: auto; padding: 0.2rem 0.6rem; border-radius: 4px; background: #f5e6c8; color: #4d3510; font-size: 0.875rem; white-space: nowrap; }
+@media (max-width: 56rem) { header:has(.day) .sign { display: none; } }
+/* a ticket: a bite out of each short side */
+.tag { flex: none; margin-left: auto; padding: 0.35rem 1.1rem; background: var(--deep); color: #f8e3b4; font-size: 0.875rem; font-weight: 500; white-space: nowrap; border-radius: 0.35rem; mask: radial-gradient(circle 0.4rem at 0 50%, #0000 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 0.4rem at 100% 50%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat; }
 
 /* The menu: away to the left until the pointer nears that edge. SideMenu.tsx has the same width. */
-.menu-button { border-radius: 2rem; display: inline-flex; align-items: center; gap: 0.6rem; border-color: #ffffff40; background: var(--deep); color: #fff; }
-.menu-button:hover { background: var(--green); }
+.menu-button { flex: none; border: 0; border-radius: 1.4rem 0.6rem; display: inline-flex; align-items: center; gap: 0.6rem; padding-inline: 1.1rem; background: var(--deep); color: #fff; font-weight: 600; transition: background 0.15s, border-radius 0.25s; }
+.menu-button:hover { border-radius: 0.6rem 1.4rem; background: var(--green); }
 .bars { width: 1rem; height: 0.7rem; border-block: 2px solid; position: relative; }
 .bars::after { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; border-top: 2px solid; }
 .side { position: fixed; inset: 4rem auto 0 0; z-index: 32; width: 18rem; padding: 0.75rem 0.75rem 1.5rem; overflow-y: auto; background: linear-gradient(100deg, #061611, var(--deep) 30%, #0f2c24); box-shadow: 0 0 40px #0a211b66; transform: perspective(1100px) translateX(-105%) rotateY(-55deg); transform-origin: 0 50%; visibility: hidden; transition: transform 0.35s cubic-bezier(0.4, 0, 0.3, 1), visibility 0s 0.35s; }
@@ -332,7 +343,7 @@ p[role="status"]:not(.told)::before { content: ""; width: 1.75rem; height: 1.75r
 
 /* 3D pictures and the words that stand under each thing in them */
 .scene { position: relative; width: 100%; }
-.stage { position: absolute; inset: 0; pointer-events: none; }
+.stage { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .stage canvas { display: block; animation: arrive 0.6s ease-out; }
 .scene-days .stage { pointer-events: auto; }
 .scene-days { max-width: 34rem; margin-inline: auto; }
@@ -445,10 +456,16 @@ p[role="status"]:not(.told)::before { content: ""; width: 1.75rem; height: 1.75r
 }
 @media (max-width: 40rem) {
   header { flex-wrap: wrap; padding: 0.5rem 1rem; }
-  header > p { display: none; }
+  .sign { display: none; }
   .word { position: absolute; clip-path: inset(50%); }
-  header .day { order: 1; display: flex; align-items: center; gap: 0.5rem; width: 100%; margin: 0; }
-  header .day select { flex: 1; min-width: 0; }
+  header .day { order: 1; width: 100%; margin: 0; }
+  header .day select { width: 100%; height: 2.5rem; min-height: 0; padding-top: 0.95rem; padding-bottom: 0; }
+  header h1 { padding-right: 0.25rem; font-size: 1.375rem; }
+  header h1 svg { width: 1.875rem; height: 1.875rem; }
+  header:has(.day) h1 { margin-bottom: -0.3rem; }
+  header { gap: 0.5rem; }
+  .tag { padding-inline: 0.7rem; font-size: 0.8125rem; }
+  .menu-button { padding-inline: 0.9rem; }
   main { padding: 0.5rem 0.75rem 3rem; }
   header .day + .tag { margin-left: auto; }
   .hero .title { padding-top: 1.25rem; font-size: 1.875rem; }
