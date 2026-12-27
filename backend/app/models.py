@@ -56,6 +56,8 @@ class Buyer:
     # The least this buyer needs today. A target for the optimiser, not a hard limit.
     minimum_kg: int = 0
     channel: str = "direct"
+    # For a store that fills up: the most that may have arrived by the end of block 1, 2, ...
+    room_by_block: tuple[int, ...] | None = None
 
     def __post_init__(self):
         if self.capacity_kg < 0:

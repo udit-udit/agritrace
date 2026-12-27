@@ -78,8 +78,9 @@ On the **Crop map** tab:
    An offer that clears the field too late cannot be picked. The others are sorted by the
    farmer's own weights for money, clearing sooner and being paid sooner. The farmer's
    choice is what gets planned: straw goes only to that kind of buyer, and local pickup
-   uses none of our trucks. The straw bank takes 12 t a day; stock over several days is not
-   modelled.
+   uses none of our trucks. The invented straw bank holds 60 t, starts the day with 48 t
+   and sends 6 t out after each of blocks 1 to 3. A truck tips there only if the straw fits
+   at that moment, and the page shows the stock block by block. Later days are not modelled.
 5. The optimiser gives each load a truck, block and buyer, and the independent checker
    verifies the plan. A load left out is listed with a reason.
 6. An order of 10 t or INR 25,000 or more, or one whose area is over 20% off the outline, is

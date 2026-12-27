@@ -51,6 +51,11 @@ def find_problems(day: Scenario, plan: Plan) -> list[str]:
         if load > buyers[buyer_id].capacity_kg:
             problems.append(f"Buyer {buyer_id} gets {load} kg, limit is {buyers[buyer_id].capacity_kg} kg")
 
+    for buyer in buyers.values():
+        for block, room in zip(day.blocks, buyer.room_by_block or ()):
+            arrived = sum(t.mass_kg for t in plan.trips if t.buyer_id == buyer.id and t.block <= block)
+            if arrived > room:
+                problems.append(f"Buyer {buyer.id} is over full in block {block}: {arrived} kg has arrived, room for {room} kg")
     if plan.requested_kg != day.requested_kg:
         problems.append("Requested total does not match the day")
     return problems

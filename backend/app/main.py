@@ -17,6 +17,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field as Limit
 
+from .bank import CAPACITY_KG as BANK_KG, ledger
 from .baseline import deadline_first, nearest_first
 from .benchmark import RESULTS
 from .buyers import buyer_results
@@ -24,7 +25,7 @@ from .checker import find_problems, find_repair_problems
 from .harvest_check import season_check
 from .inspection import FAILED, WAITING, check
 from .models import Place, Plan, Scenario, Trip, Truck
-from .offers import DIRECT, LOCAL, compare
+from .offers import BANK, DIRECT, LOCAL, compare
 from .pickup_plan import pickup_day, schedule, why_left
 from .pickups import AREA_LIMITS, MAX_LOAD_KG, MAX_LOADS, Refused, Request, make_lots, order_kg
 from .planner import optimise
@@ -358,6 +359,14 @@ def field_of(lot_id: str) -> str:
     return lot_id.split("-")[0]  # load "F0012-2" belongs to field F0012
 
 
+def bank_arrivals(plan: Plan) -> Counter:
+    arrivals = Counter()
+    for trip in plan.trips:
+        if trip.buyer_id == "BANK":
+            arrivals[trip.block] += trip.mass_kg
+    return arrivals
+
+
 @lru_cache(maxsize=100)
 def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
     lots, late = make_lots(list(requests), load_season(), season_stages(), date)
@@ -376,6 +385,9 @@ def pickups_json(date: str, requests: tuple[Request, ...]) -> dict:
         "day": day_json(day),
         "plan": answer,
         "inspections": list(checks.values()),
+        "bank": {"capacity_t": BANK_KG / 1000, "blocks": ledger(bank_arrivals(plan))}
+        if any(lot.channel == BANK for lot in ours)
+        else None,
         "local": [
             {"lot": lot.id, "tonnes": lot.mass_kg / 1000, "held": checks[field_of(lot.id)]["status"] == WAITING}
             for lot in allowed

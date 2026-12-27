@@ -81,6 +81,9 @@ def optimise(
     for buyer in day.buyers:
         load = sum(v * t.mass_kg for v, t in zip(use, trips) if t.buyer_id == buyer.id)
         model.add(load <= buyer.capacity_kg)
+        if buyer.room_by_block:
+            for block, room in zip(day.blocks, buyer.room_by_block):
+                model.add(sum(v * t.mass_kg for v, t in zip(use, trips) if t.buyer_id == buyer.id and t.block <= block) <= room)
         if buyer.minimum_kg:
             # How far below its minimum order this buyer ends up, never negative.
             short = model.new_int_var(0, buyer.minimum_kg, f"short_{buyer.id}")

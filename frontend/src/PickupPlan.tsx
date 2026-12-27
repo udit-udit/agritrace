@@ -10,6 +10,7 @@ type Result = {
   inspections: Inspection[];
   left: { lot: string; tonnes: number; reason: string }[];
   local: { lot: string; tonnes: number; held: boolean }[];
+  bank: { capacity_t: number; blocks: { block: number; in_t: number; out_t: number; fullest_t: number; stock_t: number }[] } | null;
 };
 
 type Props = {
@@ -128,6 +129,36 @@ export default function PickupPlan({ date, requests, onRemove, onRecord }: Props
                 </tbody>
               </table>
             </div>
+          )}
+          {result.bank && (
+            <>
+              <h4>Straw bank stock, room for {result.bank.capacity_t} t</h4>
+              <div className="scroll">
+                <table className="stock">
+                  <thead>
+                    <tr>
+                      <th>Block</th>
+                      <th>In</th>
+                      <th>Fullest</th>
+                      <th>Out</th>
+                      <th>Left</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {result.bank.blocks.map((row) => (
+                      <tr key={row.block}>
+                        <td>{row.block}</td>
+                        <td>{row.in_t.toFixed(1)}</td>
+                        <td>{row.fullest_t.toFixed(1)}</td>
+                        <td>{row.out_t.toFixed(1)}</td>
+                        <td>{row.stock_t.toFixed(1)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {result.plan.held_t > 0 && <p className="note">Held loads are counted as arriving, to keep their room.</p>}
+            </>
           )}
           {result.local.length > 0 && (
             <ul className="local">

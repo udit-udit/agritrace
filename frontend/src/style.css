@@ -128,7 +128,7 @@ summary { cursor: pointer; }
   .column span { white-space: nowrap; }
   .stages .check { margin-left: 0; }
 }
-.pickups td:nth-child(3) { white-space: nowrap; }
+.pickups table:not(.stock) td:nth-child(3) { white-space: nowrap; }
 @media (max-width: 40rem) { .pickups table { font-size: 0.875rem; } }
 
 .proof small { display: block; color: var(--soft); }
