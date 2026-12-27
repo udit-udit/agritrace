@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { shortDate } from "./api";
 import { BALERS, type Busy, keepBusy, savedBusy } from "./balers";
 import { Hero, Part } from "./Page";
-import { BLOCKS } from "./PickupForm";
+import { BLOCKS } from "./pickups";
 import { SceneRow } from "./Scene";
 import { type PickupList, rawList } from "./savedList";
 

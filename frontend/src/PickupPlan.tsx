@@ -1,18 +1,9 @@
-import { useEffect, useState } from "react";
-import { type Day, shortDate, type Trip } from "./api";
-import Inspections, { type Inspection } from "./Inspections";
+import { useState } from "react";
+import { shortDate } from "./api";
 import { savedBusy } from "./balers";
+import Inspections from "./Inspections";
 import { OFFER_NAMES } from "./Offers";
-import type { PickupAsk } from "./PickupForm";
-
-type Result = {
-  day: Day;
-  plan: { trips: (Trip & { held: boolean })[]; collected_t: number; held_t: number; uncollected_t: number; travel_km: number };
-  inspections: Inspection[];
-  left: { lot: string; tonnes: number; reason: string }[];
-  local: { lot: string; tonnes: number; held: boolean }[];
-  bank: { capacity_t: number; blocks: { block: number; in_t: number; out_t: number; fullest_t: number; stock_t: number }[] } | null;
-};
+import { type PickupAsk, pickupBody, usePickupPlan } from "./pickups";
 
 type Props = {
   date: string;
@@ -25,22 +16,8 @@ type Props = {
 /** The dispatcher's side: which truck collects each confirmed field, and what is left. */
 export default function PickupPlan({ date, requests, onRemove, onRecord, onClear }: Props) {
   const [busy] = useState(savedBusy); // set on the Balers tab
-  const body = JSON.stringify({ date, requests, baler_busy: busy });
-  const [answer, setAnswer] = useState<{ body: string; result?: Result; error?: string }>({ body: "" });
-
-  useEffect(() => {
-    const request = new AbortController();
-    fetch("/api/pickups/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: request.signal })
-      .then(async (reply) => {
-        const json = await reply.json();
-        if (!reply.ok) throw new Error(typeof json.detail === "string" ? json.detail : `The server answered ${reply.status}`);
-        setAnswer({ body, result: json });
-      })
-      .catch((problem: Error) => {
-        if (!request.signal.aborted) setAnswer({ body, error: problem.message });
-      });
-    return () => request.abort();
-  }, [body]);
+  const body = pickupBody(date, requests, busy);
+  const { data: result, error } = usePickupPlan(body);
 
   const [problem, setProblem] = useState("");
   const download = async () => {
@@ -58,11 +35,9 @@ export default function PickupPlan({ date, requests, onRemove, onRecord, onClear
     }
   };
 
-  const { result, error } = answer.body === body ? answer : { result: undefined, error: undefined };
-
   return (
     <section className="pickups" aria-live="polite">
-      <h3>Pickup plan from the {shortDate(date)} image</h3>
+      <p>Farmers' requests from the {shortDate(date)} image.</p>
       <ul className="asked">
         {requests.map((ask) => (
           <li key={ask.field}>

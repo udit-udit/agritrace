@@ -1,4 +1,4 @@
-import { BLOCKS, type PickupAsk } from "./PickupForm";
+import { BLOCKS, type PickupAsk } from "./pickups";
 
 export type Inspection = { field: string; status: "not needed" | "waiting" | "passed" | "failed"; reasons: string[]; tonnes: number; value_inr: number };
 

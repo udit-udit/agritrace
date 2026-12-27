@@ -9,11 +9,13 @@ type Props = {
   only: Stage | null;
   colours: boolean;
   chosen: string;
+  focus?: number; // a new number brings the chosen field into the middle
   onChoose: (id: string) => void;
 };
 
-export default function CropMap({ crops, image, only, colours, chosen, onChoose }: Props) {
+export default function CropMap({ crops, image, only, colours, chosen, focus = 0, onChoose }: Props) {
   const box = useRef<HTMLDivElement>(null);
+  const view = useRef<L.Map | null>(null);
   const photo = useRef<L.ImageOverlay | null>(null);
   const shapes = useRef<{ field: CropField; shape: L.Polygon }[]>([]);
   const choose = useRef(onChoose);
@@ -22,6 +24,7 @@ export default function CropMap({ crops, image, only, colours, chosen, onChoose 
   // Draw 2,126 fields once on a canvas. Changing the date only recolours them.
   useEffect(() => {
     const map = L.map(box.current!, { scrollWheelZoom: false, preferCanvas: true, zoomSnap: 0.25, minZoom: 12, maxZoom: 17 });
+    view.current = map;
     map.fitBounds(crops.corners);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution:
@@ -56,6 +59,13 @@ export default function CropMap({ crops, image, only, colours, chosen, onChoose 
       if (picked) shape.bringToFront();
     }
   }, [crops, image, only, colours, chosen]);
+
+  useEffect(() => {
+    const found = shapes.current.find(({ field }) => field.id === chosen);
+    if (focus && found) view.current!.fitBounds(found.shape.getBounds(), { maxZoom: 15.5 });
+    // only when asked, not each time another field is pressed
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focus]);
 
   return (
     <div

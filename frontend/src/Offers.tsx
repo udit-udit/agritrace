@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useApi } from "./api";
+import { Switch } from "./Page";
 
 export type OfferKey = "direct" | "bank" | "local";
 export const OFFER_NAMES: Record<OfferKey, string> = {
@@ -21,90 +22,58 @@ type Offer = {
   paid_day: number;
   problem: string | null;
 };
+type Wish = "even" | "money" | "clear" | "paid";
 
-const WEIGHTS = { money: "More money", clear: "Field clear sooner", paid: "Paid sooner" };
 const rupees = (n: number) => n.toLocaleString("en-IN");
+const days = (n: number) => (n === 1 ? "1 day" : `${n} days`);
 
-type Props = {
-  hectares: number;
-  clearBy: number;
-  onClearBy: (day: number) => void;
-  chosen: OfferKey | null;
-  onChoose: (offer: OfferKey | null) => void;
-};
+type Props = { hectares: number; clearBy: number; chosen: OfferKey | null; onChoose: (offer: OfferKey) => void };
 
-/** What each way of selling leaves the farmer. The order follows their priorities; the choice is theirs. */
-export default function Offers({ hectares, clearBy, onClearBy, chosen, onChoose }: Props) {
-  const [weights, setWeights] = useState({ money: 1, clear: 1, paid: 1 });
-  const query = new URLSearchParams({
-    hectares: String(hectares),
-    clear_by: String(clearBy),
-    money: String(weights.money),
-    clear: String(weights.clear),
-    paid: String(weights.paid),
-  });
+/** What each way of selling leaves the farmer. The order follows what they care about; the choice is theirs. */
+export default function Offers({ hectares, clearBy, chosen, onChoose }: Props) {
+  const [wish, setWish] = useState<Wish>("even");
+  const weight = (measure: Wish) => String(wish === measure ? 5 : 1);
+  const query = new URLSearchParams({ hectares: String(hectares), clear_by: String(clearBy), money: weight("money"), clear: weight("clear"), paid: weight("paid") });
   const { data, error } = useApi<Offer[]>(`/api/pickups/offers?${query}`);
 
   return (
-    <fieldset className="offers">
-      <legend>How should the straw be sold?</legend>
-      <div className="controls">
-        <label>
-          Field must be clear by day
-          <select
-            value={clearBy}
-            onChange={(event) => {
-              onClearBy(Number(event.target.value));
-              onChoose(null); // the old choice may now be too slow, so ask again
-            }}
-          >
-            {[1, 2, 3, 4, 5, 7, 10, 14].map((day) => (
-              <option key={day}>{day}</option>
-            ))}
-          </select>
-        </label>
-        {(Object.keys(WEIGHTS) as (keyof typeof WEIGHTS)[]).map((key) => (
-          <label key={key}>
-            {WEIGHTS[key]}
-            <select value={weights[key]} onChange={(event) => setWeights({ ...weights, [key]: Number(event.target.value) })}>
-              {[0, 1, 2, 3, 4, 5].map((n) => (
-                <option key={n}>{n}</option>
-              ))}
-            </select>
-          </label>
-        ))}
-      </div>
+    <>
+      <p>What matters most to you?</p>
+      <Switch<Wish>
+        label="What matters most"
+        options={[
+          ["even", "A bit of everything"],
+          ["money", "More money"],
+          ["clear", "Field clear sooner"],
+          ["paid", "Paid sooner"],
+        ]}
+        value={wish}
+        onChange={setWish}
+      />
       {error ? (
         <p role="alert">Could not load the offers. {error}.</p>
       ) : !data ? (
         <p role="status">Comparing offers…</p>
       ) : (
-        <ul>
-          {data.map((offer) => (
-            <li key={offer.offer}>
-              <label className="check">
-                <input
-                  type="radio"
-                  name="offer"
-                  required
-                  disabled={offer.problem !== null}
-                  checked={chosen === offer.offer}
-                  onChange={() => onChoose(offer.offer)}
-                />
-                <span>
-                  <b>{offer.name}</b>: INR {rupees(offer.net_inr)}
-                  <small>
-                    {rupees(offer.price)} a tonne, less {rupees(offer.preparation)} preparation, {rupees(offer.transport)} transport and{" "}
-                    {rupees(offer.handling)} handling. Field clear on day {offer.cleared_day}, money on day {offer.paid_day}.
-                  </small>
-                  {offer.problem && <small className="late">Not possible: {offer.problem}.</small>}
-                </span>
-              </label>
-            </li>
+        <div className="choices">
+          {data.map((offer, n) => (
+            <button type="button" key={offer.offer} className="choice" disabled={offer.problem !== null} aria-pressed={chosen === offer.offer} onClick={() => onChoose(offer.offer)}>
+              {n === 0 && !offer.problem && <span className="badge">Best match</span>}
+              <span className="name">{offer.name}</span>
+              <b>INR {rupees(offer.net_inr)}</b>
+              <span>in your pocket</span>
+              <small>
+                Field clear in {days(offer.cleared_day)}, paid in {days(offer.paid_day)}
+              </small>
+              <small>
+                INR {rupees(offer.price)} a tonne less {rupees(offer.preparation + offer.transport + offer.handling)} of costs
+              </small>
+              {offer.problem && <small className="short">Not possible: {offer.problem}</small>}
+            </button>
           ))}
-        </ul>
+        </div>
       )}
-      <small>Mock prices. A weight of 0 ignores that point.</small>
-    </fieldset>
+      <p className="note">Mock prices. The costs are preparation, transport and handling.</p>
+    </>
   );
 }

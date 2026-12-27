@@ -1,6 +1,6 @@
 import { type Crops } from "./api";
 import { OFFER_NAMES } from "./Offers";
-import { type PickupAsk } from "./PickupForm";
+import type { PickupAsk } from "./pickups";
 
 export type PickupList = { date: string; requests: PickupAsk[] };
 const SAVED = "agritrace-pickups";

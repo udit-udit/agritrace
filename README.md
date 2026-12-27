@@ -80,7 +80,8 @@ farmer's confirmed field into truck trips.
   slider, hectares in each stage and the season of any field you click
 - a web API (FastAPI) that returns all three schedules for a day as JSON, and the crop
   stages, field histories and satellite photos
-- pickup requests from the crop map, with a truck plan and a trip sheet for drivers
+- pickup requests in four steps for farmers, answered with a truck and a time, and a trip
+  sheet for drivers
 - each tab has its own link, and the pickup list is kept in the browser across a refresh
 - a list of farmers to visit, a view of straw against buyer capacity, and a check of how
   often "maturing" fields were soon cut
@@ -92,15 +93,14 @@ farmer's confirmed field into truck trips.
 
 ## From field to truck
 
-On the **Crop map** tab:
-
-1. Choose an image date. For fields marked maturing, **Download farmer visit list** gives a
+1. On the **Crop map** tab, choose an image date. For fields marked maturing, **Download farmer visit list** gives a
    CSV of them, largest first, with location and straw estimate.
-2. Click a maturing or harvested field. A pickup can be requested only after ticking that
-   the farmer confirms the field is cut and the straw is ready.
-3. Correct the area if the outline is wrong, and choose the time blocks (1 to 4) in which a
-   truck may come. A field with more than 6 t of loaded straw is split into several truck
-   loads. One plan holds at most 20 loads.
+2. On the **Request a pickup** tab, the farmer presses the field on the map or types its
+   coordinates, then says whether the straw is baled, cut or still standing. A field that is
+   not cut cannot ask.
+3. The farmer corrects the size in acres or hectares and picks the times of day a truck may
+   come (four blocks of 3 h, assumed to start at 6 am). A field with more than 6 t of loaded
+   straw is split into several truck loads. One plan holds at most 20 loads.
    If the straw still needs raking and baling, loads wait for one of two invented balers
    (rake 2 ha/h, 1 h to travel, bale 4 t/h, 2 h to check and load; a block is 3 h). A load
    the baler cannot finish inside the window is listed as left, with that reason.
@@ -120,7 +120,8 @@ On the **Crop map** tab:
    and sends 6 t out after each of blocks 1 to 3. A truck tips there only if the straw fits
    at that moment, and the page shows the stock block by block. Later days are not modelled.
 5. The optimiser gives each load a truck, block and buyer, and the independent checker
-   verifies the plan. A load left out is listed with a reason.
+   verifies the plan. The farmer sees which truck comes and when, and a load left out is
+   listed with a reason. The **Crop map** tab shows the dispatcher the same requests.
 6. An order of 10 t or INR 25,000 or more, or one whose area is over 20% off the outline, is
    **held** until an inspection result is recorded. A pass releases it up to a chosen block
    and a fail removes it. The price used for this limit (INR 2,400 a tonne) is a demo value.

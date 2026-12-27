@@ -8,6 +8,7 @@ import CropView from "./CropView";
 import DispatcherView from "./DispatcherView";
 import OwnDay from "./OwnDay";
 import RainView from "./RainView";
+import RequestView from "./RequestView";
 import ScheduleView from "./ScheduleView";
 import SideMenu, { type MenuGroup } from "./SideMenu";
 import SupportView from "./SupportView";
@@ -34,6 +35,7 @@ const MENU = [
   {
     title: "In the field",
     items: [
+      { key: "request", name: "Request a pickup", hint: "For farmers, in four steps" },
       { key: "crops", name: "Crop map", hint: "Harvest seen from space" },
       { key: "balers", name: "Balers", hint: "The baler owner's calendar" },
     ],
@@ -81,7 +83,7 @@ export default function App() {
           </a>
         </h1>
         <p>{NAMES.get(view)}</p>
-        {view !== "benchmark" && view !== "crops" && view !== "own" && view !== "balers" && (
+        {view !== "benchmark" && view !== "crops" && view !== "own" && view !== "balers" && view !== "request" && (
           <label className="day">
             Day{" "}
             <select value={dayId} onChange={(event) => setDayId(event.target.value)}>
@@ -100,6 +102,8 @@ export default function App() {
           <BenchmarkView />
         ) : view === "crops" ? (
           <CropView />
+        ) : view === "request" ? (
+          <RequestView />
         ) : view === "balers" ? (
           <BalersView />
         ) : view === "own" ? (

@@ -5,8 +5,9 @@ import CropMap from "./CropMap";
 import FieldHistory from "./FieldHistory";
 import HarvestCheck from "./HarvestCheck";
 import { Hero, Part } from "./Page";
-import PickupForm, { loadsFor, type PickupAsk } from "./PickupForm";
+import type { PickupAsk } from "./pickups";
 import PickupPlan from "./PickupPlan";
+import { ASKED_FIELD } from "./RequestView";
 import { keepList, savedList } from "./savedList";
 import { Scene } from "./Scene";
 import SupplyView from "./SupplyView";
@@ -15,7 +16,7 @@ const SECONDS_PER_IMAGE = 1.5;
 const whole = (hectares: number) => Math.round(hectares).toLocaleString("en-IN");
 
 /** Start on the date when the most crop is about to be cut: that is when pickups get planned. */
-const busiest = (crops: Crops) => {
+export const busiest = (crops: Crops) => {
   const maturing = crops.images.map((image) => image.hectares.maturing);
   return maturing.indexOf(Math.max(...maturing));
 };
@@ -57,11 +58,7 @@ function CropSeason({ crops }: { crops: Crops }) {
 
   useEffect(() => keepList(list), [list]);
 
-  const field = crops.fields.find((f) => f.id === chosen)!;
   const listed = list.date === date ? list.requests : [];
-  const room = crops.pickup_limits.max_loads - listed.reduce((sum, ask) => sum + loadsFor(ask.hectares, crops.pickup_limits), 0);
-  const addRequest = (ask: PickupAsk) =>
-    setList((old) => ({ date, requests: old.date === date ? [...old.requests, ask] : [ask] }));
   const recordInspection = (id: string, record: Partial<PickupAsk>) =>
     setList((old) => ({ ...old, requests: old.requests.map((r) => (r.field === id ? { ...r, ...record } : r)) }));
   const removeRequest = (id: string) => setList((old) => ({ ...old, requests: old.requests.filter((r) => r.field !== id) }));
@@ -153,24 +150,22 @@ function CropSeason({ crops }: { crops: Crops }) {
       </Part>
 
       <Part title="Choose a field">
-      <p>Press a field to see its season, then ask for a pickup beside the map.</p>
+      <p>Press a field to see its season, then ask for a pickup of its straw.</p>
       <div className="crops">
         <CropMap crops={crops} image={image} only={only} colours={colours} chosen={chosen} onChoose={setChosen} />
         <aside aria-live="polite">
           <FieldHistory id={chosen} image={image} onImage={pick} />
-          <PickupForm
-            key={`${chosen} ${date}`}
-            field={field}
-            stage={field.stages[image]}
-            date={date}
-            asked={listed.some((r) => r.field === chosen)}
-            room={room}
-            limits={crops.pickup_limits}
-            onAsk={addRequest}
-          />
-          {list.requests.length > 0 && list.date !== date && (
-            <p className="note">
-              Your list is for {shortDate(list.date)}. Adding a field now starts a new list for {shortDate(date)}.
+          {listed.some((ask) => ask.field === chosen) ? (
+            <p className="good">Field {chosen} is in the pickup plan below.</p>
+          ) : (
+            <p className="go">
+              <a
+                className="main"
+                href="#request"
+                onClick={() => sessionStorage.setItem(ASKED_FIELD, chosen)}
+              >
+                Ask for a pickup of field {chosen}
+              </a>
             </p>
           )}
         </aside>
