@@ -25,3 +25,9 @@ def test_the_pair_does_more_than_either_alone_on_the_two_truck_day():
     assert today["extra_t"] == 0 and today["inr_per_extra_t"] is None
     assert both["extra_t"] > truck["extra_t"] + baler["extra_t"] > 0
     assert both["hire_inr"] == truck["hire_inr"] + baler["hire_inr"]
+
+
+def test_what_is_made_is_the_extra_income_less_the_hire():
+    for row in client.get("/api/days/two-trucks/support").json():
+        assert row["extra_income_inr"] == round(row["extra_t"] * 1100)
+        assert row["extra_made_inr"] == row["extra_income_inr"] - row["hire_inr"]

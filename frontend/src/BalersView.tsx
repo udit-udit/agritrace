@@ -1,44 +1,46 @@
 import { useEffect, useState } from "react";
 import { shortDate } from "./api";
 import { BALERS, type Busy, keepBusy, savedBusy } from "./balers";
-import { Hero, Part } from "./Page";
-import { BLOCKS } from "./pickups";
+import HireView from "./HireView";
+import { Hero, Part, Switch } from "./Page";
+import { BLOCKS, pickupBody, usePickupPlan } from "./pickups";
 import { SceneRow } from "./Scene";
 import { type PickupList, rawList } from "./savedList";
 
-type Booking = { field: string; baler: number; blocks: number[]; past_day: boolean };
-type Load = { lot: string; tonnes: number; reason: string };
-type Answer = { bookings: Booking[]; left: Load[] };
 const INR_PER_BLOCK = 1500; // the invented INR 6,000 a day of backend/app/support.py, over 4 blocks
 const LATE = "the baler cannot finish it inside its pickup window";
 
-/** The machine owner's side: keep time for yourself, hire out the rest. */
+/** Two sides of the same machines: a farmer who needs one, and an owner who has some. */
 export default function BalersView() {
+  const [side, setSide] = useState<"hire" | "own">("hire");
+  return (
+    <>
+      <div className="sides">
+        <Switch<"hire" | "own">
+          label="Which side are you on?"
+          options={[
+            ["hire", "I need a baler"],
+            ["own", "I own the shared balers"],
+          ]}
+          value={side}
+          onChange={setSide}
+        />
+      </div>
+      {side === "hire" ? <HireView /> : <Owner />}
+    </>
+  );
+}
+
+/** The machine owner's side: keep time for yourself, hire out the rest. */
+function Owner() {
   const [busy, setBusy] = useState(savedBusy);
   const [list] = useState<PickupList>(rawList);
   const waiting = list.requests.some((ask) => !ask.baled);
-  const body = JSON.stringify({ date: list.date, requests: list.requests, baler_busy: busy });
-  const [answer, setAnswer] = useState<{ body: string; result?: Answer; error?: string }>({ body: "" });
+  const { data, error } = usePickupPlan(waiting ? pickupBody(list.date, list.requests, busy) : null);
 
   useEffect(() => keepBusy(busy), [busy]);
-  useEffect(() => {
-    if (!waiting) return;
-    const request = new AbortController();
-    fetch("/api/pickups/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: request.signal })
-      .then(async (reply) => {
-        const json = await reply.json();
-        if (!reply.ok) throw new Error(typeof json.detail === "string" ? json.detail : `The server answered ${reply.status}`);
-        setAnswer({ body, result: json });
-      })
-      .catch((problem: Error) => {
-        if (!request.signal.aborted) setAnswer({ body, error: problem.message });
-      });
-    return () => request.abort();
-  }, [body, waiting]);
-
-  const current = answer.body === body ? answer : undefined;
-  const bookings = current?.result?.bookings ?? [];
-  const late = (current?.result?.left ?? []).filter((load) => load.reason === LATE);
+  const bookings = data?.bookings ?? [];
+  const late = (data?.left ?? []).filter((load) => load.reason === LATE);
   const kept = (baler: number, block: number) => busy.some(([a, b]) => a === baler && b === block);
   const toggle = (baler: number, block: number) =>
     setBusy((old): Busy => (kept(baler, block) ? old.filter(([a, b]) => a !== baler || b !== block) : [...old, [baler, block]]));
@@ -104,12 +106,11 @@ export default function BalersView() {
       <div aria-live="polite">
         {!waiting ? (
           <p>
-            No farmer has asked for baling yet. On the <a href="#crops">Crop map</a>, tick "The straw still needs raking and baling" when
-            requesting a pickup.
+            No farmer has asked for baling yet. On <a href="#request">Request a pickup</a>, choose "Cut, but not baled".
           </p>
-        ) : current?.error ? (
-          <p role="alert">Could not book the balers. {current.error}.</p>
-        ) : !current ? (
+        ) : error ? (
+          <p role="alert">Could not book the balers. {error}.</p>
+        ) : !data ? (
           <p role="status">Booking the balers…</p>
         ) : (
           <>
@@ -129,7 +130,7 @@ export default function BalersView() {
         )}
       </div>
       <p className="note">
-        Two invented balers, hired at an invented INR {INR_PER_BLOCK.toLocaleString("en-IN")} a block. Travel and baling both use the
+        These are the two shared balers that serve pickup requests, hired at an invented INR {INR_PER_BLOCK.toLocaleString("en-IN")} a block. Travel and baling both use the
         baler's time. Kept blocks are saved in this browser only.
       </p>
       </Part>

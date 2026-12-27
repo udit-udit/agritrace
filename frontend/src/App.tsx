@@ -29,7 +29,7 @@ const MENU = [
       { key: "breakdown", name: "Truck breakdown", hint: "Repair a broken plan" },
       { key: "rain", name: "Rain", hint: "The week ahead, and storage" },
       { key: "dispatcher", name: "Dispatcher", hint: "Put a farm first or lock it" },
-      { key: "support", name: "Extra support", hint: "One more truck or baler" },
+      { key: "support", name: "Extra truck or baler", hint: "How much more it earns" },
     ],
   },
   {
@@ -37,7 +37,7 @@ const MENU = [
     items: [
       { key: "request", name: "Request a pickup", hint: "For farmers, in four steps" },
       { key: "crops", name: "Crop map", hint: "Harvest seen from space" },
-      { key: "balers", name: "Balers", hint: "The baler owner's calendar" },
+      { key: "balers", name: "Hire a baler", hint: "Prices, places and free times" },
     ],
   },
   { title: "Try it", items: [{ key: "own", name: "Your own day", hint: "Plan your farms and trucks" }] },

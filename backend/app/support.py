@@ -4,6 +4,11 @@ Straw has to be baled and then carried, so the slower of the two decides. Adding
 alone can do little while the pair does a lot, which is why both are tried together.
 Each option is scheduled in full by the same optimiser and passes the same checker.
 
+    extra made = extra tonnes x what a tonne leaves the farmer - hire
+
+What a tonne leaves is the direct offer of offers.py after its costs. That already pays for
+transport, so with a hired truck the true gain is a little higher than shown.
+
 Unlike the other pages, none of the straw is assumed to be baled yet. Balers start 3 hours
 before the first truck block and take farms in order of deadline. Hire prices are invented.
 """
@@ -12,6 +17,7 @@ from dataclasses import replace
 
 from .baling import BALERS, Job, first_block_after, ready_hours
 from .models import Plan, Scenario, Truck
+from .offers import DIRECT, OFFERS
 
 HEAD_START_H = 3
 TRUCK_KG = 6000
@@ -58,5 +64,7 @@ def results(day: Scenario, solve) -> list[dict]:
     today = rows[0]["cleared_t"]
     for row in rows:
         row["extra_t"] = round(row["cleared_t"] - today, 3)
+        row["extra_income_inr"] = round(row["extra_t"] * OFFERS[DIRECT].net_per_t)
+        row["extra_made_inr"] = row["extra_income_inr"] - row["hire_inr"]
         row["inr_per_extra_t"] = round(row["hire_inr"] / row["extra_t"]) if row["extra_t"] > 0 else None
     return rows

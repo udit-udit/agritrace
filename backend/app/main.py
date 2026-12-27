@@ -8,7 +8,7 @@ import csv
 import io
 import json
 from collections import Counter
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -27,6 +27,7 @@ from .buyers import buyer_results
 from .checker import find_lock_problems, find_problems, find_repair_problems
 from .dispatch import Lock, Refused as LockRefused, plan_with
 from .fairness import fair_plan, village_service
+from .fleet import TOWNS, quotes
 from .fragility import SCENARIOS as BAD_DAYS, risk
 from .harvest_check import season_check
 from .inspection import FAILED, WAITING, check
@@ -293,6 +294,21 @@ def storage(body: StorageAsks) -> dict:
         **storage_answer(orders),
         "prices": {"move_per_t": MOVE_INR_PER_T, "keep_per_t_day": KEEP_INR_PER_T_DAY, "cover_per_t": COVER_INR_PER_T},
         "sale_per_t": OFFERS[DIRECT].price,
+    }
+
+
+INDIA = timezone(timedelta(hours=5, minutes=30))
+
+
+@app.get("/api/balers")
+def balers(
+    lat: float = Query(ge=-90, le=90), lon: float = Query(ge=-180, le=180), hectares: float = Query(gt=0, le=200)
+) -> dict:
+    """Balers near a field, each with its price for the job and a week of invented bookings from tomorrow."""
+    return {
+        "towns": [{"name": name, **place_json(place)} for name, place in TOWNS.items()],
+        "tonnes": order_kg(hectares) / 1000,
+        "machines": quotes(Place(lat, lon), hectares, datetime.now(INDIA).date() + timedelta(days=1)),
     }
 
 

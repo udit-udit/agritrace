@@ -300,6 +300,53 @@ const sky: Build = (root, kit, { weather = [], bales = [], roofs = [] }) => {
     });
 };
 
+/** What more straw earns: a pile of the extra bales beside a stack of the money left after the hire. */
+const gains: Build = (root, kit, { bales = [], coins = [] }) => {
+  const top = kit.keep(cropRows());
+  const coin = kit.keep(new THREE.CylinderGeometry(0.34, 0.34, 0.09, 36));
+  const rim = kit.keep(new THREE.MeshStandardMaterial({ color: "#c98a24", roughness: 0.35, metalness: 0.35 }));
+  const face = kit.keep(new THREE.MeshStandardMaterial({ color: "#f3c65f", roughness: 0.3, metalness: 0.3 }));
+  const lost = kit.paint("#a8483a");
+  const all = coins.map((count, n) => {
+    const stand = new THREE.Group();
+    stand.position.x = column(n, coins.length, SIZES.gains.gap);
+    stand.add(kit.land(1.4, top));
+    const pile: { bale: THREE.Mesh; rest: number }[] = [];
+    // bales stacked as a pyramid: a row on the ground, then shorter rows on top
+    let [row, level, at] = [4, 0, 0];
+    for (let k = 0; k < Math.ceil((bales[n] ?? 0) - 0.05) && row > 0; k++) {
+      const bale = kit.bale(0.95);
+      bale.position.set(-0.55 + (level % 2) * 0.02, 0, (at - (row - 1) / 2) * 0.4);
+      const rest = 0.19 + level * 0.33;
+      stand.add(bale);
+      pile.push({ bale, rest });
+      if (++at === row) [row, level, at] = [row - 1, level + 1, 0];
+    }
+    const stack = Array.from({ length: Math.min(18, Math.round(Math.abs(count))) }, (_, k) => {
+      const one = kit.mesh(coin, count < 0 ? lost : [rim, face, face], 0.5 + Math.sin(k * 2.1) * 0.03, 0, 0.1 + Math.cos(k * 1.7) * 0.03);
+      stand.add(one);
+      return { one, rest: 0.05 + k * 0.095 };
+    });
+    root.add(stand);
+    return { stand, pile, stack, lift: 0 };
+  });
+  return (live, seconds, still) =>
+    all.forEach((item, n) => {
+      item.lift = near(item.lift, raised(live, n), still);
+      item.stand.position.y = item.lift;
+      item.stand.rotation.y = still ? 0.25 : 0.25 + Math.sin(seconds * 0.4 + n) * 0.18;
+      const age = (k: number) => seconds - 0.3 - n * 0.15 - k * 0.07;
+      item.pile.forEach(({ bale, rest }, k) => {
+        bale.visible = still || age(k) > 0;
+        bale.position.y = rest + (still ? 0 : drop(age(k)) * 2);
+      });
+      item.stack.forEach(({ one, rest }, k) => {
+        one.visible = still || age(k + 6) > 0;
+        one.position.y = rest + (still ? 0 : drop(age(k + 6)) * 2);
+      });
+    });
+};
+
 /** Glass silos that fill with straw, each beside a plant with a chimney or a village hut. */
 const silos =
   (huts: boolean): Build =>
@@ -544,7 +591,7 @@ const menu: Build = (root, kit) => {
   };
 };
 
-const SCENES: Record<SceneName, Build> = { fields: fields(false), storm: fields(true), sky, silos: silos(false), huts: silos(true), trucks, balers, days, slab, menu };
+const SCENES: Record<SceneName, Build> = { fields: fields(false), storm: fields(true), sky, gains, silos: silos(false), huts: silos(true), trucks, balers, days, slab, menu };
 
 /** From best looking to fastest. A computer that cannot draw 60 pictures a second moves down a step; all scenes share the step. */
 const QUALITY = [

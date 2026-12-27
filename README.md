@@ -43,7 +43,9 @@ farmer's confirmed field into truck trips.
   distance
 - extra support: the day scheduled again with one more truck, one more baler or both, with
   invented hire prices. This page assumes no straw is baled yet. On the "Two trucks only" day
-  a truck adds 4.1 t and a baler 4.0 t, but both together add 12.3 t
+  a truck adds 4.1 t and a baler 4.0 t, but both together add 12.3 t. The page leads with the
+  money made after paying the hire: on the Sangrur day INR 18,710 for both, and a loss of
+  INR 4,000 for a truck alone, because baling is what holds that day up
 - if things go wrong: each plan faces the same 1,000 days of truck breakdowns (10% a truck),
   farms not ready (10%) and rain (5% a block), all assumed, with nobody replanning. On the
   Sangrur day the optimised plan leaves 9.8 t on average against 10.2 t for deadline first;
@@ -61,6 +63,9 @@ farmer's confirmed field into truck trips.
   a plant can take is still sold; the store gets only the rest. On the "Two trucks only" day
   this takes the straw left outside from 9.9 t to none, all from the extra truck. The page sets
   this beside doing nothing, with the sale value of the straw at risk and the hire cost
+- hire a baler: six invented balers in real towns near Sangrur, with the price for your field
+  (baling hours and the drive), distance, what is included, who has each one this week and
+  when it is free. Press a free time to book it, for practice only
 - a calendar for the baler owner: keep a block for your own fields, and farmers' baling and
   pickups move to match. It shows blocks hired out and the income, at an invented INR 1,500
   a block
@@ -365,8 +370,8 @@ visitor's browser asks it directly. We call a part of the day wet from a 50% cha
 - A pickup plan covers a single day of four time blocks, with one trip per truck per block.
   Truck breakdown repair works on the simulated planning days only, not on pickup plans.
 - The rain forecast is for the area, not one field. Rain advice changes no plan by itself.
-- There are no logins or database. The pickup list, storage orders and the baler
-  calendar are kept only in one browser, so a farmer and a baler owner do not share them yet.
+- There are no logins or database. The pickup list, storage orders, baler
+  bookings and the owner's calendar are kept only in one browser, so a farmer and a baler owner do not share them yet.
 
 ## AI contribution
 
