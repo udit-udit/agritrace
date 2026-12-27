@@ -38,6 +38,7 @@ from .report import km_per_tonne
 from .scenarios import SCENARIOS
 from .straw import as_json as straw_json
 from .supply import daily_capacity_kg, supply
+from .support import results as support_results
 from .visits import COLUMNS as VISIT_COLUMNS
 from .visits import visit_rows
 from .stages import FOLDER as PHOTOS
@@ -165,6 +166,25 @@ def dispatch(day_id: str, body: DispatchAsk) -> dict:
     if broken:
         raise HTTPException(500, f"The plan failed the checker: {'; '.join(broken)}")
     return {"free": comparison_json(day_id)["optimised"], "controlled": plan_json(day, plan)}
+
+
+@lru_cache
+def support_json(day_id: str) -> list[dict]:
+    def solve(changed: Scenario) -> Plan:
+        plan = optimise(changed, seconds_per_goal=3)
+        problems = find_problems(changed, plan)
+        if problems:
+            raise HTTPException(500, f"The schedule failed the checker: {'; '.join(problems)}")
+        return plan
+
+    return support_results(SCENARIOS[day_id](), solve)
+
+
+@app.get("/api/days/{day_id}/support")
+def support(day_id: str) -> list[dict]:
+    """Straw cleared with one more truck, one more baler, or both."""
+    check_day(day_id)
+    return support_json(day_id)
 
 
 # A 6 t truck the dispatcher could hire when one breaks down.

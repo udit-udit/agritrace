@@ -41,6 +41,9 @@ farmer's confirmed field into truck trips.
 - dispatcher controls: put a farm first, or lock it to a truck and time with a reason. An
   impossible lock is refused with why, and the page shows what the choice costs in straw and
   distance
+- extra support: the day scheduled again with one more truck, one more baler or both, with
+  invented hire prices. This page assumes no straw is baled yet. On the "Two trucks only" day
+  a truck adds 4.1 t and a baler 4.0 t, but both together add 12.3 t
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test

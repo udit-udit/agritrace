@@ -7,8 +7,9 @@ import CropView from "./CropView";
 import DispatcherView from "./DispatcherView";
 import OwnDay from "./OwnDay";
 import ScheduleView from "./ScheduleView";
+import SupportView from "./SupportView";
 
-const VIEWS = { schedule: "Schedule", own: "Your own day", dispatcher: "Dispatcher", breakdown: "Truck breakdown", buyers: "Buyers", crops: "Crop map", benchmark: "500-day test" };
+const VIEWS = { schedule: "Schedule", own: "Your own day", dispatcher: "Dispatcher", support: "Extra support", breakdown: "Truck breakdown", buyers: "Buyers", crops: "Crop map", benchmark: "500-day test" };
 type View = keyof typeof VIEWS;
 
 /** The tab named in the address, as in /#crops, so each one can be linked and survives a refresh. */
@@ -71,6 +72,8 @@ export default function App() {
           <ScheduleView key={dayId} {...data} />
         ) : view === "dispatcher" ? (
           <DispatcherView key={dayId} dayId={dayId} day={data.day} />
+        ) : view === "support" ? (
+          <SupportView dayId={dayId} />
         ) : view === "breakdown" ? (
           <BreakdownView key={dayId} dayId={dayId} day={data.day} />
         ) : (

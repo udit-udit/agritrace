@@ -27,12 +27,12 @@ class Job:
     loads_kg: tuple[int, ...]
 
 
-def ready_hours(jobs: list[Job]) -> list[list[float]]:
+def ready_hours(jobs: list[Job], balers: int = BALERS) -> list[list[float]]:
     """For each job in turn, the hour at which each of its loads can leave the field.
 
     Jobs are served in the order given, each by the baler that is free first.
     """
-    free = [0.0] * BALERS
+    free = [0.0] * balers
     result = []
     for job in jobs:
         baler = free.index(min(free))
