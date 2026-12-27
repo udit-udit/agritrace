@@ -51,6 +51,10 @@ farmer's confirmed field into truck trips.
 - 100 farms: on five invented days with 100 farms and 20 trucks the optimised plan leaves
   68 t on average, deadline first 80 t and manual 102 t. These are saved results, up to 35
   seconds of planning a day (`python -m app.large_day`)
+- rain advice: the real two-day forecast for Sangrur, which loads would be left in the open
+  (heaviest first), and the day planned again with a covered store and one hired truck. Straw
+  a plant can take is still sold; the store gets only the rest. On the "Two trucks only" day
+  this takes the straw left outside from 9.9 t to none, all from the extra truck
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test
@@ -314,6 +318,10 @@ When the two signs disagree, or the image is hazy, the stage is unknown. The rul
 later images. See the hectares in each stage with `python -m app.stages`. The
 satellite cannot tell when straw is ready to collect, so the farmer has to confirm it.
 
+The rain forecast comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), which needs no
+key. Only the coordinates of the Sangrur area are sent. We call it rain from a 50% chance and
+2 mm, limits we chose ourselves.
+
 ## Limitations
 
 - Farms in the planning days, trucks, buyers, the yard and all bookings are invented. No
@@ -329,6 +337,7 @@ satellite cannot tell when straw is ready to collect, so the farmer has to confi
   road routes.
 - A pickup plan covers a single day of four time blocks, with one trip per truck per block.
   Truck breakdown repair works on the simulated planning days only, not on pickup plans.
+- The rain forecast is for the area, not one field. Rain advice changes no plan by itself.
 - There are no logins or database. A pickup list is lost when the page is left or reloaded.
 
 ## AI contribution

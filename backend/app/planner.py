@@ -60,6 +60,7 @@ def optimise(
     fair: bool = False,
     priority: frozenset[str] = frozenset(),
     locks: tuple[tuple[str, str, int], ...] = (),
+    last_resort: str | None = None,
 ) -> Plan:
     """Find the best plan. Promised trips must be possible together, as in a repair.
 
@@ -68,7 +69,8 @@ def optimise(
     A start is any legal plan to improve on. It is kept if time runs out.
     With fair, the worst served village comes before distance.
     Priority lots are collected before anything else is counted. A lock is (lot, truck,
-    block) and must happen; the buyer is still chosen here.
+    block) and must happen; the buyer is still chosen here. A last resort buyer, such as a
+    store, gets only what cannot go elsewhere, even if it is nearer.
     """
     trips = possible_trips(day)
     model = cp_model.CpModel()
@@ -135,6 +137,8 @@ def optimise(
             served = sum(v * t.mass_kg for v, t in zip(use, trips) if t.lot_id in lots)
             model.add(1000 * served >= worst * sum(lots.values()))
         goals.append(1000 - worst)
+    if last_resort:
+        goals.append(sum(v * t.mass_kg for v, t in zip(use, trips) if t.buyer_id == last_resort))
     goals += [distance, lateness]
     # Give every trip a fixed random number and prefer the lowest total. It has no
     # meaning for the farm, so it comes last and does not affect "proven best".

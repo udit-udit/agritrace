@@ -1,0 +1,144 @@
+import { useState } from "react";
+import { shortDate, useApi } from "./api";
+
+type Forecast = {
+  days: { date: string; chance_pct: number; mm: number; wet: boolean }[] | null;
+  limits: { chance_pct: number; mm: number };
+};
+type Outside = { lot: string; village: string; tonnes: number };
+type Row = {
+  name: string;
+  under_cover_t: number;
+  stored_t: number;
+  travel_km: number;
+  trips: { lot: string; truck: string; block: number; buyer: string; tonnes: number }[];
+  outside: Outside[];
+};
+
+const total = (loads: Outside[]) => loads.reduce((sum, load) => sum + load.tonnes, 0);
+
+/** A real forecast, and what to get under cover today if it is going to rain. */
+export default function RainView({ dayId }: { dayId: string }) {
+  const { data, error } = useApi<Forecast>("/api/forecast");
+  const [pretend, setPretend] = useState(false);
+  if (error) return <p role="alert">Could not load the forecast. {error}.</p>;
+  if (!data) return <p role="status">Asking for the forecast…</p>;
+  const wet = data.days?.find((day) => day.wet);
+  const name = (n: number) => (n === 0 ? "today" : "tomorrow");
+
+  return (
+    <>
+      <h2>
+        {wet
+          ? `Rain is forecast ${name(data.days!.indexOf(wet))}: get bales under cover`
+          : pretend
+            ? "Pretend rain: get bales under cover"
+            : data.days
+              ? "No rain to worry about today or tomorrow"
+              : "The forecast is not available right now"}
+      </h2>
+      {data.days ? (
+        <ul>
+          {data.days.map((day, n) => (
+            <li key={day.date}>
+              {name(n)[0].toUpperCase() + name(n).slice(1)}, {shortDate(day.date)}: <b>{day.chance_pct}% chance</b>, {day.mm} mm
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>The weather service did not answer. You can still see the advice with the switch below.</p>
+      )}
+      <p className="note">
+        Real forecast for the Sangrur area by{" "}
+        <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
+          Open-Meteo
+        </a>{" "}
+        (CC BY 4.0). We call it rain from a {data.limits.chance_pct}% chance and {data.limits.mm} mm.
+      </p>
+      {!wet && (
+        <label>
+          <input type="checkbox" checked={pretend} onChange={(event) => setPretend(event.target.checked)} /> Pretend rain is forecast
+        </label>
+      )}
+      {(wet || pretend) && <Advice dayId={dayId} />}
+    </>
+  );
+}
+
+function Advice({ dayId }: { dayId: string }) {
+  const { data, error } = useApi<Row[]>(`/api/days/${dayId}/shelter`);
+  if (error) return <p role="alert">This day has no map locations, so trips to the store cannot be planned. Choose another day above.</p>;
+  if (!data) return <p role="status">Planning trips to the store…</p>;
+  const [today] = data;
+  // The first option that leaves the least outside, so no truck is hired for nothing.
+  const best = data.reduce((a, b) => (total(b.outside) < total(a.outside) - 0.001 ? b : a));
+  const stored = best.trips.filter((trip) => trip.buyer === "STORE").sort((a, b) => b.tonnes - a.tonnes);
+
+  return (
+    <>
+      <h3>What to do on this simulated day</h3>
+      {today.outside.length === 0 ? (
+        <p>Today's plan already leaves no bales outside.</p>
+      ) : (
+        <>
+          <p>
+            Today's plan leaves <b>{total(today.outside).toFixed(1)} t</b> in the open, heaviest first:{" "}
+            {today.outside.map((load) => `${load.village} ${load.lot} (${load.tonnes} t)`).join(", ")}.
+          </p>
+          <p>
+            {best === today ? (
+              "No truck or storage is free to move them."
+            ) : (
+              <>
+                Best option: <b>{best.name.toLowerCase()}</b>. It leaves {total(best.outside).toFixed(1)} t outside.
+                {stored.length === 0 && " The extra truck does it: every load goes to a plant, so the store is not needed."}
+              </>
+            )}
+          </p>
+          {stored.length > 0 && (
+            <ul>
+              {stored.map((trip) => (
+                <li key={trip.lot}>
+                  Move <b>{trip.lot}</b> ({trip.tonnes} t) to the covered store with {trip.truck} in block {trip.block}
+                </li>
+              ))}
+            </ul>
+          )}
+          {best.outside.length > 0 && (
+            <p role="alert">
+              Cover these where they stand, raised off the ground: {best.outside.map((load) => `${load.village} ${load.lot} (${load.tonnes} t)`).join(", ")}.
+            </p>
+          )}
+        </>
+      )}
+      <div className="scroll">
+        <table className="versus">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Sold</th>
+              <th>Into the store</th>
+              <th>Left outside</th>
+              <th>Driving</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((row) => (
+              <tr key={row.name}>
+                <th>{row.name}</th>
+                <td>{(row.under_cover_t - row.stored_t).toFixed(1)} t</td>
+                <td>{row.stored_t.toFixed(1)} t</td>
+                <td className={row === best ? "ours" : ""}>{total(row.outside).toFixed(1)} t</td>
+                <td>{row.travel_km} km</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">
+        Advice only. The forecast is for the area, not one field, and can be wrong. Farms, trucks and the store are invented. The store
+        holds 60 t and starts with 48 t. Straw a plant can take is still sold; the store gets only the rest.
+      </p>
+    </>
+  );
+}

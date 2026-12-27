@@ -34,12 +34,14 @@ from .own_day import BadDay, OwnDay, build, plans, read_farms
 from .pickup_plan import pickup_day, schedule, why_left
 from .pickups import AREA_LIMITS, MAX_LOAD_KG, MAX_LOADS, Refused, Request, make_lots, order_kg
 from .planner import optimise
+from .rain import STORE, outside, shelter_plans
 from .repair import Breakdown, repair
 from .report import km_per_tonne
 from .scenarios import SCENARIOS
 from .straw import as_json as straw_json
 from .supply import daily_capacity_kg, supply
 from .support import results as support_results
+from .weather import RAIN_CHANCE, RAIN_MM, forecast, is_wet
 from .visits import COLUMNS as VISIT_COLUMNS
 from .visits import visit_rows
 from .stages import FOLDER as PHOTOS
@@ -187,6 +189,42 @@ def support(day_id: str) -> list[dict]:
     """Straw cleared with one more truck, one more baler, or both."""
     check_day(day_id)
     return support_json(day_id)
+
+
+@lru_cache
+def shelter_json(day_id: str) -> list[dict]:
+    day = SCENARIOS[day_id]()
+    rows = []
+    for name, changed, plan in shelter_plans(day, optimise(day)):
+        answer = plan_json(changed, plan)
+        rows.append({
+            "name": name,
+            "under_cover_t": answer["collected_t"],
+            "stored_t": sum(t["tonnes"] for t in answer["trips"] if t["buyer"] == STORE.id),
+            "travel_km": answer["travel_km"],
+            "trips": answer["trips"],
+            "outside": [{"lot": lot.id, "village": lot.village, "tonnes": lot.mass_kg / 1000} for lot in outside(changed, plan)],
+        })
+    return rows
+
+
+@app.get("/api/forecast")
+def rain_forecast() -> dict:
+    """Real forecast for today and tomorrow. days is null when the service cannot be reached."""
+    days = forecast()
+    return {
+        "days": None if days is None else [{**day, "wet": is_wet(day)} for day in days],
+        "limits": {"chance_pct": RAIN_CHANCE, "mm": RAIN_MM},
+    }
+
+
+@app.get("/api/days/{day_id}/shelter")
+def shelter(day_id: str) -> list[dict]:
+    """What to move under cover on this day if rain is coming."""
+    check_day(day_id)
+    if SCENARIOS[day_id]().yard is None:
+        raise HTTPException(422, "This day has no map locations, so trips to the store cannot be planned")
+    return shelter_json(day_id)
 
 
 # A 6 t truck the dispatcher could hire when one breaks down.
