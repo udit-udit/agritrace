@@ -11,7 +11,19 @@ import RainView from "./RainView";
 import ScheduleView from "./ScheduleView";
 import SupportView from "./SupportView";
 
-const VIEWS = { schedule: "Schedule", own: "Your own day", dispatcher: "Dispatcher", support: "Extra support", rain: "Rain", balers: "Balers", breakdown: "Truck breakdown", buyers: "Buyers", crops: "Crop map", benchmark: "500-day test" };
+const VIEWS = {
+  // In the order of the story: the plan, the proof, what can go wrong, then the field side and your own numbers.
+  schedule: "Schedule",
+  buyers: "Buyers",
+  benchmark: "500-day test",
+  breakdown: "Truck breakdown",
+  rain: "Rain",
+  dispatcher: "Dispatcher",
+  support: "Extra support",
+  crops: "Crop map",
+  balers: "Balers",
+  own: "Your own day",
+};
 type View = keyof typeof VIEWS;
 
 /** The tab named in the address, as in /#crops, so each one can be linked and survives a refresh. */

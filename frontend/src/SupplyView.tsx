@@ -47,7 +47,7 @@ export default function SupplyView({ rows, perDay }: { rows: Supply[]; perDay: n
       </div>
       <p className="note">
         Loaded tonnes estimated from field area, for this 5 km square only. A field counts on the first image where it looks cut. Buyers are assumed
-        to take straw every day.
+        to take straw every day. This table counts every field; the alerts below count only the farmers who sell to us.
       </p>
     </>
   );
