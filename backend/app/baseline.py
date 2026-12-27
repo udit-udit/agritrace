@@ -36,7 +36,7 @@ def dispatch(day: Scenario, method: str, rank: Callable[[Lot, int], tuple]) -> P
                 for lot in waiting.values()
                 if lot.is_open(block) and lot.mass_kg <= truck.capacity_kg
                 for buyer in day.buyers
-                if lot.mass_kg <= space_kg[buyer.id]
+                if lot.mass_kg <= space_kg[buyer.id] and buyer.accepts(lot)
             ]
             if not options:
                 continue

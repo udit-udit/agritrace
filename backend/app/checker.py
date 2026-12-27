@@ -28,6 +28,10 @@ def find_problems(day: Scenario, plan: Plan) -> list[str]:
 
         if lot.channel != buyer.channel:
             problems.append(f"{name}: the farmer chose {lot.channel}, but {buyer.id} takes {buyer.channel}")
+        # Written out again on purpose, not shared with the planner.
+        limit = buyer.max_moisture_pct
+        if limit is not None and (lot.moisture_pct is None or lot.moisture_pct > limit):
+            problems.append(f"{name}: {lot.moisture_pct}% moisture, but {buyer.id} takes up to {limit}%")
         if trip.block not in day.blocks:
             problems.append(f"{name}: block is not part of this day")
         if not lot.first_block <= trip.block <= lot.last_block:

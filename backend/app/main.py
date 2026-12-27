@@ -68,6 +68,7 @@ def day_json(day: Scenario) -> dict:
                 "tonnes": lot.mass_kg / 1000,
                 "first_block": lot.first_block,
                 "last_block": lot.last_block,
+                "moisture_pct": lot.moisture_pct,
                 "place": place_json(lot.place),
             }
             for lot in day.lots
@@ -82,6 +83,7 @@ def day_json(day: Scenario) -> dict:
                 "name": buyer.name,
                 "capacity_t": buyer.capacity_kg / 1000,
                 "minimum_t": buyer.minimum_kg / 1000,
+                "max_moisture_pct": buyer.max_moisture_pct,
                 "place": place_json(buyer.place),
             }
             for buyer in day.buyers

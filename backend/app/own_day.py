@@ -18,11 +18,13 @@ from .planner import optimise
 
 BLOCKS = (1, 2, 3, 4)
 # Small limits keep one planning run short on a free server.
-MAX_LOADS, MAX_TRUCKS, MAX_BUYERS = 20, 5, 3
+MAX_LOADS, MAX_TRUCKS, MAX_BUYERS = 20, 5, 5
 MAX_KM = 200  # further than this from the yard is almost surely a typing mistake
 SECONDS_PER_GOAL = 3
 FAIR_SECONDS_PER_GOAL = 1  # it starts from the optimised plan, so it needs less
 COLUMNS = ("name", "tonnes", "first_block", "last_block", "latitude", "longitude")
+MOISTURE = "moisture_pct"  # an extra column that may be left out
+USUAL_MOISTURE = 15  # used when nothing is given, as in straw.py
 
 
 class BadDay(ValueError):
@@ -42,6 +44,7 @@ class Farm(Spot):
     tonnes: float = Field(ge=0.1, le=200)
     first_block: int = Field(ge=1, le=BLOCKS[-1])
     last_block: int = Field(ge=1, le=BLOCKS[-1])
+    moisture_pct: float = Field(default=USUAL_MOISTURE, ge=0, le=80)
 
 
 class OwnTruck(BaseModel):
@@ -52,6 +55,7 @@ class OwnBuyer(Spot):
     name: str = Field(min_length=1, max_length=40)
     capacity_t: float = Field(ge=0.1, le=1000)
     minimum_t: float = Field(default=0, ge=0, le=1000)
+    max_moisture_pct: float = Field(default=100, ge=0, le=100)
 
 
 class OwnDay(BaseModel):
@@ -81,14 +85,15 @@ def build(day: OwnDay) -> Scenario:
         share, extra = divmod(total, count)
         for part in range(count):
             name = f"F{n:02}" if count == 1 else f"F{n:02}-{part + 1}"
-            lots.append(Lot(name, farm.name, share + (part < extra), farm.first_block, farm.last_block, farm.place()))
+            lots.append(Lot(name, farm.name, share + (part < extra), farm.first_block, farm.last_block, farm.place(), moisture_pct=farm.moisture_pct))
     if len(lots) > MAX_LOADS:
         raise BadDay(f"That is {len(lots)} truck loads. One day takes at most {MAX_LOADS}")
     for buyer in day.buyers:
         if buyer.minimum_t > buyer.capacity_t:
             raise BadDay(f"{buyer.name}: the minimum order is larger than what they can take")
     buyers = tuple(
-        Buyer(f"B{n}", b.name, kg(b.capacity_t), b.place(), kg(b.minimum_t)) for n, b in enumerate(day.buyers, 1)
+        Buyer(f"B{n}", b.name, kg(b.capacity_t), b.place(), kg(b.minimum_t), max_moisture_pct=b.max_moisture_pct)
+        for n, b in enumerate(day.buyers, 1)
     )
     yard = day.yard.place()
     trips = trip_table(yard, tuple(lots), buyers)
@@ -126,6 +131,8 @@ def read_farms(text: str) -> list[Farm]:
             continue
         if len(farms) == MAX_LOADS:
             raise BadDay(f"The file has more than {MAX_LOADS} farms")
+        if (row.get(MOISTURE) or "").strip():
+            values[MOISTURE] = row[MOISTURE].strip()
         values["lat"], values["lon"] = values.pop("latitude"), values.pop("longitude")
         try:
             farms.append(Farm.model_validate(values))

@@ -25,6 +25,7 @@ class Lot:
     place: Place | None = None
     # How the farmer chose to sell it. Only a buyer of the same kind may receive it.
     channel: str = "direct"
+    moisture_pct: float | None = None  # water as a share of loaded weight, if measured
 
     def __post_init__(self):
         if self.mass_kg <= 0:
@@ -58,12 +59,22 @@ class Buyer:
     channel: str = "direct"
     # For a store that fills up: the most that may have arrived by the end of block 1, 2, ...
     room_by_block: tuple[int, ...] | None = None
+    # The wettest straw this buyer takes. None means any.
+    max_moisture_pct: float | None = None
 
     def __post_init__(self):
         if self.capacity_kg < 0:
             raise ValueError(f"Buyer {self.id}: capacity cannot be negative")
         if not 0 <= self.minimum_kg <= self.capacity_kg:
             raise ValueError(f"Buyer {self.id}: minimum order must be between 0 and capacity")
+
+    def accepts(self, lot: Lot) -> bool:
+        """Right kind of sale, and dry enough. Unmeasured straw is refused where a limit exists."""
+        if lot.channel != self.channel:
+            return False
+        if self.max_moisture_pct is None:
+            return True
+        return lot.moisture_pct is not None and lot.moisture_pct <= self.max_moisture_pct
 
 
 @dataclass(frozen=True)

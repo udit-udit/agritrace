@@ -4,15 +4,17 @@ import PlacePicker, { type Stop } from "./PlacePicker";
 import ScheduleView from "./ScheduleView";
 
 // Numbers stay as typed text until the day is sent, so a half-typed value is never changed.
-type Farm = { key: string; name: string; tonnes: string; first_block: string; last_block: string; lat: string; lon: string };
-type Buyer = { key: string; name: string; capacity_t: string; minimum_t: string; lat: string; lon: string };
+type Farm = { key: string; name: string; tonnes: string; first_block: string; last_block: string; moisture_pct: string; lat: string; lon: string };
+type Buyer = { key: string; name: string; capacity_t: string; minimum_t: string; max_moisture_pct: string; lat: string; lon: string };
 type Truck = { key: string; capacity_t: string };
 type Form = { yard: { lat: string; lon: string }; farms: Farm[]; trucks: Truck[]; buyers: Buyer[] };
 
 const BLOCKS = ["1", "2", "3", "4"];
-const MOST = { farms: 20, trucks: 5, buyers: 3 }; // the same limits as backend/app/own_day.py
+const MOST = { farms: 20, trucks: 5, buyers: 5 }; // the same limits as backend/app/own_day.py
 const SAVED = "agritrace-own-day";
-const COLUMNS = ["name", "tonnes", "first_block", "last_block", "latitude", "longitude"];
+const COLUMNS = ["name", "tonnes", "first_block", "last_block", "latitude", "longitude", "moisture_pct"];
+const USUAL_MOISTURE = "15"; // these two match backend/app/own_day.py
+const ANY_MOISTURE = "100";
 const key = () => Math.random().toString(36).slice(2);
 
 const fromSample = (day: Day): Form => ({
@@ -23,6 +25,7 @@ const fromSample = (day: Day): Form => ({
     tonnes: String(lot.tonnes),
     first_block: String(lot.first_block),
     last_block: String(lot.last_block),
+    moisture_pct: String(lot.moisture_pct ?? USUAL_MOISTURE),
     lat: String(lot.place!.lat),
     lon: String(lot.place!.lon),
   })),
@@ -32,6 +35,7 @@ const fromSample = (day: Day): Form => ({
     name: buyer.name,
     capacity_t: String(buyer.capacity_t),
     minimum_t: String(buyer.minimum_t),
+    max_moisture_pct: String(buyer.max_moisture_pct ?? ANY_MOISTURE),
     lat: String(buyer.place!.lat),
     lon: String(buyer.place!.lon),
   })),
@@ -41,7 +45,13 @@ const fromSample = (day: Day): Form => ({
 function saved(): Form | null {
   try {
     const form = JSON.parse(localStorage.getItem(SAVED) ?? "null");
-    return form?.yard && [form.farms, form.trucks, form.buyers].every(Array.isArray) ? form : null;
+    if (!form?.yard || ![form.farms, form.trucks, form.buyers].every(Array.isArray)) return null;
+    // Days saved before moisture was added get the usual values.
+    return {
+      ...form,
+      farms: form.farms.map((f: Farm) => ({ ...f, moisture_pct: f.moisture_pct ?? USUAL_MOISTURE })),
+      buyers: form.buyers.map((b: Buyer) => ({ ...b, max_moisture_pct: b.max_moisture_pct ?? ANY_MOISTURE })),
+    };
   } catch {
     return null;
   }
@@ -56,10 +66,11 @@ const toRequest = (form: Form) => {
       tonnes: Number(f.tonnes),
       first_block: Number(f.first_block),
       last_block: Number(f.last_block),
+      moisture_pct: Number(f.moisture_pct),
       ...spot(f),
     })),
     trucks: form.trucks.map((t) => ({ capacity_t: Number(t.capacity_t) })),
-    buyers: form.buyers.map((b) => ({ name: b.name.trim(), capacity_t: Number(b.capacity_t), minimum_t: Number(b.minimum_t), ...spot(b) })),
+    buyers: form.buyers.map((b) => ({ name: b.name.trim(), capacity_t: Number(b.capacity_t), minimum_t: Number(b.minimum_t), max_moisture_pct: Number(b.max_moisture_pct), ...spot(b) })),
   });
 };
 
@@ -118,7 +129,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
     const id = key();
     setForm((old) => ({
       ...old,
-      farms: [...old.farms, { key: id, name: `Farm ${old.farms.length + 1}`, tonnes: "4", first_block: "1", last_block: "4", lat: "", lon: "" }],
+      farms: [...old.farms, { key: id, name: `Farm ${old.farms.length + 1}`, tonnes: "4", first_block: "1", last_block: "4", moisture_pct: USUAL_MOISTURE, lat: "", lon: "" }],
     }));
     setTarget(id); // the next click on the map places it
   };
@@ -126,7 +137,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
     const id = key();
     setForm((old) => ({
       ...old,
-      buyers: [...old.buyers, { key: id, name: `Buyer ${old.buyers.length + 1}`, capacity_t: "20", minimum_t: "0", lat: "", lon: "" }],
+      buyers: [...old.buyers, { key: id, name: `Buyer ${old.buyers.length + 1}`, capacity_t: "20", minimum_t: "0", max_moisture_pct: ANY_MOISTURE, lat: "", lon: "" }],
     }));
     setTarget(id);
   };
@@ -168,7 +179,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
 
   const download = () => {
     const quote = (text: string) => (/[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text);
-    const rows = form.farms.map((f) => [quote(f.name), f.tonnes, f.first_block, f.last_block, f.lat, f.lon].join(","));
+    const rows = form.farms.map((f) => [quote(f.name), f.tonnes, f.first_block, f.last_block, f.lat, f.lon, f.moisture_pct].join(","));
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([[COLUMNS.join(","), ...rows].join("\n") + "\n"], { type: "text/csv" }));
     link.download = "farms.csv";
@@ -229,6 +240,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
                 <th>Tonnes</th>
                 <th>From block</th>
                 <th>To block</th>
+                <th>Moisture %</th>
                 <th>Latitude</th>
                 <th>Longitude</th>
                 <th></th>
@@ -265,6 +277,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
                       ))}
                     </select>
                   </td>
+                  <td>{number(`${farm.name}, moisture`, farm.moisture_pct, (moisture_pct) => edit("farms", farm.key, { moisture_pct }), 0, 80)}</td>
                   {spot(farm.name, farm, (change) => edit("farms", farm.key, change))}
                   <td>
                     <button type="button" aria-label={`Remove ${farm.name}`} disabled={form.farms.length === 1} onClick={() => remove("farms", farm.key)}>
@@ -288,6 +301,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
                 <th>Buyer</th>
                 <th>Takes up to (t)</th>
                 <th>Needs at least (t)</th>
+                <th>Wettest it takes (%)</th>
                 <th>Latitude</th>
                 <th>Longitude</th>
                 <th></th>
@@ -301,6 +315,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
                   </td>
                   <td>{number(`${buyer.name}, takes up to`, buyer.capacity_t, (capacity_t) => edit("buyers", buyer.key, { capacity_t }), 0.1, 1000)}</td>
                   <td>{number(`${buyer.name}, needs at least`, buyer.minimum_t, (minimum_t) => edit("buyers", buyer.key, { minimum_t }), 0, 1000)}</td>
+                  <td>{number(`${buyer.name}, wettest straw`, buyer.max_moisture_pct, (max_moisture_pct) => edit("buyers", buyer.key, { max_moisture_pct }), 0, 100)}</td>
                   {spot(buyer.name, buyer, (change) => edit("buyers", buyer.key, change))}
                   <td>
                     <button type="button" aria-label={`Remove ${buyer.name}`} disabled={form.buyers.length === 1} onClick={() => remove("buyers", buyer.key)}>
@@ -372,7 +387,7 @@ function DayForm({ start, sample }: { start: Form; sample?: Day }) {
       </form>
       <p className="note">
         Up to {MOST.farms} truck loads, {MOST.trucks} trucks and {MOST.buyers} buyers. A farm with more straw than the largest truck
-        carries is split into loads. The largest days take about 20 seconds. Your day is kept only in this browser; the server
+        carries is split into loads. A plant that takes 100% accepts any straw. The largest days take about 20 seconds. Your day is kept only in this browser; the server
         plans it and forgets it.
       </p>
       <div aria-live="polite">

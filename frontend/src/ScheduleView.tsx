@@ -2,6 +2,7 @@ import { useState } from "react";
 import { type Comparison, lotName, METHOD_KEYS, METHODS, type Method } from "./api";
 import Fairness from "./Fairness";
 import Fragility from "./Fragility";
+import Moisture from "./Moisture";
 import RouteMap from "./RouteMap";
 import TruckGrid from "./TruckGrid";
 import Versus from "./Versus";
@@ -39,6 +40,8 @@ export default function ScheduleView({ day, fair, ...plans }: Comparison) {
           ? "The optimised plan is proven best for this model."
           : "The optimised plan is the best found in the time limit."}
       </p>
+
+      <Moisture day={day} plans={plans} />
 
       <Fairness plans={plans} fair={fair} />
 
@@ -90,6 +93,9 @@ export default function ScheduleView({ day, fair, ...plans }: Comparison) {
                 {lot.first_block === lot.last_block
                   ? `block ${lot.first_block} only`
                   : `blocks ${lot.first_block} to ${lot.last_block}`}
+                {lot.moisture_pct !== null && `, ${lot.moisture_pct}% moisture`}
+                {day.buyers.every((b) => b.max_moisture_pct !== null && (lot.moisture_pct === null || lot.moisture_pct > b.max_moisture_pct)) &&
+                  ". Too wet for every plant: dry it or find another use"}
               </li>
             );
           })}

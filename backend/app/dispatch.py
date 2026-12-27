@@ -60,4 +60,4 @@ def plan_with(day: Scenario, priority: frozenset[str], locks: tuple[Lock, ...]):
     try:
         return optimise(day, seconds_per_goal=SECONDS_PER_GOAL, priority=priority, locks=tuple((l.lot_id, l.truck_id, l.block) for l in locks))
     except CannotPlan:
-        raise Refused("The locked loads cannot all be delivered: the buyers do not have room for them")
+        raise Refused("The locked loads cannot all be delivered: the buyers do not have room for them, or they are too wet")

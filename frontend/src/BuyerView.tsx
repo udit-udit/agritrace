@@ -29,6 +29,7 @@ export default function BuyerView({ day, fair: _fair, ...plans }: Comparison) {
             <p>
               {buyer.minimum_t > 0 ? `Needs at least ${buyer.minimum_t} t and` : "Has no minimum order and"} takes up to{" "}
               {buyer.capacity_t} t.
+              {buyer.max_moisture_pct !== null && buyer.max_moisture_pct < 100 && ` Straw may hold up to ${buyer.max_moisture_pct}% moisture.`}
             </p>
             {METHOD_KEYS.map((key) => (
               <Fill

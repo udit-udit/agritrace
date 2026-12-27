@@ -33,7 +33,7 @@ def possible_trips(day: Scenario) -> list[Trip]:
         for block in day.blocks
         if lot.is_open(block) and block in truck.blocks
         for buyer in day.buyers
-        if buyer.channel == lot.channel
+        if buyer.accepts(lot)
     ]
 
 

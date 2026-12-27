@@ -76,4 +76,28 @@ def short_of_trucks() -> Scenario:
     return replace(base, name="Two trucks only", lots=lots, trucks=base.trucks[:2])
 
 
-SCENARIOS = {"five-farms": five_farms, "sangrur": sangrur_day, "two-trucks": short_of_trucks}
+def moisture_day() -> Scenario:
+    """The Sangrur farms, with straw of measured moisture and four plants that differ in what they take.
+
+    Moisture and limits are invented, and were fixed before any plan was run.
+    """
+    base = sangrur_day()
+    moisture = (11, 14, 18, 24, 10, 13, 28, 16, 12, 22, 19, 15)
+    lots = tuple(replace(lot, moisture_pct=pct) for lot, pct in zip(base.lots, moisture))
+    buyers = (
+        Buyer("PELLET", "Pellet plant (simulated)", 12_000, Place(30.200, 75.760), 6_000, max_moisture_pct=12),
+        Buyer("BOARD", "Board mill (simulated)", 14_000, Place(30.150, 75.880), 8_000, max_moisture_pct=15),
+        Buyer("POWER", "Power plant (simulated)", 16_000, Place(30.330, 75.930), 8_000, max_moisture_pct=20),
+        Buyer("BIO", "Biogas plant (simulated)", 14_000, Place(30.290, 75.900), 6_000, max_moisture_pct=35),
+    )
+    return replace(
+        base, name="Four plants, moisture limits", lots=lots, buyers=buyers, trip_m=trip_table(base.yard, lots, buyers)
+    )
+
+
+SCENARIOS = {
+    "five-farms": five_farms,
+    "sangrur": sangrur_day,
+    "two-trucks": short_of_trucks,
+    "moisture": moisture_day,
+}

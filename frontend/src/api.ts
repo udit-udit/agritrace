@@ -35,6 +35,7 @@ export type Lot = {
   tonnes: number;
   first_block: number;
   last_block: number;
+  moisture_pct: number | null;
   place: Place | null;
 };
 
@@ -44,7 +45,7 @@ export type Day = {
   yard: Place | null;
   lots: Lot[];
   trucks: { id: string; capacity_t: number }[];
-  buyers: { id: string; name: string; capacity_t: number; minimum_t: number; place: Place | null }[];
+  buyers: { id: string; name: string; capacity_t: number; minimum_t: number; max_moisture_pct: number | null; place: Place | null }[];
 };
 
 /** The three schedules, in the order they are shown. */

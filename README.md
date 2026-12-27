@@ -24,7 +24,7 @@ farmer's confirmed field into truck trips.
 
 ## What works
 
-- two simulated planning days with farms, trucks, buyer capacity and pickup windows
+- four simulated planning days with farms, trucks, buyer capacity and pickup windows
 - a nearest-first schedule, used as the manual baseline
 - a deadline-first schedule, a smarter simple rule and a tougher comparison
 - an optimised schedule that picks truck, time block and buyer together (OR-Tools CP-SAT):
@@ -58,6 +58,10 @@ farmer's confirmed field into truck trips.
 - a calendar for the baler owner: keep a block for your own fields, and farmers' baling and
   pickups move to match. It shows blocks hired out and the income, at an invented INR 1,500
   a block
+- moisture limits: each load has a moisture level and each plant a highest level it accepts,
+  so the optimiser must also match straw to a plant that will take it. The "Four plants,
+  moisture limits" day has a pellet plant (12%), board mill (15%), power plant (20%) and
+  biogas plant (35%). These limits are invented for the demo
 - buyer results: how much arrives in each block, share of capacity used, and a warning
   when a minimum order will not be met
 - a web page (React) with the schedule comparison, buyer results and the 500-day test
@@ -209,9 +213,13 @@ storage, more buyers or a longer collection window.
 | Sangrur | Manual (nearest first) | 11.0 t | 426.2 km |
 | Sangrur | Deadline first | 2.8 t | 491.3 km |
 | Sangrur | Optimised | 2.5 t | 511.4 km |
+| Four plants, moisture limits | Manual (nearest first) | 18.7 t | 321.6 km |
+| Four plants, moisture limits | Deadline first | 10.7 t | 408.7 km |
+| Four plants, moisture limits | Optimised | 0.0 t | 617.9 km |
 
 The optimised schedules drive further because they collect more straw. Deadline first
-does well on these two small days: it ties on five farms and comes close on Sangrur. Road
+does well on the first two days: it ties on five farms and comes close on Sangrur. On
+the moisture day it leaves far more. Road
 distance is estimated as straight-line distance times 1.3 on the Sangrur day.
 
 ### 500 random days
@@ -335,6 +343,8 @@ key. Only the coordinates of the Sangrur area are sent. We call it rain from a 5
   so no stage is given for it.
 - The limits in the stage rules were chosen after looking at this season, so they may not
   suit another year or place.
+- Moisture levels are typed in or invented, not measured, and drying in the field is not
+  modelled. Pickups from the crop map all assume 15%.
 - Straw tonnes rest on assumed yield and baler figures.
 - Distances are estimated as straight-line distance times 1.3 on map locations, not real
   road routes.
